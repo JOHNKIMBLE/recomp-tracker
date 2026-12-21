@@ -52,6 +52,7 @@ npx serve .        # or any static server; opening index.html from disk can't fe
 
 - **Recompendium** ([nio03/unricopie](https://github.com/nio03/unricopie)): the build reads its `src/data` YAML files for recomps, ports, decomps, tools and mods, plus each one's requirements text ("What you need" in the details panel). That data is CC BY-SA 4.0, so `data/projects.json` is shared under CC BY-SA 4.0 too.
 - **RecompLauncher** ([recomplauncher.com](https://recomplauncher.com)): only which repos its catalog lists, for which game and console. Versions, art and everything else are fetched from the projects themselves.
-- **Release notes** for the latest release go in `data/notes.json`, which the page loads only when a details panel opens.
+- **Data files.** `data/index.json` is the slim list the page loads up front: card fields only, descriptions cut to 240 characters, empty fields dropped. `data/detail/0-31.json` hold everything else per project, split by a hash of the id: full description, requirements, other ways to play, release notes, license, language, downloads, community links. Opening a details panel loads one of them. `data/projects.json` is still the complete record in one file, for anyone who wants all of it.
+- **Search** ignores accents, case and punctuation, and matches every word you type, so "pokemon" finds "Pokémon" and "zelda ocarina" finds "The Legend of Zelda: Ocarina of Time".
 - **Other ways to play** groups projects that share a Recompendium game id or the same cleaned-up title.
 - **Following** is stored in your browser's localStorage only. A followed project that ships a new release gets an "UPDATED" badge until you open it.

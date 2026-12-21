@@ -256,7 +256,7 @@ function card(p, i) {
 }
 
 function filtered() {
-  const q = $('#q').value.trim().toLowerCase();
+  const words = fold($('#q').value).split(' ').filter(Boolean);
   const method = $('#f-method').value, stage = $('#f-stage').value, age = $('#f-age').value, live = $('#f-live').checked;
   const now = Date.now();
   return state.all.filter((p) => {
@@ -270,7 +270,7 @@ function filtered() {
     if (stage && p.stage !== stage) return false;
     if (age === 'none' && p.released) return false;
     if (age && age !== 'none' && (!p.released || now - Date.parse(p.released) > +age * DAY)) return false;
-    if (q && !p._search.includes(q)) return false;
+    if (words.length && !words.every((w) => p._search.includes(w))) return false;
     return true;
   });
 }
@@ -329,8 +329,8 @@ function writeUrl() {
 }
 
 async function main() {
-  const data = await (await fetch('data/projects.json', { cache: 'no-cache' })).json();
-  state.all = data.projects.map((p) => ({ ...p, _search: [p.game, p.project, p.console, p.method, p.note, p.version, ...(p.games ?? [])].join(' ').toLowerCase() }));
+  const data = await (await fetch('data/index.json', { cache: 'no-cache' })).json();
+  state.all = data.projects.map((p) => ({ ...p, _search: ` ${fold([p.game, p.project, p.console, p.method, p.note, p.version, sourceOf(p), ...(p.games ?? [])].join(' '))} ` }));
   const uniq = (k) => [...new Set(state.all.map((p) => p[k]))];
   for (const m of uniq('method').sort()) $('#f-method').append(new Option(m, m));
   for (const s of STAGE_ORDER.filter((s) => uniq('stage').includes(s))) $('#f-stage').append(new Option(s, s));
@@ -432,6 +432,23 @@ async function main() {
 
 /* ---------------- details panel ---------------- */
 function ytId(u) { return String(u ?? '').match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/)?.[1] ?? null; }
+// Search ignores accents, case and punctuation: "pokemon" finds "Pokémon", "mario bros" finds
+// "Mario Bros.", "zelda ocarina" finds "The Legend of Zelda: Ocarina of Time".
+const fold = (t) => String(t ?? '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+  .replace(/ß/g, 'ss').replace(/[æ]/g, 'ae').replace(/[œ]/g, 'oe').replace(/[ø]/g, 'o').replace(/[đð]/g, 'd').replace(/ł/g, 'l')
+  .replace(/&/g, ' and ').replace(/['’`]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+// Per-project details live in 32 shards (by id hash) and load when a panel opens.
+const detailShards = {};
+const shardOf = (id) => { let h = 5381; for (const ch of id) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0; return h % 32; };
+const shard = (id) => (detailShards[shardOf(id)] ??= fetch(`data/detail/${shardOf(id)}.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
+async function loadDetail(p) {
+  if (p._full) return p;
+  const d = (await shard(p.id))[p.id] ?? {};
+  Object.assign(p, d, { _full: true });
+  return p;
+}
+
 const SOURCE_NAMES = { seed: 'recompiled-games-list', adg: 'awesome-decomp-games', recompendium: 'Recompendium', recomplauncher: 'RecompLauncher’s catalog', extra: 'RecompShelf' };
 
 // Other projects for the same game: Ship of Harkinian, Longshot and Triforce for Ocarina of Time, etc.
@@ -488,7 +505,6 @@ function altsHtml(p) {
 }
 
 // Release notes come from a separate file so the main list stays small.
-const noteShards = {};
 function mdLite(src) {
   const inline = (t) => esc(t)
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
@@ -508,20 +524,16 @@ function mdLite(src) {
   }
   return html + (inList ? '</ul>' : '');
 }
-async function loadNotes(p) {
-  const shardOf = (id) => { let h = 5381; for (const ch of id) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0; return h % 32; };
-  const get = (id) => (noteShards[shardOf(id)] ??= fetch(`data/notes/${shardOf(id)}.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))).then((n) => n[id]);
-  let text = await get(p.id);
-  for (const a of p.aliases ?? []) text ??= await get(a);
-  const box = $('#d-notes');
-  if (!text || !box) return;
-  box.innerHTML = `<h3>What’s new in ${esc(p.version ?? 'the latest release')}</h3><div class="d-relnotes">${mdLite(text)}</div>${text.length > 700 ? '<button type="button" class="more-notes">Show all</button>' : ''}`;
-  box.querySelector('.more-notes')?.addEventListener('click', (e) => { box.querySelector('.d-relnotes').classList.add('open'); e.target.remove(); });
+function notesHtml(p) {
+  const text = p.relnotes;
+  if (!text) return '';
+  return `<div id="d-notes"><h3>What’s new in ${esc(p.version ?? 'the latest release')}</h3><div class="d-relnotes">${mdLite(text)}</div>${text.length > 700 ? '<button type="button" class="more-notes">Show all</button>' : ''}</div>`;
 }
 
-function openDetail(id) {
+async function openDetail(id) {
   const p = state.all.find((x) => x.id === id || x.aliases?.includes(id));
   if (!p) return;
+  await loadDetail(p);
   const color = colorFor(p.console);
   const yt = ytId(p.video);
   const hero = yt
@@ -547,6 +559,10 @@ function openDetail(id) {
         ${row('Last commit', p.lastCommit ? `${fmtDate(p.lastCommit)} <small>${ago(p.lastCommit)}</small>` : '')}
         ${row('Stars', p.stars != null ? `★ ${p.stars.toLocaleString()}` : '')}
         ${row('Runs on', (p.os ?? []).join(', ') || 'unknown')}
+        ${row('Downloads', p.downloads ? `${p.downloads.toLocaleString()} <small>this release</small>` : '')}
+        ${row('Started', p.created ? `${fmtDate(p.created)} <small>${ago(p.created)}</small>` : '')}
+        ${row('Language', p.language ? esc(p.language) : '')}
+        ${row('License', p.license ? esc(p.license) : '')}
       </dl>
       <h3>Links</h3>
       <div class="links big">
@@ -556,18 +572,29 @@ function openDetail(id) {
         ${link(p.docs, 'Docs', 'docs')}
         ${link(p.video, 'Video', 'play')}
         ${link(p.wiki, 'Wikipedia', 'wiki')}
+        ${link(p.rcpPage, 'Recompendium', 'docs')}
+        ${link(p.issues, 'Issues', 'code')}
+        ${/github\.com/.test(p.url ?? '') ? link(`${p.url.replace(/\/$/, '')}/releases`, 'All releases', 'dl') : ''}
       </div>
-      <div id="d-notes"></div>
+      ${p.community?.length ? `<h3>Community</h3><div class="links big">${p.community.map((c) => link(c.url, c.label, 'web')).join('')}</div>` : ''}
+      ${notesHtml(p)}
       ${altsHtml(p)}
       ${p.mods?.length ? `<h3>Mods &amp; community</h3><div class="links big">${p.mods.map((m) => link(m.url, m.label, 'mods')).join('')}</div>` : ''}
+      <h3>Find out more</h3>
+      <div class="links big">
+        ${link(`https://www.pcgamingwiki.com/w/index.php?search=${encodeURIComponent(p.game.replace(/\s*\(.*$/, ''))}`, 'PCGamingWiki', 'wiki')}
+        ${link(`https://www.youtube.com/results?search_query=${encodeURIComponent(`${p.project} ${p.game.replace(/\s*\(.*$/, '')} gameplay`)}`, 'Gameplay videos', 'play')}
+        ${p.kind === 'port' ? link(`https://www.reddit.com/search/?q=${encodeURIComponent(`"${p.project}"`)}`, 'Reddit threads', 'web') : ''}
+        ${/github\.com\/[^/]+/.test(p.url ?? '') ? link(p.url.match(/https:\/\/github\.com\/[^/]+/)[0], `More by ${p.url.split('/')[3]}`, 'github') : ''}
+      </div>
       <p class="d-src">Listed via ${SOURCE_NAMES[p.source] ?? 'RecompShelf'} · <a href="#p=${esc(p.id)}">link to this</a></p>
     </div>`;
   history.replaceState(null, '', `#p=${encodeURIComponent(p.id)}`);
-  loadNotes(p);
+  $('.more-notes')?.addEventListener('click', (e) => { $('.d-relnotes').classList.add('open'); e.target.remove(); });
   if (hasUpdate(p)) { markSeen(p); renderNav(); document.querySelector(`.case[data-id="${CSS.escape(p.id)}"]`)?.classList.remove('updated'); }
   const d = $('#detail');
   if (!d.open) d.showModal();
   d.scrollTop = 0;
 }
 
-main().catch((e) => { $('#count').textContent = `Could not load data/projects.json: ${e.message}`; });
+main().catch((e) => { $('#count').textContent = `Could not load data/index.json: ${e.message}`; });

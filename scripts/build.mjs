@@ -129,6 +129,7 @@ function loadRecompendium() {
         const gameName = typeof y.game === 'object' && y.game ? y.game.en : null;
         rows.push({
           id: `rcp-${sub}-${f.replace(/\.yaml$/, '')}`,
+          rcpPage: `https://recompendium.com/en/${sub.replace(/s$/, '')}/${f.replace(/\.yaml$/, '')}/`,
           game: tool ? y.name : gameName ?? y.name,
           project: y.repo?.split('/')[1] ?? y.name,
           console: consoles.length > 1 ? 'Multi' : consoleOf(consoles[0]),
@@ -192,7 +193,7 @@ for (const r of adg) {
 // Recompendium adds new repos and, for ones we already have, its requirements text and game ids.
 for (const r of rcp) {
   const hit = byRepo.get(repoKey(r.url));
-  if (hit) { const o = byId.get(hit); byId.set(hit, { ...o, needs: o.needs ?? r.needs, gameKeys: r.gameKeys, homepage: o.homepage ?? r.homepage, ai: o.ai || r.ai }); }
+  if (hit) { const o = byId.get(hit); byId.set(hit, { ...o, needs: o.needs ?? r.needs, rcpPage: r.rcpPage, gameKeys: r.gameKeys, homepage: o.homepage ?? r.homepage, ai: o.ai || r.ai }); }
   else put({ ...r, source: 'recompendium' });
 }
 for (const r of rl) {
@@ -299,13 +300,14 @@ async function pool(items, n, fn) {
 
 // ---------- GitHub (GraphQL, batched; READMEs make answers big, so 20 per query) ----------
 const GH_FIELDS = `
-  nameWithOwner url homepageUrl isArchived pushedAt stargazerCount description isFork parent { nameWithOwner }
+  nameWithOwner url homepageUrl isArchived pushedAt createdAt stargazerCount description isFork parent { nameWithOwner }
+  licenseInfo { spdxId name } primaryLanguage { name } hasIssuesEnabled
   openGraphImageUrl usesCustomOpenGraphImage owner { avatarUrl }
   defaultBranchRef { name }
   readmeA: object(expression: "HEAD:README.md") { ... on Blob { text } }
   readmeB: object(expression: "HEAD:readme.md") { ... on Blob { text } }
-  latestRelease { tagName name publishedAt url description releaseAssets(first: 50) { nodes { name } } }
-  releases(first: 1, orderBy: {field: CREATED_AT, direction: DESC}) { nodes { tagName name publishedAt url isPrerelease description releaseAssets(first: 50) { nodes { name } } } }
+  latestRelease { tagName name publishedAt url description releaseAssets(first: 50) { nodes { name downloadCount } } }
+  releases(first: 1, orderBy: {field: CREATED_AT, direction: DESC}) { nodes { tagName name publishedAt url isPrerelease description releaseAssets(first: 50) { nodes { name downloadCount } } } }
   refs(refPrefix: "refs/tags/", first: 1, orderBy: {field: TAG_COMMIT_DATE, direction: DESC}) {
     nodes { name target { ... on Commit { committedDate } ... on Tag { tagger { date } target { ... on Commit { committedDate } } } } }
   }`;
@@ -341,12 +343,16 @@ function fromGithub(d, error) {
     ogImage: d.usesCustomOpenGraphImage ? d.openGraphImageUrl : null,
     readmeShot: readme.shot, readmeLogo: readme.logo,
     moved: movedNotice(d.readmeA?.text ?? d.readmeB?.text, d.description),
+    community: communityLinks(d.readmeA?.text ?? d.readmeB?.text),
+    license: d.licenseInfo?.spdxId && d.licenseInfo.spdxId !== 'NOASSERTION' ? d.licenseInfo.spdxId : d.licenseInfo ? 'Other' : null,
+    language: d.primaryLanguage?.name ?? null, created: d.createdAt, issues: d.hasIssuesEnabled ? `${d.url}/issues` : null,
+    description: d.description ?? null,
     forkOf: d.isFork && d.parent ? `github.com/${d.parent.nameWithOwner}`.toLowerCase() : null,
     avatar: d.owner?.avatarUrl ? `${d.owner.avatarUrl}${d.owner.avatarUrl.includes('?') ? '&' : '?'}s=64` : null,
   };
   const rel = d.latestRelease ?? d.releases.nodes[0];
   if (rel) {
-    return { ...out, version: rel.tagName || rel.name, released: rel.publishedAt, releaseUrl: rel.url, prerelease: !d.latestRelease, versionFrom: 'release', notes: rel.description?.slice(0, 6000) ?? null, assets: rel.releaseAssets?.nodes?.map((a) => a.name) ?? [] };
+    return { ...out, version: rel.tagName || rel.name, released: rel.publishedAt, releaseUrl: rel.url, prerelease: !d.latestRelease, versionFrom: 'release', notes: rel.description?.slice(0, 6000) ?? null, assets: rel.releaseAssets?.nodes?.map((a) => a.name) ?? [], downloads: rel.releaseAssets?.nodes?.reduce((n, a) => n + (a.downloadCount ?? 0), 0) || null };
   }
   const tag = d.refs.nodes[0];
   if (tag) {
@@ -359,6 +365,17 @@ function fromGithub(d, error) {
 // ---------- Gitea / Forgejo / Codeberg ----------
 // "This project has moved / is discontinued / goes on as X" near the top of a README or in the repo
 // description. Returns the links found right after the notice, so the successor can be matched.
+// Discord / Reddit / Matrix links in a README: the project's community.
+function communityLinks(readme) {
+  const found = new Map();
+  for (const m of String(readme ?? '').matchAll(/https?:\/\/(?:www\.)?(discord\.gg\/[\w-]+|discord\.com\/invite\/[\w-]+|reddit\.com\/r\/\w+|matrix\.to\/#\/[#!@][\w.:-]+)/gi)) {
+    const u = 'https://' + m[1].replace(/[)\].,*]+$/, '');
+    const label = /discord/i.test(u) ? 'Discord' : /reddit/i.test(u) ? `r/${u.split('/r/')[1]}` : 'Matrix';
+    if (![...found.values()].includes(label)) found.set(u, label);
+    if (found.size >= 3) break;
+  }
+  return [...found].map(([url, label]) => ({ url, label }));
+}
 const MOVED = /no longer (the current project|maintained|developed|being (developed|maintained|updated)|supported|actively (developed|maintained))|(project|repo(sitory)?|development) (is|has been|was) (discontinued|deprecated|abandoned|archived|superseded|retired)|(project|repo(sitory)?|development) (has )?moved to|(continues|goes on|lives on|carries on) (as|at|in)\b|superseded by|\bis (now )?(discontinued|deprecated|unmaintained)\b|merged (in)?to\b.{0,40}\b(project|repo)/i;
 function movedNotice(readme, description) {
   const head = String(readme ?? '').replace(/<!--[\s\S]*?-->/g, '').slice(0, 2500);
@@ -386,6 +403,9 @@ async function fromGitea({ host, owner, name }) {
     const text = await fetch(`${base}/raw/README.md`, { headers: UA, signal: AbortSignal.timeout(15000) }).then((r) => (r.ok ? r.text() : '')).catch(() => '');
     Object.assign(out, (({ shot, logo }) => ({ readmeShot: shot, readmeLogo: logo }))(readmeImages(text, `${repo.html_url}/raw/branch/${repo.default_branch}/`)));
     out.moved = movedNotice(text, repo.description);
+    out.community = communityLinks(text);
+    out.created = repo.created_at; out.language = repo.language || null; out.description = repo.description || null;
+    if (repo.has_issues) out.issues = `${repo.html_url}/issues`;
     const rels = await getJson(`${base}/releases?limit=1`).catch(() => []);
     const rel = rels[0];
     if (rel) return { ...out, version: rel.tag_name || rel.name, released: rel.published_at, releaseUrl: rel.html_url, prerelease: rel.prerelease, versionFrom: 'release', notes: rel.body?.slice(0, 6000) ?? null, assets: (rel.assets ?? []).map((a) => a.name) };
@@ -570,6 +590,11 @@ const out = rows.map((r, i) => {
     abandoned: !!r.abandoned,
     _gameKeys: r.gameKeys ?? [],
     _notes: x.notes ?? null,
+    rcpPage: r.rcpPage ?? null,
+    community: x.community ?? [],
+    license: x.license ?? null, language: x.language ?? null, created: x.created ?? null,
+    issues: x.issues ?? null, downloads: x.downloads ?? null,
+    note2: !r.note && x.description ? x.description : undefined,
     _moved: x.moved ?? null,
     _forkOf: x.forkOf ?? null,
   };
@@ -713,22 +738,45 @@ for (const p of out) {
 for (const p of out) { p.rankStars ??= p.stars ?? 0; delete p._moved; delete p._forkOf; }
 console.log(`superseded: ${out.filter((p) => p.superseded).length} (${['moved', 'fork', 'fork-took-over', 'archived', 'abandoned'].map((w) => `${w} ${out.filter((p) => p.superseded?.why === w).length}`).join(', ')})`);
 
-// ---------- release notes: separate file, loaded only when a details panel opens ----------
-// Split into 32 shards by a hash of the id so a panel only downloads ~1/32 of them.
-const NOTE_SHARDS = 32;
-const shardOf = (id) => { let h = 5381; for (const ch of id) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0; return h % NOTE_SHARDS; };
-const shards = Array.from({ length: NOTE_SHARDS }, () => ({}));
-for (const p of out) {
-  const t = p._notes?.trim();
-  if (t) shards[shardOf(p.id)][p.id] = t.length > 3000 ? t.slice(0, 3000) + '…' : t;
-  delete p._notes;
-}
-mkdirSync('data/notes', { recursive: true });
-shards.forEach((sh, i) => writeFileSync(`data/notes/${i}.json`, JSON.stringify(sh) + '\n'));
-
 out.sort((a, b) => (b.released ?? '').localeCompare(a.released ?? '') || a.game.localeCompare(b.game));
 const generated = new Date().toISOString();
-writeFileSync('data/projects.json', JSON.stringify({ generated, count: out.length, projects: out }, null, 1) + '\n');
+for (const p of out) { if (!p.note && p.note2) p.note = p.note2; delete p.note2; }
+
+// ---------- output ----------
+//  data/index.json     slim list for the shelf, board and filters (what the page loads up front)
+//  data/detail/N.json  everything else per project, in 32 shards by id hash, incl. release notes
+//  data/projects.json  the full combined record, for anyone who wants all of it in one file
+const SHARDS = 32;
+const shardOf = (id) => { let h = 5381; for (const ch of id) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0; return h % SHARDS; };
+const SLIM = ['id', 'game', 'console', 'project', 'url', 'homepage', 'docs', 'cover', 'coverFit', 'icon', 'kind', 'method', 'stage', 'os',
+  'version', 'released', 'releaseUrl', 'prerelease', 'lastCommit', 'stars', 'rankStars', 'ai', 'archived', 'superseded', 'games', 'aliases', 'note', 'mods'];
+const empty = (v) => v == null || v === false || v === '' || (Array.isArray(v) && !v.length);
+const short = (t, n) => (t && t.length > n ? t.slice(0, t.lastIndexOf(' ', n) > n * 0.6 ? t.lastIndexOf(' ', n) : n) + '…' : t);
+const slim = out.map((p) => {
+  const o = {};
+  for (const k of SLIM) if (!empty(p[k])) o[k] = p[k];
+  if (o.note) o.note = short(o.note, 160);
+  if (o.mods) o.mods = o.mods.slice(0, 1);
+  if (o.rankStars === o.stars) delete o.rankStars;
+  if (o.lastCommit) o.lastCommit = o.lastCommit.slice(0, 10);
+  return o;
+});
+const detail = Array.from({ length: SHARDS }, () => ({}));
+for (const p of out) {
+  const o = {};
+  for (const [k, v] of Object.entries(p)) if (!SLIM.includes(k) && !k.startsWith('_') && !empty(v)) o[k] = v;
+  if (p.note && p.note.length > 160) o.note = p.note;
+  if (p.mods?.length > 1) o.mods = p.mods;
+  const t = p._notes?.trim();
+  if (t) o.relnotes = t.length > 3000 ? t.slice(0, 3000) + '…' : t;
+  detail[shardOf(p.id)][p.id] = o;
+  delete p._notes;
+}
+const withStamp = (obj) => `{"generated":${JSON.stringify(generated)},\n${JSON.stringify(obj).slice(1)}\n`;
+writeFileSync('data/index.json', withStamp({ count: slim.length, projects: slim }));
+mkdirSync('data/detail', { recursive: true });
+detail.forEach((sh, i) => writeFileSync(`data/detail/${i}.json`, JSON.stringify(sh) + '\n'));
+writeFileSync('data/projects.json', withStamp({ count: out.length, projects: out }));
 
 const n = (f) => out.filter(f).length;
 console.log(`${n((p) => p.mods.length)} projects with mod pages, ${n((p) => p.games)} multi-game projects, ${n((p) => !p.os.length)} with unknown OS`);
