@@ -299,7 +299,7 @@ async function pool(items, n, fn) {
 
 // ---------- GitHub (GraphQL, batched; READMEs make answers big, so 20 per query) ----------
 const GH_FIELDS = `
-  nameWithOwner url homepageUrl isArchived pushedAt stargazerCount
+  nameWithOwner url homepageUrl isArchived pushedAt stargazerCount description isFork parent { nameWithOwner }
   openGraphImageUrl usesCustomOpenGraphImage owner { avatarUrl }
   defaultBranchRef { name }
   readmeA: object(expression: "HEAD:README.md") { ... on Blob { text } }
@@ -340,6 +340,8 @@ function fromGithub(d, error) {
     archived: d.isArchived, lastCommit: d.pushedAt, stars: d.stargazerCount, repoState: 'ok',
     ogImage: d.usesCustomOpenGraphImage ? d.openGraphImageUrl : null,
     readmeShot: readme.shot, readmeLogo: readme.logo,
+    moved: movedNotice(d.readmeA?.text ?? d.readmeB?.text, d.description),
+    forkOf: d.isFork && d.parent ? `github.com/${d.parent.nameWithOwner}`.toLowerCase() : null,
     avatar: d.owner?.avatarUrl ? `${d.owner.avatarUrl}${d.owner.avatarUrl.includes('?') ? '&' : '?'}s=64` : null,
   };
   const rel = d.latestRelease ?? d.releases.nodes[0];
@@ -355,6 +357,27 @@ function fromGithub(d, error) {
 }
 
 // ---------- Gitea / Forgejo / Codeberg ----------
+// "This project has moved / is discontinued / goes on as X" near the top of a README or in the repo
+// description. Returns the links found right after the notice, so the successor can be matched.
+const MOVED = /no longer (the current project|maintained|developed|being (developed|maintained|updated)|supported|actively (developed|maintained))|(project|repo(sitory)?|development) (is|has been|was) (discontinued|deprecated|abandoned|archived|superseded|retired)|(project|repo(sitory)?|development) (has )?moved to|(continues|goes on|lives on|carries on) (as|at|in)\b|superseded by|\bis (now )?(discontinued|deprecated|unmaintained)\b|merged (in)?to\b.{0,40}\b(project|repo)/i;
+function movedNotice(readme, description) {
+  const head = String(readme ?? '').replace(/<!--[\s\S]*?-->/g, '').slice(0, 2500);
+  for (const [text, isDesc] of [[String(description ?? ''), true], [head, false]]) {
+    const m = text.match(MOVED);
+    if (!m) continue;
+    // In a README it has to be an actual notice: a > callout, a heading or bold text, not prose,
+    // a table row or a bullet list ("Switch build (unmaintained)").
+    if (!isDesc) {
+      const line = text.slice(text.lastIndexOf('\n', m.index) + 1, (text.indexOf('\n', m.index) + 1 || text.length + 1) - 1);
+      if (!/^\s*(>|#)/.test(line) && !/\*\*[^*]*$/.test(text.slice(0, m.index).split('\n').pop())) continue;
+    }
+    const after = text.slice(Math.max(0, m.index - 300), m.index + 900);
+    const links = [...after.matchAll(/https?:\/\/[^\s)<>"'\]]+/g)].map((x) => x[0].replace(/[.,;:]+$/, ''));
+    return { phrase: m[0], links };
+  }
+  return null;
+}
+
 async function fromGitea({ host, owner, name }) {
   const base = `https://${host}/api/v1/repos/${owner}/${name}`;
   try {
@@ -362,6 +385,7 @@ async function fromGitea({ host, owner, name }) {
     const out = { homepage: repo.website || null, archived: repo.archived, lastCommit: repo.updated_at, stars: repo.stars_count, repoState: 'ok', avatar: repo.owner?.avatar_url ?? null };
     const text = await fetch(`${base}/raw/README.md`, { headers: UA, signal: AbortSignal.timeout(15000) }).then((r) => (r.ok ? r.text() : '')).catch(() => '');
     Object.assign(out, (({ shot, logo }) => ({ readmeShot: shot, readmeLogo: logo }))(readmeImages(text, `${repo.html_url}/raw/branch/${repo.default_branch}/`)));
+    out.moved = movedNotice(text, repo.description);
     const rels = await getJson(`${base}/releases?limit=1`).catch(() => []);
     const rel = rels[0];
     if (rel) return { ...out, version: rel.tag_name || rel.name, released: rel.published_at, releaseUrl: rel.html_url, prerelease: rel.prerelease, versionFrom: 'release', notes: rel.body?.slice(0, 6000) ?? null, assets: (rel.assets ?? []).map((a) => a.name) };
@@ -546,6 +570,8 @@ const out = rows.map((r, i) => {
     abandoned: !!r.abandoned,
     _gameKeys: r.gameKeys ?? [],
     _notes: x.notes ?? null,
+    _moved: x.moved ?? null,
+    _forkOf: x.forkOf ?? null,
   };
 });
 
@@ -632,6 +658,59 @@ for (const p of out) {
   p.alts = [...alts].slice(0, 60);
   delete p._keys; delete p._gameKeys;
 }
+
+// ---------- superseded projects ----------
+// A project is hidden by default (still listed with a filter) when it points somewhere else:
+//  - its README/description says it's discontinued or moved, and links the successor (NX2navi -> Triforce)
+//  - it's a GitHub fork of a project we list, with fewer stars and no newer release of its own
+//  - the original went quiet while a fork of it kept shipping (the fork takes over)
+//  - it's archived or marked abandoned while another project for the same game is active
+const DAY_MS = 86400000;
+const ageDays = (d) => (d ? (Date.now() - Date.parse(d)) / DAY_MS : Infinity);
+const byKey = new Map(), byHost = new Map(), byIdOut = new Map();
+const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, '').toLowerCase(); } catch { return null; } };
+for (const p of out) {
+  byIdOut.set(p.id, p);
+  const k = repoKey(p.url); if (k) byKey.set(k, p.id);
+  const h = hostOf(p.homepage); if (h && !/github\.io$|itch\.io$|discord|youtube|reddit|twitter|x\.com/.test(h)) byHost.set(h, byHost.has(h) ? null : p.id);
+}
+const findProject = (u) => byKey.get(repoKey(u)) ?? byHost.get(hostOf(u)) ?? null;
+const active = (p) => ageDays(p.released) < 180 || ageDays(p.lastCommit) < 120;
+const supersede = (p, by, why) => { if (!p.superseded && by !== p.id) p.superseded = { by, why }; };
+for (const p of out) {
+  if (p._moved) {
+    const by = p._moved.links.map(findProject).find((id) => id && id !== p.id) ?? null;
+    supersede(p, by, 'moved');
+  }
+}
+for (const p of out) {
+  const parentId = p._forkOf ? byKey.get(p._forkOf) : null;
+  const parent = parentId && byIdOut.get(parentId);
+  if (!parent || parent.id === p.id) continue;
+  // Only forks of the same game: plenty of repos are forked from another port as a template.
+  if (!(parent.alts ?? []).includes(p.id) && !(p.alts ?? []).includes(parent.id)) continue;
+  const forkNewer = (p.released ?? '') > (parent.released ?? '');
+  const fs = p.stars ?? 0, ps = parent.stars ?? 0;
+  if (forkNewer && !active(parent) && ageDays(p.released) < 180 && fs >= Math.max(10, ps * 0.05)) supersede(parent, p.id, 'fork-took-over');
+  else if (!forkNewer && fs < 50 && fs < ps * 0.1) supersede(p, parent.id, 'fork');
+}
+for (const p of out) {
+  if (p.superseded || !(p.archived || p.abandoned)) continue;
+  const best = (p.alts ?? []).map((id) => byIdOut.get(id)).filter((a) => a && !a.superseded && active(a) && a.console === p.console)
+    .sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0))[0];
+  if (best) supersede(p, best.id, p.archived ? 'archived' : 'abandoned');
+}
+// Follow chains (A -> B -> C) and credit each successor with the stars of what it replaced.
+for (const p of out) {
+  if (!p.superseded?.by) continue;
+  let to = p.superseded.by, hops = 0;
+  while (byIdOut.get(to)?.superseded?.by && hops++ < 5) to = byIdOut.get(to).superseded.by;
+  p.superseded.by = to;
+  const succ = byIdOut.get(to);
+  if (succ) { succ.carries = [...(succ.carries ?? []), p.id]; succ.rankStars = (succ.rankStars ?? succ.stars ?? 0) + (p.stars ?? 0); }
+}
+for (const p of out) { p.rankStars ??= p.stars ?? 0; delete p._moved; delete p._forkOf; }
+console.log(`superseded: ${out.filter((p) => p.superseded).length} (${['moved', 'fork', 'fork-took-over', 'archived', 'abandoned'].map((w) => `${w} ${out.filter((p) => p.superseded?.why === w).length}`).join(', ')})`);
 
 // ---------- release notes: separate file, loaded only when a details panel opens ----------
 // Split into 32 shards by a hash of the id so a panel only downloads ~1/32 of them.

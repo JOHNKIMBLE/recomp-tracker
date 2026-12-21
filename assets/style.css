@@ -367,3 +367,17 @@ h3 small { font: 600 11px var(--mono); color: var(--muted); margin-left: 6px; }
 .d-alt-head { margin: 14px 0 6px; font: 700 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c); display: flex; align-items: center; gap: 8px; }
 .d-alt-head::before { content: ''; width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
 .d-alt-head small { color: var(--muted); letter-spacing: 0; }
+
+/* ---------- superseded ---------- */
+.case.old { opacity: .62; }
+.case.old:hover { opacity: 1; }
+.moved { align-self: flex-start; font: 700 10.5px var(--mono); letter-spacing: .04em; color: #ffd27a; background: rgba(255,176,0,.12); border: 1px solid rgba(255,176,0,.35); border-radius: 999px; padding: 2px 9px; text-decoration: none; }
+.moved[href]:hover { background: var(--amber); color: #1a1406; }
+.d-moved, .d-carries { margin: 12px 0 0; padding: 9px 13px; border-radius: 10px; font-size: 14px; }
+.d-moved { background: rgba(255,176,0,.1); border: 1px solid rgba(255,176,0,.4); color: #ffe2a8; }
+.d-carries { background: rgba(74,222,128,.08); border: 1px solid rgba(74,222,128,.35); color: #c9f5d9; }
+.d-moved a, .d-carries a { color: #fff; font-weight: 700; }
+.d-carries small { color: var(--muted); }
+.d-alts li.old { opacity: .55; }
+.d-alts em { font: 600 10px var(--mono); font-style: normal; color: #ffd27a; margin-left: 6px; }
+.toggle small { color: var(--muted); font: 11px var(--mono); }

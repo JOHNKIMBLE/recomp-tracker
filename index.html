@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=7487403e4a">
+  <link rel="stylesheet" href="assets/style.css?v=4ec2c1b058">
 </head>
 <body>
   <header class="mast">
@@ -64,10 +64,11 @@
       <select id="sort" aria-label="Sort">
         <option value="released">Newest release</option>
         <option value="game">Game A–Z</option>
-        <option value="stars">Most starred</option>
+        <option value="stars">Biggest first</option>
         <option value="stage">Most playable</option>
       </select>
       <label class="toggle"><input type="checkbox" id="f-live" checked><span>Hide dead links</span></label>
+      <label class="toggle" title="Projects that moved, were discontinued, or are minor forks of a bigger project"><input type="checkbox" id="f-old"><span>Show superseded <small id="old-n"></small></span></label>
       <div class="view" role="group" aria-label="Layout">
         <button type="button" data-view="shelf" aria-pressed="true">▦ Tiles</button>
         <button type="button" data-view="list" aria-pressed="false">☰ List</button>
@@ -111,6 +112,6 @@
     </li>
   </template>
 
-  <script src="assets/app.js?v=16ab36bae1" type="module"></script>
+  <script src="assets/app.js?v=ed23f43585" type="module"></script>
 </body>
 </html>

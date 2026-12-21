@@ -82,7 +82,7 @@ function flap(text, len, cls = '') {
   return `<span class="flap ${cls}">${[...t].map((ch) => `<i data-ch="${esc(ch)}">${esc(ch)}</i>`).join('')}</span>`;
 }
 function renderBoard() {
-  const all = state.all.filter((p) => p.released && !DEAD.has(p.stage) && inKindTab(p) && (!state.os || (p.os ?? []).includes(state.os))).sort((a, b) => b.released.localeCompare(a.released)).slice(0, BOARD_ROWS * BOARD_PAGES);
+  const all = state.all.filter((p) => p.released && !DEAD.has(p.stage) && !p.superseded && inKindTab(p) && (!state.os || (p.os ?? []).includes(state.os))).sort((a, b) => b.released.localeCompare(a.released)).slice(0, BOARD_ROWS * BOARD_PAGES);
   const pages = Math.ceil(all.length / BOARD_ROWS);
   state.boardPage = Math.max(0, Math.min(state.boardPage, pages - 1));
   const latest = all.slice(state.boardPage * BOARD_ROWS, (state.boardPage + 1) * BOARD_ROWS);
@@ -134,7 +134,8 @@ function renderCounters() {
 const inKindTab = (p) => (state.kind === 'follow' ? isFollowed(p) : p.kind === state.kind);
 function renderNav() {
   const inOs = (p) => !state.os || (p.os ?? []).includes(state.os);
-  const live = (p) => !($('#f-live').checked && DEAD.has(p.stage));
+  const live = (p) => !($('#f-live').checked && DEAD.has(p.stage)) && (!p.superseded || $('#f-old').checked || state.kind === 'follow');
+  $('#old-n').textContent = `(${state.all.filter((p) => p.superseded && inKindTab(p)).length})`;
   const kindCount = (k) => state.all.filter((p) => p.kind === k && inOs(p) && live(p)).length;
   const followed = state.all.filter(isFollowed);
   const updates = followed.filter(hasUpdate).length;
@@ -193,6 +194,15 @@ function card(p, i) {
   star.dataset.id = p.id;
   star.setAttribute('aria-pressed', String(isFollowed(p)));
   if (hasUpdate(p)) el.classList.add('updated');
+  if (p.superseded) {
+    el.classList.add('old');
+    const to = p.superseded.by && state.all.find((x) => x.id === p.superseded.by);
+    const tag = document.createElement('a');
+    tag.className = 'moved';
+    tag.textContent = to ? `→ now ${to.project}` : WHY[p.superseded.why] ?? 'superseded';
+    if (to) { tag.href = `#p=${to.id}`; tag.dataset.id = to.id; }
+    $('.body', el).prepend(tag);
+  }
 
   const art = $('.art', el);
   art.href = `#p=${p.id}`;
@@ -251,6 +261,7 @@ function filtered() {
   const now = Date.now();
   return state.all.filter((p) => {
     if (live && DEAD.has(p.stage) && !stage) return false;
+    if (p.superseded && !$('#f-old').checked && state.kind !== 'follow') return false;
     if (!inKindTab(p)) return false;
     if (state.maker && makerOf(p.console) !== state.maker) return false;
     if (state.console && p.console !== state.console) return false;
@@ -266,7 +277,7 @@ function filtered() {
 const SORTS = {
   released: (a, b) => (b.released ?? '').localeCompare(a.released ?? '') || (b.lastCommit ?? '').localeCompare(a.lastCommit ?? ''),
   game: (a, b) => a.game.localeCompare(b.game),
-  stars: (a, b) => (b.stars ?? -1) - (a.stars ?? -1),
+  stars: (a, b) => (b.rankStars ?? b.stars ?? -1) - (a.rankStars ?? a.stars ?? -1),
   stage: (a, b) => STAGE_ORDER.indexOf(a.stage) - STAGE_ORDER.indexOf(b.stage) || (b.released ?? '').localeCompare(a.released ?? ''),
 };
 
@@ -298,6 +309,7 @@ function readUrl() {
   $('#f-age').value = p.get('age') ?? '';
   $('#sort').value = SORTS[p.get('sort')] ? p.get('sort') : 'released';
   $('#f-live').checked = p.get('all') !== '1';
+  $('#f-old').checked = p.get('old') === '1';
 }
 function writeUrl() {
   const p = new URLSearchParams();
@@ -312,6 +324,7 @@ function writeUrl() {
   set('age', $('#f-age').value);
   if ($('#sort').value !== 'released') p.set('sort', $('#sort').value);
   if (!$('#f-live').checked) p.set('all', '1');
+  if ($('#f-old').checked) p.set('old', '1');
   history.replaceState(null, '', p.toString() ? `#${p}` : location.pathname + location.search);
 }
 
@@ -330,7 +343,7 @@ async function main() {
 
   let t;
   $('#q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 140); });
-  for (const id of ['#f-method', '#f-stage', '#f-age', '#f-live', '#sort']) $(id).addEventListener('change', render);
+  for (const id of ['#f-method', '#f-stage', '#f-age', '#f-live', '#f-old', '#sort']) $(id).addEventListener('change', render);
   $('#osbar').addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -431,10 +444,30 @@ function sourceOf(p) {
 const NO_COPY = new Set(['PC', 'Multi', 'Other', 'Mobile']);
 const needsLine = (p) => p.needs ?? (p.kind === 'port' && !NO_COPY.has(p.console) ? `Your own copy of the ${sourceOf(p)} version of ${p.games?.length ? 'each game' : p.game.replace(/\s*\(.*$/, '')}.` : null);
 
+const WHY = { moved: 'discontinued', fork: 'minor fork', 'fork-took-over': 'continued by a fork', archived: 'archived', abandoned: 'abandoned' };
+const fmtK = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : String(n));
+function supersededBanner(p) {
+  const find = (id) => state.all.find((x) => x.id === id || x.aliases?.includes(id));
+  const parts = [];
+  if (p.superseded) {
+    const to = p.superseded.by && find(p.superseded.by);
+    const text = {
+      moved: 'This project is no longer the current one',
+      fork: 'This is a smaller fork',
+      'fork-took-over': 'Development moved to a fork',
+      archived: 'This repo is archived',
+      abandoned: 'This project was abandoned',
+    }[p.superseded.why] ?? 'Superseded';
+    parts.push(`<div class="d-moved">${esc(text)}${to ? `. Use <a href="#p=${esc(to.id)}">${esc(to.project)}</a> instead${to.version ? ` <span class="mono">${esc(to.version)}</span>` : ''}.` : '.'}</div>`);
+  }
+  const carried = (p.carries ?? []).map(find).filter(Boolean);
+  if (carried.length) parts.push(`<div class="d-carries">Continues ${carried.map((c) => `<a href="#p=${esc(c.id)}">${esc(c.project)}</a>${c.stars ? ` <small>★ ${fmtK(c.stars)}</small>` : ''}`).join(', ')}</div>`);
+  return parts.join('');
+}
 function altsHtml(p) {
   const alts = (p.alts ?? []).map((id) => state.all.find((x) => x.id === id || x.aliases?.includes(id))).filter((x) => x && x.id !== p.id);
   const uniq = [...new Map(alts.map((a) => [a.id, a])).values()]
-    .sort((a, b) => STAGE_ORDER.indexOf(a.stage) - STAGE_ORDER.indexOf(b.stage) || (b.released ?? '').localeCompare(a.released ?? ''));
+    .sort((a, b) => !!a.superseded - !!b.superseded || (b.rankStars ?? 0) - (a.rankStars ?? 0) || (b.released ?? '').localeCompare(a.released ?? ''));
   if (!uniq.length) return '';
   // Group by the copy you'd need: this project's version first, then the biggest groups.
   const groups = new Map();
@@ -442,9 +475,9 @@ function altsHtml(p) {
   const mine = sourceOf(p);
   const order = [...groups.keys()].sort((a, b) => (b === mine) - (a === mine) || groups.get(b).length - groups.get(a).length);
   const row = (a) => `
-    <li><a href="#p=${esc(a.id)}" style="--c:${colorFor(a.console)}">
+    <li class="${a.superseded ? 'old' : ''}"><a href="#p=${esc(a.id)}" style="--c:${colorFor(a.console)}">
       ${safeUrl(a.icon) ? `<img src="${esc(a.icon)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="ph"></span>'}
-      <span class="a-main"><b>${esc(a.project)}</b><small>${esc(a.method)}${(a.os ?? []).length ? ` · ${esc(a.os.join(', '))}` : ''}${a.games?.length ? ` · ${a.games.length} games` : ''}</small></span>
+      <span class="a-main"><b>${esc(a.project)}${a.superseded ? ' <em>superseded</em>' : ''}</b><small>${(a.rankStars ?? 0) > 0 ? `★ ${fmtK(a.rankStars)} · ` : ''}${esc(a.method)}${(a.os ?? []).length ? ` · ${esc(a.os.join(', '))}` : ''}${a.games?.length ? ` · ${a.games.length} games` : ''}</small></span>
       <span class="a-ver">${a.version ? `<span class="mono">${esc(a.version)}</span>` : ''}<small>${a.released ? ago(a.released) : esc(a.stage)}</small></span>
     </a></li>`;
   return `<h3>Other ways to play this game <small>${uniq.length}</small></h3>` + order.map((src) => {
@@ -502,6 +535,7 @@ function openDetail(id) {
     ${hero}
     <div class="d-main" style="--c:${color}">
       <div class="d-tags"><button type="button" class="d-follow" data-id="${esc(p.id)}" aria-pressed="${isFollowed(p)}">${isFollowed(p) ? '★ Following' : '☆ Follow'}</button><span class="d-console">${esc(sourceOf(p))}</span><span>${esc(p.method)}</span><span class="pill st-${esc(p.stage.replace(/\s+/g, '-'))}"><span class="led"></span>${esc(p.stage)}</span>${p.ai ? '<span class="ai">AI-assisted</span>' : ''}${p.archived ? '<span>archived</span>' : ''}${p.abandoned ? '<span>abandoned</span>' : ''}${p.inLauncher ? '<span class="rl" title="Installable from RecompLauncher">in RecompLauncher</span>' : ''}</div>
+      ${supersededBanner(p)}
       <h2>${esc(p.game)}</h2>
       <p class="d-proj">${safeUrl(p.icon) ? `<img src="${esc(p.icon)}" alt="" referrerpolicy="no-referrer">` : ''}${esc(p.project)}${p.url ? ` <span>· ${esc(host(p.url))}</span>` : ''}</p>
       ${p.note ? `<p class="d-note">${esc(p.note)}</p>` : ''}
