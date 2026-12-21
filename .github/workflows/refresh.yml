@@ -1,0 +1,40 @@
+name: Refresh project data
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'   # every 6 hours
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['data/extras.json', 'data/overrides.json', 'scripts/build.mjs']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build data/projects.json
+        run: node scripts/build.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Only "generated" changing isn't worth a commit.
+          if git diff --quiet -I '"generated"' -- data/projects.json; then
+            echo "No project changes"; exit 0
+          fi
+          git add data/projects.json
+          git commit -m "Refresh project data"
+          git push

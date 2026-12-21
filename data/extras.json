@@ -1,0 +1,46 @@
+[
+  {
+    "id": "triforce-oot",
+    "game": "The Legend of Zelda: Ocarina of Time (Switch 2 edition)",
+    "console": "Switch",
+    "project": "Triforce",
+    "url": "https://git.triforceproject.com/triforce/source",
+    "releaseRepo": "https://git.triforceproject.com/triforce/downloads",
+    "homepage": "https://triforceproject.com",
+    "method": "Static recompilation",
+    "stage": "Working",
+    "platforms": [
+      "Windows"
+    ],
+    "note": "Native PC recomp of the Switch 2 Ocarina of Time release with a Vulkan renderer; merged with NX2navi and Hookshot. Hosted on its own Forgejo, not GitHub. Needs your own copy.",
+    "cover": "https://triforceproject.com/art/crest_dim.webp",
+    "coverFit": "logo"
+  },
+  {
+    "id": "triforce-recompiled-tfh",
+    "game": "The Legend of Zelda: Tri Force Heroes",
+    "console": "Other",
+    "project": "Triforce-Recompiled",
+    "url": "https://github.com/Tillundmausi/Triforce-Recompiled",
+    "method": "Static recompilation",
+    "stage": "Beta",
+    "platforms": [
+      "Windows"
+    ],
+    "note": "3DS recomp: modern controls, character switching, online co-op over Steam. Self-described as vibe-coded."
+  },
+  {
+    "id": "vodka-gta6",
+    "game": "Grand Theft Auto VI",
+    "console": "Xbox Series",
+    "project": "VODKA",
+    "url": "https://github.com/skuza-oss/vodka",
+    "method": "Compatibility layer",
+    "stage": "Beta",
+    "platforms": [
+      "Windows",
+      "Linux"
+    ],
+    "note": "D3D12 Xbox Series compatibility layer + launcher, not a static recomp. Fork of larp, whose repo was DMCA'd by Take-Two on 2026-12-16."
+  }
+]
