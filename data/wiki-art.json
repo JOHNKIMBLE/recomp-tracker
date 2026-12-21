@@ -2109,6 +2109,11 @@
   "page": "https://en.wikipedia.org/wiki/Ecstatica_II",
   "checked": "2026-12-21T18:13:07.268Z"
  },
+ "Eden": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-21T19:11:46.615Z"
+ },
  "Eggs of Steel: Charlie's Eggcellent Adventure": {
   "img": "https://upload.wikimedia.org/wikipedia/en/a/a1/Eggs_of_Steel_Charlie%27s_Eggcellent_Adventure_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Eggs_of_Steel%3A_Charlie's_Eggcellent_Adventure",
@@ -3323,6 +3328,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/9/93/James_Pond_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/James_Pond_3",
   "checked": "2026-12-21T17:53:11.476Z"
+ },
+ "Jazz Jackrabbit": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/b/b4/Jazz_Jackrabbit.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Jazz_Jackrabbit",
+  "checked": "2026-12-21T19:11:46.615Z"
  },
  "Jet Force Gemini": {
   "img": "https://upload.wikimedia.org/wikipedia/en/1/1a/Jet_Force_Gemini_box.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -6183,6 +6193,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/9/95/Silent_Hill_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Silent_Hill_2",
   "checked": "2026-12-21T17:53:06.206Z"
+ },
+ "Silent Hill 2: Streets of Rage": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-21T19:11:46.615Z"
  },
  "Silent Hill 3": {
   "img": "https://upload.wikimedia.org/wikipedia/en/c/ca/Sh3_boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
