@@ -29,6 +29,11 @@
   "page": "https://en.wikipedia.org/wiki/Ship_of_Harkinian",
   "checked": "2026-12-21T17:01:12.873Z"
  },
+ "3dsrecomp": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-21T17:25:27.021Z"
+ },
  "4D Sports Boxing": {
   "img": "https://upload.wikimedia.org/wikipedia/en/b/b6/4D_Sports_Boxing_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/4D_Sports_Boxing",
@@ -1039,6 +1044,11 @@
   "page": "https://en.wikipedia.org/wiki/Final_Fantasy_XIII",
   "checked": "2026-12-21T16:54:01.316Z"
  },
+ "Final Fantasy XV": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/5/5a/FF_XV_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Final_Fantasy_XV",
+  "checked": "2026-12-21T17:25:27.021Z"
+ },
  "Fire Emblem Fates: Special Edition": {
   "img": null,
   "page": null,
@@ -1338,6 +1348,11 @@
   "img": null,
   "page": null,
   "checked": "2026-12-21T17:00:52.996Z"
+ },
+ "Hedge Mod Manager": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-21T17:25:27.021Z"
  },
  "Hellnight": {
   "img": "https://upload.wikimedia.org/wikipedia/en/6/6e/Hellnight.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -1734,6 +1749,11 @@
   "page": "https://en.wikipedia.org/wiki/Mercenaries%3A_Playground_of_Destruction",
   "checked": "2026-12-21T17:00:50.386Z"
  },
+ "Mesen 2": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-21T17:25:27.021Z"
+ },
  "Mesen": {
   "img": null,
   "page": null,
@@ -1878,6 +1898,16 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/f/f7/MotorStorm_Arctic_Edge.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/MotorStorm%3A_Arctic_Edge",
   "checked": "2026-12-21T17:00:50.386Z"
+ },
+ "N64ModernRuntime": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-21T17:25:27.021Z"
+ },
+ "N64Recomp": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-21T17:25:27.021Z"
  },
  "NCAA Football 10": {
   "img": "https://upload.wikimedia.org/wikipedia/en/0/0d/NCAA_Football_10_Crabtree_Xbox_360_c.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -2033,6 +2063,16 @@
   "img": null,
   "page": null,
   "checked": "2026-12-21T17:00:52.996Z"
+ },
+ "PCSX2": {
+  "img": "https://upload.wikimedia.org/wikipedia/commons/2/2b/PCSX2_logo4.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/PCSX2",
+  "checked": "2026-12-21T17:25:27.021Z"
+ },
+ "PS2Recomp": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-21T17:25:27.021Z"
  },
  "PSP games": {
   "img": null,
@@ -2294,6 +2334,11 @@
   "page": "https://en.wikipedia.org/wiki/R%3A_Racing_Evolution",
   "checked": "2026-12-21T17:10:27.504Z"
  },
+ "RT64": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-21T17:25:27.021Z"
+ },
  "Rage Racer": {
   "img": "https://upload.wikimedia.org/wikipedia/en/4/4b/RageRacerBox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Rage_Racer",
@@ -2333,6 +2378,11 @@
   "img": null,
   "page": null,
   "checked": "2026-12-21T17:01:10.295Z"
+ },
+ "RecompLauncher SDK": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-21T17:25:27.021Z"
  },
  "Resident Evil - Code: Veronica X": {
   "img": "https://upload.wikimedia.org/wikipedia/en/4/44/RECV_boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -2608,6 +2658,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/e/e9/PC88_Snatcher_Front.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Snatcher_(video_game)",
   "checked": "2026-12-21T17:00:45.110Z"
+ },
+ "Snes9x": {
+  "img": "https://upload.wikimedia.org/wikipedia/commons/b/bd/SNES9X_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Snes9x",
+  "checked": "2026-12-21T17:25:27.021Z"
  },
  "Sonic 06 Demo": {
   "img": null,
@@ -3649,6 +3704,16 @@
   "page": "https://en.wikipedia.org/wiki/Xenogears",
   "checked": "2026-12-21T17:01:12.873Z"
  },
+ "XenonRecomp": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-21T17:25:27.021Z"
+ },
+ "XenosRecomp": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-21T17:25:27.021Z"
+ },
  "Yakuza": {
   "img": "https://upload.wikimedia.org/wikipedia/en/e/e4/Yakuza-sega.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Yakuza_(video_game)",
@@ -3673,6 +3738,16 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/8/8b/Zone_of_the_Enders_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Zone_of_the_Enders_(video_game)",
   "checked": "2026-12-21T16:54:01.068Z"
+ },
+ "decomp-toolkit": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-21T17:25:27.021Z"
+ },
+ "decomp.me": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-21T17:25:27.021Z"
  },
  "dxx-redux": {
   "img": null,
@@ -3704,9 +3779,24 @@
   "page": null,
   "checked": "2026-12-21T17:01:12.873Z"
  },
+ "libsm64": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-21T17:25:27.021Z"
+ },
+ "libultraship": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-21T17:25:27.021Z"
+ },
  "vkQuake": {
   "img": null,
   "page": null,
   "checked": "2026-12-21T17:01:10.295Z"
+ },
+ "xboxrecomp": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-21T17:25:27.021Z"
  }
 }

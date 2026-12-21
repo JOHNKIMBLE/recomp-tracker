@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=b0cab22013">
 </head>
 <body>
   <header class="mast">
@@ -43,15 +43,11 @@
   </header>
 
   <main class="wrap">
-    <div class="osbar" role="group" aria-label="Runs on" id="osbar">
-      <span class="osbar-label">Runs on</span>
-      <button type="button" data-os="Windows">Windows</button>
-      <button type="button" data-os="Linux" title="Native Linux builds (Windows builds may still run under Proton)">Linux</button>
-      <button type="button" data-os="macOS">macOS</button>
-      <button type="button" data-os="Android">Android</button>
-      <button type="button" data-os="iOS">iOS</button>
-      <button type="button" data-os="">Any</button>
+    <nav class="kinds" id="kinds" aria-label="What to show"></nav>
+    <div class="filters-top">
+      <div class="osbar" role="group" aria-label="Runs on" id="osbar"></div>
     </div>
+    <nav class="makers" id="makers" aria-label="Filter by maker"></nav>
     <nav class="consoles" id="consoles" aria-label="Filter by console"></nav>
 
     <section class="toolbar" aria-label="Filters">
@@ -114,6 +110,6 @@
     </li>
   </template>
 
-  <script src="assets/app.js" type="module"></script>
+  <script src="assets/app.js?v=dae0b5a7e3" type="module"></script>
 </body>
 </html>

@@ -1,0 +1,259 @@
+[
+ {
+  "id": "tool-n64recomp",
+  "game": "N64Recomp",
+  "project": "N64Recomp",
+  "console": "N64",
+  "url": "https://github.com/N64Recomp/N64Recomp",
+  "method": "Recompiler",
+  "stage": "Working",
+  "kind": "tool",
+  "note": "Static recompiler that turns N64 MIPS code into C; the engine behind the N64 recomp wave.",
+  "platforms": [
+   "Windows",
+   "Linux",
+   "macOS"
+  ]
+ },
+ {
+  "id": "tool-n64modernruntime",
+  "game": "N64ModernRuntime",
+  "project": "N64ModernRuntime",
+  "console": "N64",
+  "url": "https://github.com/N64Recomp/N64ModernRuntime",
+  "method": "Runtime / framework",
+  "stage": "Working",
+  "kind": "tool",
+  "note": "Runtime shared by the N64 recomps (input, audio, saves, mods).",
+  "platforms": [
+   "Windows",
+   "Linux",
+   "macOS"
+  ]
+ },
+ {
+  "id": "tool-rt64",
+  "game": "RT64",
+  "project": "RT64",
+  "console": "N64",
+  "url": "https://github.com/rt64/rt64",
+  "method": "Renderer",
+  "stage": "Working",
+  "kind": "tool",
+  "note": "N64 renderer used by the recomps: widescreen, high framerate, ray tracing.",
+  "platforms": [
+   "Windows",
+   "Linux",
+   "macOS"
+  ]
+ },
+ {
+  "id": "tool-xenonrecomp",
+  "game": "XenonRecomp",
+  "project": "XenonRecomp",
+  "console": "Xbox 360",
+  "url": "https://github.com/hedge-dev/XenonRecomp",
+  "method": "Recompiler",
+  "stage": "Working",
+  "kind": "tool",
+  "note": "Xbox 360 PowerPC to C++ recompiler (Unleashed Recompiled).",
+  "platforms": [
+   "Windows",
+   "Linux",
+   "macOS"
+  ]
+ },
+ {
+  "id": "tool-xenosrecomp",
+  "game": "XenosRecomp",
+  "project": "XenosRecomp",
+  "console": "Xbox 360",
+  "url": "https://github.com/hedge-dev/XenosRecomp",
+  "method": "Recompiler",
+  "stage": "Working",
+  "kind": "tool",
+  "note": "Converts Xbox 360 shaders to HLSL.",
+  "platforms": [
+   "Windows",
+   "Linux",
+   "macOS"
+  ]
+ },
+ {
+  "id": "tool-rexglue",
+  "game": "ReXGlue SDK",
+  "project": "ReXGlue SDK",
+  "console": "Xbox 360",
+  "url": "https://github.com/rexglue/rexglue-sdk",
+  "method": "Runtime / framework",
+  "stage": "Working",
+  "kind": "tool",
+  "note": "Xbox 360 recompilation runtime and toolkit behind many 2026 recomps.",
+  "platforms": [
+   "Windows",
+   "Linux",
+   "macOS"
+  ]
+ },
+ {
+  "id": "tool-ps2recomp",
+  "game": "PS2Recomp",
+  "project": "PS2Recomp",
+  "console": "PS2",
+  "url": "https://github.com/ran-j/PS2Recomp",
+  "method": "Recompiler",
+  "stage": "Working",
+  "kind": "tool",
+  "note": "PS2 static recompiler and runtime for native PC ports.",
+  "platforms": [
+   "Windows",
+   "Linux",
+   "macOS"
+  ]
+ },
+ {
+  "id": "tool-xboxrecomp",
+  "game": "xboxrecomp",
+  "project": "xboxrecomp",
+  "console": "Xbox",
+  "url": "https://github.com/sp00nznet/xboxrecomp",
+  "method": "Recompiler",
+  "stage": "Working",
+  "kind": "tool",
+  "note": "Original Xbox static recompilation toolkit.",
+  "platforms": [
+   "Windows",
+   "Linux",
+   "macOS"
+  ]
+ },
+ {
+  "id": "tool-3dsrecomp",
+  "game": "3dsrecomp",
+  "project": "3dsrecomp",
+  "console": "3DS",
+  "url": "https://github.com/fearkov/3dsrecomp",
+  "method": "Recompiler",
+  "stage": "Early",
+  "kind": "tool",
+  "note": "3DS static recompilation toolkit.",
+  "platforms": [
+   "Windows",
+   "Linux",
+   "macOS"
+  ]
+ },
+ {
+  "id": "tool-libultraship",
+  "game": "libultraship",
+  "project": "libultraship",
+  "console": "N64",
+  "url": "https://github.com/Kenix3/libultraship",
+  "method": "Runtime / framework",
+  "stage": "Working",
+  "kind": "tool",
+  "note": "Harbour Masters' porting library behind Ship of Harkinian and 2 Ship 2 Harkinian.",
+  "platforms": [
+   "Windows",
+   "Linux",
+   "macOS"
+  ]
+ },
+ {
+  "id": "tool-decomp-toolkit",
+  "game": "decomp-toolkit",
+  "project": "decomp-toolkit",
+  "console": "GameCube",
+  "url": "https://github.com/encounter/decomp-toolkit",
+  "method": "Decomp tooling",
+  "stage": "Working",
+  "kind": "tool",
+  "note": "GameCube/Wii decompilation toolkit.",
+  "platforms": [
+   "Windows",
+   "Linux",
+   "macOS"
+  ]
+ },
+ {
+  "id": "tool-objdiff",
+  "game": "objdiff",
+  "project": "objdiff",
+  "console": "Multi",
+  "url": "https://github.com/encounter/objdiff",
+  "method": "Decomp tooling",
+  "stage": "Working",
+  "kind": "tool",
+  "note": "Local diffing tool used by most decomp projects.",
+  "platforms": [
+   "Windows",
+   "Linux",
+   "macOS"
+  ]
+ },
+ {
+  "id": "tool-decompme",
+  "game": "decomp.me",
+  "project": "decomp.me",
+  "console": "Multi",
+  "url": "https://github.com/decompme/decomp.me",
+  "method": "Decomp tooling",
+  "stage": "Working",
+  "kind": "tool",
+  "note": "Collaborative decompilation website.",
+  "homepage": "https://decomp.me",
+  "platforms": [
+   "Windows",
+   "Linux",
+   "macOS"
+  ]
+ },
+ {
+  "id": "tool-r2modman",
+  "game": "r2modman",
+  "project": "r2modman",
+  "console": "Multi",
+  "url": "https://github.com/ebkr/r2modmanPlus",
+  "method": "Mod manager",
+  "stage": "Working",
+  "kind": "tool",
+  "note": "Thunderstore mod manager; handles the Zelda/Banjo/Star Fox recomp mod communities.",
+  "platforms": [
+   "Windows",
+   "Linux",
+   "macOS"
+  ]
+ },
+ {
+  "id": "tool-hedgemodmanager",
+  "game": "Hedge Mod Manager",
+  "project": "Hedge Mod Manager",
+  "console": "Multi",
+  "url": "https://github.com/hedge-dev/HedgeModManager",
+  "method": "Mod manager",
+  "stage": "Working",
+  "kind": "tool",
+  "note": "Mod manager for Sonic games including Unleashed/Marathon Recompiled.",
+  "platforms": [
+   "Windows",
+   "Linux",
+   "macOS"
+  ]
+ },
+ {
+  "id": "tool-recomplauncher-sdk",
+  "game": "RecompLauncher SDK",
+  "project": "RecompLauncher SDK",
+  "console": "Multi",
+  "url": "https://github.com/elripalda/RecompLauncher-SDK",
+  "method": "Launcher SDK",
+  "stage": "Early",
+  "kind": "tool",
+  "note": "Lets a recomp set itself up, expose settings and report achievements in RecompLauncher.",
+  "platforms": [
+   "Windows",
+   "Linux",
+   "macOS"
+  ]
+ }
+]

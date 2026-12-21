@@ -62,7 +62,8 @@
         "label": "Mods tab (in app)",
         "url": "https://github.com/LuckyHead11/ViceLauncher#readme"
       }
-    ]
+    ],
+    "kind": "tool"
   },
   {
     "id": "recomplauncher",
@@ -77,7 +78,8 @@
       "Linux",
       "macOS"
     ],
-    "note": "Find, install, update and play PC recomps from one launcher; catalog of ~200 fan ports. Has an SDK so recomps can report settings and achievements."
+    "note": "Find, install, update and play PC recomps from one launcher; catalog of ~200 fan ports. Has an SDK so recomps can report settings and achievements.",
+    "kind": "tool"
   },
   {
     "id": "saros-recomp",
@@ -117,7 +119,8 @@
     "platforms": [
       "Windows"
     ],
-    "note": "Compatibility layer for Xbox Series apps on Windows, from the AnyPS5 author."
+    "note": "Compatibility layer for Xbox Series apps on Windows, from the AnyPS5 author.",
+    "kind": "tool"
   },
   {
     "id": "anyps5-fix",
@@ -125,7 +128,8 @@
     "game": "PS5 games (AnyPS5)",
     "method": "Runtime / porting tool",
     "console": "PS5",
-    "note": "Relinks PS5 executables into native Windows/Linux binaries and reimplements the system libraries; no emulation. Several community game ports build on it (Saros, Astro Bot)."
+    "note": "Relinks PS5 executables into native Windows/Linux binaries and reimplements the system libraries; no emulation. Several community game ports build on it (Saros, Astro Bot).",
+    "kind": "tool"
   },
   {
     "id": "gen1recomp-mods",

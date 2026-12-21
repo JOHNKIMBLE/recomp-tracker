@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['data/extras.json', 'data/overrides.json', 'scripts/build.mjs']
+    paths: ['data/*.json', '!data/projects.json', '!data/wiki-art.json', 'scripts/build.mjs', 'assets/**', 'index.html']
 
 permissions:
   contents: write
@@ -33,10 +33,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Only "generated" changing isn't worth a commit.
-          if git diff --quiet -I '"generated"' -- data/projects.json && git diff --quiet -- data/wiki-art.json; then
+          if git diff --quiet -I '"generated"' -- data/projects.json && git diff --quiet -- data/wiki-art.json index.html; then
             echo "No project changes"; exit 0
           fi
-          git add data/projects.json data/wiki-art.json
+          git add data/projects.json data/wiki-art.json index.html
           git commit -m "Refresh project data"
           git pull --rebase -X theirs origin main
           git push

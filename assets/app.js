@@ -43,8 +43,26 @@ function ago(iso) {
 }
 const isFresh = (p) => p.released && Date.now() - Date.parse(p.released) < 7 * DAY;
 
+const KINDS = [['port', 'Ports & recomps'], ['emulator', 'Emulators'], ['tool', 'Tools, launchers & mods']];
+const MAKERS = {
+  Nintendo: { color: '#e60012', consoles: ['NES', 'SNES', 'N64', 'GameCube', 'Wii', 'Wii U', 'Switch', 'Game Boy', 'GBA', 'DS', '3DS', 'Virtual Boy'] },
+  Sony: { color: '#2f6fe0', consoles: ['PS1', 'PS2', 'PS3', 'PS4', 'PS5', 'PSP', 'PS Vita'] },
+  Microsoft: { color: '#1fd16b', consoles: ['Xbox', 'Xbox 360', 'Xbox Series'] },
+  Sega: { color: '#1e88e5', consoles: ['Master System/Game Gear', 'Genesis', 'Sega CD/32X', 'Saturn', 'Dreamcast'] },
+  Computers: { color: '#8fa3b8', consoles: ['PC', 'DOS', 'Mac', 'Amiga', 'PC-98/PC-88', 'Apple II', 'Commodore 64/8-bit'] },
+  'Arcade & mobile': { color: '#ff5ea8', consoles: ['Arcade', 'Mobile'] },
+};
+const makerOf = (c) => Object.keys(MAKERS).find((m) => MAKERS[m].consoles.includes(c)) ?? 'Other';
+const OS_LIST = [
+  ['Windows', '<svg viewBox="0 0 16 16"><path d="M1 3l6-.9V7.5H1V3Zm7-1 7-1v6.5H8V2ZM1 8.5h6v5.4L1 13V8.5Zm7 0h7V15l-7-1V8.5Z"/></svg>'],
+  ['Linux', '<svg viewBox="0 0 16 16"><path d="M8 1c-1.7 0-2.6 1.4-2.6 3.2 0 1-.2 1.6-.8 2.5C3.7 8 2.8 9.6 3 11.2c-.6.3-1 .8-.8 1.4.3.8 1.3.7 2 1.2.8.6 1.6 1.4 2.5.9.4-.2.6-.6 1.3-.6s.9.4 1.3.6c.9.5 1.7-.3 2.5-.9.7-.5 1.7-.4 2-1.2.2-.6-.2-1.1-.8-1.4.2-1.6-.7-3.2-1.6-4.5-.6-.9-.8-1.5-.8-2.5C10.6 2.4 9.7 1 8 1Zm-1 3a.6.8 0 1 1 0 1.6A.6.8 0 0 1 7 4Zm2 0a.6.8 0 1 1 0 1.6A.6.8 0 0 1 9 4ZM8 5.9l1.2.7L8 7.4l-1.2-.8L8 5.9Z"/></svg>'],
+  ['macOS', '<svg viewBox="0 0 16 16"><path d="M3 3h10a1 1 0 0 1 1 1v7H2V4a1 1 0 0 1 1-1Zm0 1v6h10V4H3ZM0 12h16l-1 1.5H1L0 12Z"/></svg>'],
+  ['Android', '<svg viewBox="0 0 16 16"><path d="M4.6 1.4l.8 1.4A5.6 5.6 0 0 1 8 2.2c.9 0 1.8.2 2.6.6l.8-1.4.6.3-.8 1.4A5 5 0 0 1 13.5 7h-11a5 5 0 0 1 2.3-2.9L4 2.7l.6-.3ZM6 4.6a.6.6 0 1 0 0 1.2.6.6 0 0 0 0-1.2Zm4 0a.6.6 0 1 0 0 1.2.6.6 0 0 0 0-1.2ZM2.5 8h11v5a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V8Z"/></svg>'],
+  ['iOS', '<svg viewBox="0 0 16 16"><path d="M5 1h6a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 11 15H5a1.5 1.5 0 0 1-1.5-1.5v-11A1.5 1.5 0 0 1 5 1Zm0 1.5v10h6v-10H5Zm3 10.7a.6.6 0 1 0 0 1.2.6.6 0 0 0 0-1.2Z"/></svg>'],
+  ['', '<svg viewBox="0 0 16 16"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 2a5 5 0 0 1 4.6 3H3.4A5 5 0 0 1 8 3ZM3 8l.1-1h9.8l.1 1-.1 1H3.1L3 8Zm.4 2h9.2A5 5 0 0 1 8 13a5 5 0 0 1-4.6-3Z"/></svg>'],
+];
 const OS_SHORT = { Windows: 'WIN', Linux: 'LNX', macOS: 'MAC', Android: 'AND', iOS: 'iOS' };
-const state = { os: localStorage.getItem('os') ?? 'Windows', all: [], console: '', view: localStorage.getItem('view') || 'shelf', boardPage: 0, list: [], shown: 0 };
+const state = { kind: 'port', maker: '', os: localStorage.getItem('os') ?? 'Windows', all: [], console: '', view: localStorage.getItem('view') || 'shelf', boardPage: 0, list: [], shown: 0 };
 const BOARD_ROWS = 7, BOARD_PAGES = 200, PAGE = 120, CHIPS_SHOWN = 14;
 
 /* ---------------- split-flap board ---------------- */
@@ -54,7 +72,7 @@ function flap(text, len, cls = '') {
   return `<span class="flap ${cls}">${[...t].map((ch) => `<i data-ch="${esc(ch)}">${esc(ch)}</i>`).join('')}</span>`;
 }
 function renderBoard() {
-  const all = state.all.filter((p) => p.released && !DEAD.has(p.stage) && (!state.os || (p.os ?? []).includes(state.os))).sort((a, b) => b.released.localeCompare(a.released)).slice(0, BOARD_ROWS * BOARD_PAGES);
+  const all = state.all.filter((p) => p.released && !DEAD.has(p.stage) && p.kind === state.kind && (!state.os || (p.os ?? []).includes(state.os))).sort((a, b) => b.released.localeCompare(a.released)).slice(0, BOARD_ROWS * BOARD_PAGES);
   const pages = Math.ceil(all.length / BOARD_ROWS);
   state.boardPage = Math.max(0, Math.min(state.boardPage, pages - 1));
   const latest = all.slice(state.boardPage * BOARD_ROWS, (state.boardPage + 1) * BOARD_ROWS);
@@ -89,7 +107,8 @@ function tickClock() {
 function renderCounters() {
   const live = state.all.filter((p) => !DEAD.has(p.stage));
   const tiles = [
-    ['Projects', live.length],
+    ['Projects', live.filter((p) => p.kind === 'port').length],
+    ['Emulators', live.filter((p) => p.kind === 'emulator').length],
     ['Playable', live.filter((p) => p.stage === 'Working').length],
     ['This week', state.all.filter(isFresh).length, 'hot'],
   ];
@@ -100,15 +119,33 @@ function renderCounters() {
     requestAnimationFrame(step);
   }
 }
-function renderChips() {
-  queueMicrotask(() => { const m = $('.more-chip'); if (m) m.dataset.label = m.textContent; });
+// Kind tabs, OS buttons, maker tabs and (for the chosen maker) console chips. Counts are for
+// what the other filters already allow, so the numbers match what you'll see.
+function renderNav() {
+  const inOs = (p) => !state.os || (p.os ?? []).includes(state.os);
+  const live = (p) => !($('#f-live').checked && DEAD.has(p.stage));
+  const kindCount = (k) => state.all.filter((p) => p.kind === k && inOs(p) && live(p)).length;
+  $('#kinds').innerHTML = KINDS.map(([k, label]) => `<button type="button" data-kind="${k}" aria-pressed="${state.kind === k}">${label}<small>${kindCount(k)}</small></button>`).join('');
+
+  const pool = state.all.filter((p) => p.kind === state.kind && live(p));
+  $('#osbar').innerHTML = '<span class="osbar-label">Runs on</span>' + OS_LIST.map(([os, svg]) => {
+    const n = pool.filter((p) => !os || (p.os ?? []).includes(os)).length;
+    return `<button type="button" data-os="${os}" aria-pressed="${state.os === os}" title="${os === 'Linux' ? 'Native Linux builds; Windows builds may also run under Proton' : os || 'Any OS'}">${svg}<span>${os || 'Any'}</span><small>${n}</small></button>`;
+  }).join('');
+
+  const inKind = pool.filter(inOs);
+  const makerCount = new Map();
+  for (const p of inKind) makerCount.set(makerOf(p.console), (makerCount.get(makerOf(p.console)) ?? 0) + 1);
+  const makers = [...Object.keys(MAKERS), 'Other'].filter((m) => makerCount.get(m));
+  $('#makers').innerHTML = `<button type="button" data-maker="" aria-pressed="${!state.maker}" style="--c:var(--amber)">All systems<small>${inKind.length}</small></button>` +
+    makers.map((m) => `<button type="button" data-maker="${esc(m)}" aria-pressed="${state.maker === m}" style="--c:${MAKERS[m]?.color ?? '#9a9187'}">${esc(m)}<small>${makerCount.get(m)}</small></button>`).join('');
+
+  if (!state.maker) { $('#consoles').innerHTML = ''; return; }
   const counts = new Map();
-  for (const p of state.all) counts.set(p.console, (counts.get(p.console) ?? 0) + 1);
-  const list = [...counts].sort((a, b) => b[1] - a[1]);
-  $('#consoles').innerHTML =
-    `<button type="button" class="chip" data-console="" style="--c:var(--amber)" aria-pressed="${!state.console}">All <small>${state.all.length}</small></button>` +
-    list.map(([c, n], i) => `<button type="button" class="chip${i >= CHIPS_SHOWN && state.console !== c ? ' extra' : ''}" data-console="${esc(c)}" style="--c:${colorFor(c)}" aria-pressed="${state.console === c}">${esc(c)} <small>${n}</small></button>`).join('') +
-    (list.length > CHIPS_SHOWN ? `<button type="button" class="chip more-chip" style="--c:#6e6862">+${list.length - CHIPS_SHOWN} more</button>` : '');
+  for (const p of inKind) if (makerOf(p.console) === state.maker) counts.set(p.console, (counts.get(p.console) ?? 0) + 1);
+  const order = MAKERS[state.maker]?.consoles ?? [...counts.keys()].sort();
+  $('#consoles').innerHTML = order.filter((c) => counts.get(c)).map((c) =>
+    `<button type="button" class="chip" data-console="${esc(c)}" style="--c:${colorFor(c)}" aria-pressed="${state.console === c}">${esc(c)} <small>${counts.get(c)}</small></button>`).join('');
 }
 
 /* ---------------- shelf ---------------- */
@@ -194,6 +231,8 @@ function filtered() {
   const now = Date.now();
   return state.all.filter((p) => {
     if (live && DEAD.has(p.stage) && !stage) return false;
+    if (p.kind !== state.kind) return false;
+    if (state.maker && makerOf(p.console) !== state.maker) return false;
     if (state.console && p.console !== state.console) return false;
     if (state.os && !(p.os ?? []).includes(state.os)) return false;
     if (method && p.method !== method) return false;
@@ -221,8 +260,7 @@ function render() {
   $('#more').hidden = state.shown >= list.length;
   $('#empty').hidden = list.length > 0;
   $('#count').textContent = `${list.length} of ${state.all.length} on the shelf`;
-  for (const b of document.querySelectorAll('.chip')) b.setAttribute('aria-pressed', String(b.dataset.console === state.console));
-  for (const b of document.querySelectorAll('#osbar button')) b.setAttribute('aria-pressed', String(b.dataset.os === state.os));
+  renderNav();
   for (const b of document.querySelectorAll('.view button')) b.setAttribute('aria-pressed', String(b.dataset.view === state.view));
   writeUrl();
 }
@@ -232,6 +270,8 @@ function readUrl() {
   const p = new URLSearchParams(location.hash.slice(1));
   $('#q').value = p.get('q') ?? '';
   state.console = p.get('console') ?? '';
+  state.kind = KINDS.some(([k]) => k === p.get('kind')) ? p.get('kind') : 'port';
+  state.maker = p.get('maker') ?? (state.console ? makerOf(state.console) : '');
   if (p.has('os')) state.os = p.get('os') === 'any' ? '' : p.get('os');
   $('#f-method').value = p.get('method') ?? '';
   $('#f-stage').value = p.get('stage') ?? '';
@@ -243,6 +283,8 @@ function writeUrl() {
   const p = new URLSearchParams();
   const set = (k, v) => v && p.set(k, v);
   set('q', $('#q').value.trim());
+  if (state.kind !== 'port') p.set('kind', state.kind);
+  set('maker', state.maker);
   set('console', state.console);
   if (state.os !== 'Windows') p.set('os', state.os || 'any');
   set('method', $('#f-method').value);
@@ -263,7 +305,6 @@ async function main() {
 
   readUrl();
   renderCounters();
-  renderChips();
   renderBoard();
   tickClock(); setInterval(tickClock, 30000);
 
@@ -282,8 +323,19 @@ async function main() {
   $('#consoles').addEventListener('click', (e) => {
     const b = e.target.closest('.chip');
     if (!b) return;
-    if (b.classList.contains('more-chip')) { const open = $('#consoles').classList.toggle('all'); b.textContent = open ? 'fewer' : b.dataset.label; return; }
     state.console = state.console === b.dataset.console ? '' : b.dataset.console;
+    render();
+  });
+  $('#kinds').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    state.kind = b.dataset.kind; state.maker = ''; state.console = ''; state.boardPage = 0;
+    renderBoard(); render();
+  });
+  $('#makers').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    state.maker = state.maker === b.dataset.maker ? '' : b.dataset.maker; state.console = '';
     render();
   });
   $('.view').addEventListener('click', (e) => {

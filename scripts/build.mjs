@@ -11,6 +11,7 @@
 // Needs GITHUB_TOKEN (Actions provides one; locally: GITHUB_TOKEN=$(gh auth token) node scripts/build.mjs).
 // SEED_FILE / ADG_FILE = local copies of the two lists instead of downloading them.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 const SEED_URL = 'https://raw.githubusercontent.com/wangxiaoxiang5599/recompiled-games-list/main/data/recompiled-games.json';
 const ADG_RAW = 'https://raw.githubusercontent.com/SubmitGame/awesome-decomp-games/main/';
@@ -30,7 +31,7 @@ async function getJson(url, headers = {}) {
 // ---------- catalog ----------
 const seed = process.env.SEED_FILE ? readJson(process.env.SEED_FILE) : await getJson(SEED_URL);
 if (!Array.isArray(seed) || seed.length < 50) throw new Error('seed list looks wrong; refusing to overwrite');
-const extras = readJson('data/extras.json');
+const extras = [...readJson('data/extras.json'), ...readJson('data/emulators.json'), ...readJson('data/tools.json')];
 const overrides = readJson('data/overrides.json');
 
 // awesome-decomp-games: bigger, auto-refreshed, CC0. We take every static recomp, and decomps /
@@ -38,7 +39,7 @@ const overrides = readJson('data/overrides.json');
 const adgBody = process.env.ADG_FILE ? readJson(process.env.ADG_FILE) : await getJson(ADG_RAW + 'data/games.json');
 if (!Array.isArray(adgBody?.games) || adgBody.games.length < 500) throw new Error('awesome-decomp-games list looks wrong; refusing to overwrite');
 const PLATFORM = { 'og xbox': 'Xbox', 'switch2': 'Switch', 'Switch 2': 'Switch', 'ami': 'Amiga', '': 'Other', 'Multi': 'Other', 'Game Boy Color': 'Game Boy' };
-const METHOD = { 'static-recomp': 'Static recompilation', decompilation: 'Decompilation', 'source-port': 'Source port' };
+const METHOD = { 'static-recomp': 'Static recompilation', decompilation: 'Decompilation', 'source-port': 'Source port', tool: 'Tool / launcher' };
 const STAGE_BY_PLAY = { 5: 'Working', 4: 'Beta', 3: 'Early', 2: 'Early', 1: 'Unconfirmed' };
 const ytThumb = (v) => { const id = String(v ?? '').match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/)?.[1]; return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null; };
 function fromAdg(g) {
@@ -57,10 +58,11 @@ function fromAdg(g) {
     ai: !!g.ai_flag,
     adgArt: shot ?? g.og_image ?? g.thumb_src ?? ytThumb(g.video) ?? null,
     video: g.video ?? null,
+    kind: g.type === 'tool' ? 'tool' : 'port',
   };
 }
 const adg = adgBody.games
-  .filter((g) => g.url && (g.type === 'static-recomp' || ((g.type === 'decompilation' || g.type === 'source-port') && g.release && !g.inactive)))
+  .filter((g) => g.url && !/godotengine\//i.test(g.url) && (g.type === 'static-recomp' || g.type === 'tool' || ((g.type === 'decompilation' || g.type === 'source-port') && g.release && !g.inactive)))
   .map(fromAdg);
 
 // One row per repo: the curated seed wins, awesome-decomp-games fills gaps (art, video, AI flag).
@@ -397,6 +399,7 @@ const out = rows.map((r, i) => {
     icon: r.icon ?? site[i]?.icon ?? x.avatar ?? null,
     video: r.video ?? null,
     mods: modsFor(r),
+    kind: r.kind ?? 'port',
     wiki: wiki?.page ?? null,
     ai: !!r.ai,
     method: r.method,
@@ -433,7 +436,11 @@ function osOf(listed, assets, note) {
   if (!found.size && note) for (const [os, re] of OS_RULES) if (os !== 'Windows' ? re.test(note) : /\bwindows\b|\.exe\b|\bwin64\b/i.test(note)) found.add(os);
   return OS_RULES.map(([os]) => os).filter((os) => found.has(os));
 }
-out.forEach((p, i) => { p.os = osOf(rows[i].platforms, info[i]?.assets, p.note); });
+out.forEach((p, i) => {
+  p.os = osOf(rows[i].platforms, info[i]?.assets, p.note);
+  // a released PC fix/launcher with no OS hints is almost always a Windows build
+  if (!p.os.length && p.kind === 'tool' && p.version) p.os = ['Windows'];
+});
 
 // ---------- one card per repo: projects like nxnative cover many games ----------
 const STAGE_RANK = { Working: 0, Beta: 1, Early: 2, Unconfirmed: 3, Offline: 4, 'Taken down': 5 };
@@ -469,3 +476,11 @@ writeFileSync('data/projects.json', JSON.stringify({ generated, count: out.lengt
 const n = (f) => out.filter(f).length;
 console.log(`${n((p) => p.mods.length)} projects with mod pages, ${n((p) => p.games)} multi-game projects, ${n((p) => !p.os.length)} with unknown OS`);
 console.log(`${out.length} projects: ${n((p) => p.version)} with a version, ${n((p) => p.versionFrom === 'tag')} from tags only, ${n((p) => p.repoState === 'blocked')} blocked, ${n((p) => p.repoState === 'missing')} missing, ${n((p) => p.homepage)} with a homepage`);
+
+// Cache-bust the page's own assets: Pages' CDN can otherwise serve a new index.html with old JS/CSS.
+let html = readFileSync('index.html', 'utf8');
+for (const f of ['assets/style.css', 'assets/app.js']) {
+  const v = createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 10);
+  html = html.replace(new RegExp(`${f.replace('.', '\\.')}(\\?v=[0-9a-f]+)?`, 'g'), `${f}?v=${v}`);
+}
+writeFileSync('index.html', html);

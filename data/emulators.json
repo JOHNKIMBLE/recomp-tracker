@@ -1,0 +1,409 @@
+[
+ {
+  "id": "emu-dolphin",
+  "game": "Dolphin",
+  "project": "Dolphin",
+  "console": "GameCube",
+  "url": "https://github.com/dolphin-emu/dolphin",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "GameCube and Wii emulator; the reference for both, with netplay, HD texture packs and per-game fixes.",
+  "platforms": [
+   "Windows",
+   "Linux",
+   "macOS",
+   "Android"
+  ]
+ },
+ {
+  "id": "emu-cemu",
+  "game": "Cemu",
+  "project": "Cemu",
+  "console": "Wii U",
+  "url": "https://github.com/cemu-project/Cemu",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "Wii U emulator with Vulkan, graphic packs and broad compatibility."
+ },
+ {
+  "id": "emu-eden",
+  "game": "Eden",
+  "project": "Eden",
+  "console": "Switch",
+  "url": "https://git.eden-emu.dev/eden-emu/eden",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "Switch emulator, the most active one now; left GitHub in 2026 for its own Forgejo server.",
+  "homepage": "https://eden-emu.dev"
+ },
+ {
+  "id": "emu-ryubing",
+  "game": "Ryubing (Ryujinx)",
+  "project": "Ryubing (Ryujinx)",
+  "console": "Switch",
+  "url": "https://git.ryujinx.app/projects/Ryubing",
+  "method": "Emulator",
+  "stage": "Beta",
+  "kind": "emulator",
+  "note": "Community continuation of Ryujinx; reported to be in maintenance mode.",
+  "homepage": "https://ryujinx.app"
+ },
+ {
+  "id": "emu-pound",
+  "game": "Pound",
+  "project": "Pound",
+  "console": "Switch",
+  "url": "https://github.com/pound-emu/pound",
+  "method": "Emulator",
+  "stage": "Early",
+  "kind": "emulator",
+  "note": "Early open-source emulator aiming at Switch 1 and Switch 2.",
+  "platforms": [
+   "Windows",
+   "Linux",
+   "macOS"
+  ]
+ },
+ {
+  "id": "emu-azahar",
+  "game": "Azahar",
+  "project": "Azahar",
+  "console": "3DS",
+  "url": "https://github.com/azahar-emu/azahar",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "3DS emulator formed from the Citra forks (Lime3DS + PabloMK7)."
+ },
+ {
+  "id": "emu-panda3ds",
+  "game": "Panda3DS",
+  "project": "Panda3DS",
+  "console": "3DS",
+  "url": "https://github.com/wheremyfoodat/Panda3DS",
+  "method": "Emulator",
+  "stage": "Beta",
+  "kind": "emulator",
+  "note": "Lightweight 3DS emulator with Lua scripting."
+ },
+ {
+  "id": "emu-melonds",
+  "game": "melonDS",
+  "project": "melonDS",
+  "console": "DS",
+  "url": "https://github.com/melonDS-emu/melonDS",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "Accurate DS emulator with local wifi and DSi support.",
+  "homepage": "https://melonds.kuribo64.net"
+ },
+ {
+  "id": "emu-desmume",
+  "game": "DeSmuME",
+  "project": "DeSmuME",
+  "console": "DS",
+  "url": "https://github.com/TASEmulators/desmume",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "Long-running DS emulator, strong for TAS work."
+ },
+ {
+  "id": "emu-mgba",
+  "game": "mGBA",
+  "project": "mGBA",
+  "console": "GBA",
+  "url": "https://github.com/mgba-emu/mgba",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "Game Boy / Color / Advance emulator: fast and accurate."
+ },
+ {
+  "id": "emu-skyemu",
+  "game": "SkyEmu",
+  "project": "SkyEmu",
+  "console": "GBA",
+  "url": "https://github.com/skylersaleh/SkyEmu",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "GB/GBC/GBA/DS emulator with RetroAchievements."
+ },
+ {
+  "id": "emu-project64",
+  "game": "Project64",
+  "project": "Project64",
+  "console": "N64",
+  "url": "https://github.com/project64/project64",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "Classic Windows N64 emulator."
+ },
+ {
+  "id": "emu-gopher64",
+  "game": "gopher64",
+  "project": "gopher64",
+  "console": "N64",
+  "url": "https://github.com/gopher64/gopher64",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "Modern N64 emulator in Rust with netplay."
+ },
+ {
+  "id": "emu-rmg",
+  "game": "Rosalie's Mupen GUI",
+  "project": "Rosalie's Mupen GUI",
+  "console": "N64",
+  "url": "https://github.com/Rosalie241/RMG",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "Mupen64Plus front end with a clean Qt UI."
+ },
+ {
+  "id": "emu-snes9x",
+  "game": "Snes9x",
+  "project": "Snes9x",
+  "console": "SNES",
+  "url": "https://github.com/snes9xgit/snes9x",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "Portable SNES emulator."
+ },
+ {
+  "id": "emu-bsnes",
+  "game": "bsnes",
+  "project": "bsnes",
+  "console": "SNES",
+  "url": "https://github.com/bsnes-emu/bsnes",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "Cycle-accurate SNES emulator."
+ },
+ {
+  "id": "emu-mesen2",
+  "game": "Mesen 2",
+  "project": "Mesen 2",
+  "console": "Multi",
+  "url": "https://github.com/SourMesen/Mesen2",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "NES/SNES/GB/GBA/PCE/SMS emulator with great debugging tools (repo archived)."
+ },
+ {
+  "id": "emu-punes",
+  "game": "puNES",
+  "project": "puNES",
+  "console": "NES",
+  "url": "https://github.com/punesemu/puNES",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "NES/Famicom emulator."
+ },
+ {
+  "id": "emu-duckstation",
+  "game": "DuckStation",
+  "project": "DuckStation",
+  "console": "PS1",
+  "url": "https://github.com/stenzek/duckstation",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "PS1 emulator focused on speed, upscaling and PGXP."
+ },
+ {
+  "id": "emu-pcsx-redux",
+  "game": "PCSX-Redux",
+  "project": "PCSX-Redux",
+  "console": "PS1",
+  "url": "https://github.com/grumpycoders/pcsx-redux",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "PS1 emulator built for homebrew and debugging.",
+  "homepage": "https://pcsx-redux.consoledev.net",
+  "platforms": [
+   "Windows",
+   "Linux",
+   "macOS"
+  ]
+ },
+ {
+  "id": "emu-pcsx2",
+  "game": "PCSX2",
+  "project": "PCSX2",
+  "console": "PS2",
+  "url": "https://github.com/PCSX2/pcsx2",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "The PS2 emulator."
+ },
+ {
+  "id": "emu-rpcs3",
+  "game": "RPCS3",
+  "project": "RPCS3",
+  "console": "PS3",
+  "url": "https://github.com/RPCS3/rpcs3",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "PS3 emulator; thousands of playable games.",
+  "platforms": [
+   "Windows",
+   "Linux",
+   "macOS"
+  ]
+ },
+ {
+  "id": "emu-shadps4",
+  "game": "shadPS4",
+  "project": "shadPS4",
+  "console": "PS4",
+  "url": "https://github.com/shadps4-emu/shadPS4",
+  "method": "Emulator",
+  "stage": "Beta",
+  "kind": "emulator",
+  "note": "PS4 emulator; Bloodborne and a growing list playable."
+ },
+ {
+  "id": "emu-ppsspp",
+  "game": "PPSSPP",
+  "project": "PPSSPP",
+  "console": "PSP",
+  "url": "https://github.com/hrydgard/ppsspp",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "PSP emulator for every platform."
+ },
+ {
+  "id": "emu-vita3k",
+  "game": "Vita3K",
+  "project": "Vita3K",
+  "console": "PS Vita",
+  "url": "https://github.com/Vita3K/Vita3K",
+  "method": "Emulator",
+  "stage": "Beta",
+  "kind": "emulator",
+  "note": "PS Vita emulator."
+ },
+ {
+  "id": "emu-xemu",
+  "game": "xemu",
+  "project": "xemu",
+  "console": "Xbox",
+  "url": "https://github.com/xemu-project/xemu",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "Original Xbox emulator."
+ },
+ {
+  "id": "emu-xenia-canary",
+  "game": "Xenia Canary",
+  "project": "Xenia Canary",
+  "console": "Xbox 360",
+  "url": "https://github.com/xenia-canary/xenia-canary",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "Active branch of the Xbox 360 emulator Xenia.",
+  "homepage": "https://xenia.jp"
+ },
+ {
+  "id": "emu-flycast",
+  "game": "Flycast",
+  "project": "Flycast",
+  "console": "Dreamcast",
+  "url": "https://github.com/flyinghead/flycast",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "Dreamcast, Naomi and Atomiswave emulator."
+ },
+ {
+  "id": "emu-mame",
+  "game": "MAME",
+  "project": "MAME",
+  "console": "Arcade",
+  "url": "https://github.com/mamedev/mame",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "Multi-system arcade preservation emulator."
+ },
+ {
+  "id": "emu-retroarch",
+  "game": "RetroArch",
+  "project": "RetroArch",
+  "console": "Multi",
+  "url": "https://github.com/libretro/RetroArch",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "Front end for libretro cores: one app for most systems.",
+  "platforms": [
+   "Windows",
+   "Linux",
+   "macOS",
+   "Android",
+   "iOS"
+  ]
+ },
+ {
+  "id": "emu-ares",
+  "game": "ares",
+  "project": "ares",
+  "console": "Multi",
+  "url": "https://github.com/ares-emulator/ares",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "Accuracy-focused multi-system emulator (higan successor)."
+ },
+ {
+  "id": "emu-bizhawk",
+  "game": "BizHawk",
+  "project": "BizHawk",
+  "console": "Multi",
+  "url": "https://github.com/TASEmulators/BizHawk",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "Multi-system emulator built for TAS and Lua scripting."
+ },
+ {
+  "id": "emu-dosbox-staging",
+  "game": "DOSBox Staging",
+  "project": "DOSBox Staging",
+  "console": "DOS",
+  "url": "https://github.com/dosbox-staging/dosbox-staging",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "Modernised DOSBox."
+ },
+ {
+  "id": "emu-86box",
+  "game": "86Box",
+  "project": "86Box",
+  "console": "PC",
+  "url": "https://github.com/86Box/86Box",
+  "method": "Emulator",
+  "stage": "Working",
+  "kind": "emulator",
+  "note": "Low-level vintage IBM PC emulator."
+ }
+]
