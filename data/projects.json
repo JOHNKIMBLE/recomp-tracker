@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T16:33:55.197Z",
+ "generated": "2026-12-21T16:40:41.715Z",
  "count": 437,
  "projects": [
   {
@@ -57,7 +57,7 @@
    "releaseUrl": "https://github.com/n64hub/mario-party-recomp/releases/tag/v0.2.102",
    "prerelease": false,
    "versionFrom": "release",
-   "lastCommit": "2026-12-21T16:21:24Z",
+   "lastCommit": "2026-12-21T16:36:02Z",
    "stars": 54,
    "archived": false,
    "repoState": "ok",
@@ -411,7 +411,7 @@
    "prerelease": false,
    "versionFrom": "release",
    "lastCommit": "2026-12-21T15:11:21Z",
-   "stars": 154,
+   "stars": 153,
    "archived": false,
    "repoState": "ok",
    "source": "seed"
@@ -760,7 +760,7 @@
    "docs": null,
    "cover": null,
    "coverFit": null,
-   "icon": "https://x.com/favicon.ico",
+   "icon": "https://avatars.githubusercontent.com/u/67818005?v=4&s=64",
    "method": "Static recompilation",
    "stage": "Beta",
    "platforms": [
@@ -817,9 +817,9 @@
    "url": "https://github.com/Simon3Sarkis/super-odyssey-pc-recomp",
    "homepage": "https://buymeacoffee.com/cfkxws1i6i ",
    "docs": null,
-   "cover": "https://cdn.buymeacoffee.com/opengraph/images/11494165/1/og_15701015_1797201023.jpg",
-   "coverFit": "cover",
-   "icon": "https://cdn.buymeacoffee.com/assets/homepage/meta/apple-icon-180x180.png",
+   "cover": null,
+   "coverFit": null,
+   "icon": "https://avatars.githubusercontent.com/u/146653059?u=a2f6ec91066b7ba4eb757983af2d9326c9df6c00&v=4&s=64",
    "method": "Static recompilation",
    "stage": "Beta",
    "platforms": [
@@ -1193,7 +1193,7 @@
    "prerelease": false,
    "versionFrom": "release",
    "lastCommit": "2026-12-20T01:37:59Z",
-   "stars": 41,
+   "stars": 42,
    "archived": false,
    "repoState": "ok",
    "source": "seed"
@@ -1314,7 +1314,7 @@
    "prerelease": false,
    "versionFrom": "release",
    "lastCommit": "2026-12-19T22:29:08Z",
-   "stars": 393,
+   "stars": 394,
    "archived": false,
    "repoState": "ok",
    "source": "seed"
@@ -1637,7 +1637,7 @@
    "prerelease": false,
    "versionFrom": "release",
    "lastCommit": "2026-12-21T09:47:15Z",
-   "stars": 16939,
+   "stars": 16947,
    "archived": false,
    "repoState": "ok",
    "source": "extra"
@@ -2268,7 +2268,7 @@
    "prerelease": false,
    "versionFrom": "release",
    "lastCommit": "2026-12-17T00:17:11Z",
-   "stars": 6710,
+   "stars": 6711,
    "archived": false,
    "repoState": "ok",
    "source": "seed"
@@ -2353,7 +2353,7 @@
    "prerelease": true,
    "versionFrom": "release",
    "lastCommit": "2026-12-18T23:01:35Z",
-   "stars": 1437,
+   "stars": 1439,
    "archived": false,
    "repoState": "ok",
    "source": "seed"
@@ -3024,7 +3024,7 @@
    "releaseUrl": "https://github.com/kirklandsig/halo2-decompiled/releases/tag/port-screenshots-2026-12-15",
    "prerelease": true,
    "versionFrom": "release",
-   "lastCommit": "2026-12-21T15:48:14Z",
+   "lastCommit": "2026-12-21T16:37:16Z",
    "stars": 198,
    "archived": false,
    "repoState": "ok",
@@ -3270,9 +3270,9 @@
    "url": "https://github.com/OpenGP-dev/OpenGP",
    "homepage": "https://opengp.officiallysp.net",
    "docs": null,
-   "cover": "https://opengp.officiallysp.net/assets/img/og.jpg",
-   "coverFit": "cover",
-   "icon": "https://opengp.officiallysp.net/assets/img/apple-touch-icon.png",
+   "cover": null,
+   "coverFit": null,
+   "icon": "https://avatars.githubusercontent.com/u/335249096?v=4&s=64",
    "method": "Static recompilation",
    "stage": "Working",
    "platforms": [
@@ -3329,9 +3329,9 @@
    "url": "https://github.com/LoreanXavier/pt-pc",
    "homepage": "https://www.patreon.com/loreanxavier",
    "docs": null,
-   "cover": "https://www.patreon.com/ig/card-teaser-image/creator/16920561.png?v=c6hntq",
+   "cover": "https://raw.githubusercontent.com/LoreanXavier/pt-pc/main/docs/media/lisa.gif",
    "coverFit": "cover",
-   "icon": "https://c5.patreon.com/external/favicon/rebrand/pwa-192.png?v=af5597c2ef",
+   "icon": "https://avatars.githubusercontent.com/u/41537900?u=d1592744432b72f04623563e701011c66795127a&v=4&s=64",
    "method": "Game-specific runtime",
    "stage": "Working",
    "platforms": [
@@ -3736,9 +3736,9 @@
    "url": "https://github.com/bc160201983/GoW-Ascension-Recomp",
    "homepage": "https://www.patreon.com/c/bilalreloaded",
    "docs": null,
-   "cover": "https://www.patreon.com/ig/card-teaser-image/creator/16977076.png?v=yayuq6",
-   "coverFit": "cover",
-   "icon": "https://c5.patreon.com/external/favicon/rebrand/pwa-192.png?v=af5597c2ef",
+   "cover": null,
+   "coverFit": null,
+   "icon": "https://avatars.githubusercontent.com/u/41289168?v=4&s=64",
    "method": "Static recompilation",
    "stage": "Beta",
    "platforms": [
@@ -5320,9 +5320,9 @@
    "url": "https://github.com/matpdev/SaintSeiyaRecomp",
    "homepage": "https://sidequest-lab.dev/projetos/saint-seiya-port",
    "docs": null,
-   "cover": "https://sidequest-lab.dev/og/projetos/saint-seiya-port.png",
+   "cover": "https://raw.githubusercontent.com/matpdev/SaintSeiyaRecomp/master/docs/img/widescreen.webp",
    "coverFit": "cover",
-   "icon": "https://sidequest-lab.dev/favicon.svg",
+   "icon": "https://avatars.githubusercontent.com/u/87578042?u=0af19434d630b11e7bbd2b8e1addfcee767b2ec9&v=4&s=64",
    "method": "Static recompilation",
    "stage": "Beta",
    "platforms": [
@@ -6055,7 +6055,7 @@
    "prerelease": false,
    "versionFrom": "release",
    "lastCommit": "2026-11-24T00:18:42Z",
-   "stars": 420,
+   "stars": 419,
    "archived": false,
    "repoState": "ok",
    "source": "seed"
@@ -6488,7 +6488,7 @@
    "prerelease": true,
    "versionFrom": "release",
    "lastCommit": "2026-11-15T22:21:18Z",
-   "stars": 256,
+   "stars": 257,
    "archived": false,
    "repoState": "ok",
    "source": "seed"
@@ -7158,7 +7158,7 @@
    "docs": null,
    "cover": "https://repository-images.githubusercontent.com/1432695352/ee43d90a-6a42-46bf-9ae5-e716fed7245a",
    "coverFit": "cover",
-   "icon": "https://x.com/favicon.ico",
+   "icon": "https://avatars.githubusercontent.com/u/79721693?u=920ddc8d06a5b453429a284f41372c8c6baa987c&v=4&s=64",
    "method": "Static recompilation",
    "stage": "Early",
    "platforms": [
@@ -7240,9 +7240,9 @@
    "url": "https://github.com/bc160201983/medievil_2019_pc_port",
    "homepage": "https://www.patreon.com/c/bilalreloaded",
    "docs": null,
-   "cover": "https://www.patreon.com/ig/card-teaser-image/creator/16977076.png?v=yayuq6",
+   "cover": "https://raw.githubusercontent.com/bc160201983/medievil_2019_pc_port/main/docs/screenshots/graveyard.jpg",
    "coverFit": "cover",
-   "icon": "https://c5.patreon.com/external/favicon/rebrand/pwa-192.png?v=af5597c2ef",
+   "icon": "https://avatars.githubusercontent.com/u/41289168?v=4&s=64",
    "method": "Game-specific runtime",
    "stage": "Working",
    "platforms": [
@@ -7590,7 +7590,7 @@
    "docs": null,
    "cover": "https://repository-images.githubusercontent.com/1440343003/f27df355-192e-4921-b795-d39a115ade36",
    "coverFit": "cover",
-   "icon": "https://www.redditstatic.com/shreddit/assets/favicon/64x64.png",
+   "icon": "https://avatars.githubusercontent.com/u/233722961?u=7e97936e7b14dc7e12655ee0cd6968d6885b65e9&v=4&s=64",
    "method": "Static recompilation",
    "stage": "Beta",
    "platforms": [
@@ -9633,7 +9633,7 @@
    "docs": null,
    "cover": null,
    "coverFit": null,
-   "icon": "https://legendofdragoon.org/favicon.ico",
+   "icon": "https://avatars.githubusercontent.com/u/89745592?v=4&s=64",
    "method": "Decompilation",
    "stage": "Working",
    "platforms": [
