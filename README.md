@@ -47,3 +47,11 @@ npx serve .        # or any static server; opening index.html from disk can't fe
 1. Push to a GitHub repo on `main`.
 2. Settings → Pages → Deploy from a branch → `main` / root.
 3. Settings → Actions → General → Workflow permissions → Read and write.
+
+## More sources and licensing
+
+- **Recompendium** ([nio03/unricopie](https://github.com/nio03/unricopie)): the build reads its `src/data` YAML files for recomps, ports, decomps, tools and mods, plus each one's requirements text ("What you need" in the details panel). That data is CC BY-SA 4.0, so `data/projects.json` is shared under CC BY-SA 4.0 too.
+- **RecompLauncher** ([recomplauncher.com](https://recomplauncher.com)): only which repos its catalog lists, for which game and console. Versions, art and everything else are fetched from the projects themselves.
+- **Release notes** for the latest release go in `data/notes.json`, which the page loads only when a details panel opens.
+- **Other ways to play** groups projects that share a Recompendium game id or the same cleaned-up title.
+- **Following** is stored in your browser's localStorage only. A followed project that ships a new release gets an "UPDATED" badge until you open it.

@@ -44,10 +44,20 @@ function ago(iso) {
 const isFresh = (p) => p.released && Date.now() - Date.parse(p.released) < 7 * DAY;
 
 const KINDS = [['port', 'Ports & recomps'], ['emulator', 'Emulators'], ['tool', 'Tools, launchers & mods']];
+// Followed projects live in this browser only: { id: release date you last saw }.
+const follows = (() => { try { return JSON.parse(localStorage.getItem('follows')) ?? {}; } catch { return {}; } })();
+const saveFollows = () => localStorage.setItem('follows', JSON.stringify(follows));
+const isFollowed = (p) => p.id in follows;
+const hasUpdate = (p) => isFollowed(p) && !!p.released && p.released > (follows[p.id] ?? '');
+function toggleFollow(p) {
+  if (isFollowed(p)) delete follows[p.id]; else follows[p.id] = p.released ?? '';
+  saveFollows();
+}
+function markSeen(p) { if (isFollowed(p) && hasUpdate(p)) { follows[p.id] = p.released; saveFollows(); } }
 const MAKERS = {
   Nintendo: { color: '#e60012', consoles: ['NES', 'SNES', 'N64', 'GameCube', 'Wii', 'Wii U', 'Switch', 'Game Boy', 'GBA', 'DS', '3DS', 'Virtual Boy'] },
   Sony: { color: '#2f6fe0', consoles: ['PS1', 'PS2', 'PS3', 'PS4', 'PS5', 'PSP', 'PS Vita'] },
-  Microsoft: { color: '#1fd16b', consoles: ['Xbox', 'Xbox 360', 'Xbox Series'] },
+  Microsoft: { color: '#1fd16b', consoles: ['Xbox', 'Xbox 360', 'Xbox One', 'Xbox Series'] },
   Sega: { color: '#1e88e5', consoles: ['Master System/Game Gear', 'Genesis', 'Sega CD/32X', 'Saturn', 'Dreamcast'] },
   Computers: { color: '#8fa3b8', consoles: ['PC', 'DOS', 'Mac', 'Amiga', 'PC-98/PC-88', 'Apple II', 'Commodore 64/8-bit'] },
   'Arcade & mobile': { color: '#ff5ea8', consoles: ['Arcade', 'Mobile'] },
@@ -72,7 +82,7 @@ function flap(text, len, cls = '') {
   return `<span class="flap ${cls}">${[...t].map((ch) => `<i data-ch="${esc(ch)}">${esc(ch)}</i>`).join('')}</span>`;
 }
 function renderBoard() {
-  const all = state.all.filter((p) => p.released && !DEAD.has(p.stage) && p.kind === state.kind && (!state.os || (p.os ?? []).includes(state.os))).sort((a, b) => b.released.localeCompare(a.released)).slice(0, BOARD_ROWS * BOARD_PAGES);
+  const all = state.all.filter((p) => p.released && !DEAD.has(p.stage) && inKindTab(p) && (!state.os || (p.os ?? []).includes(state.os))).sort((a, b) => b.released.localeCompare(a.released)).slice(0, BOARD_ROWS * BOARD_PAGES);
   const pages = Math.ceil(all.length / BOARD_ROWS);
   state.boardPage = Math.max(0, Math.min(state.boardPage, pages - 1));
   const latest = all.slice(state.boardPage * BOARD_ROWS, (state.boardPage + 1) * BOARD_ROWS);
@@ -121,13 +131,17 @@ function renderCounters() {
 }
 // Kind tabs, OS buttons, maker tabs and (for the chosen maker) console chips. Counts are for
 // what the other filters already allow, so the numbers match what you'll see.
+const inKindTab = (p) => (state.kind === 'follow' ? isFollowed(p) : p.kind === state.kind);
 function renderNav() {
   const inOs = (p) => !state.os || (p.os ?? []).includes(state.os);
   const live = (p) => !($('#f-live').checked && DEAD.has(p.stage));
   const kindCount = (k) => state.all.filter((p) => p.kind === k && inOs(p) && live(p)).length;
-  $('#kinds').innerHTML = KINDS.map(([k, label]) => `<button type="button" data-kind="${k}" aria-pressed="${state.kind === k}">${label}<small>${kindCount(k)}</small></button>`).join('');
+  const followed = state.all.filter(isFollowed);
+  const updates = followed.filter(hasUpdate).length;
+  $('#kinds').innerHTML = KINDS.map(([k, label]) => `<button type="button" data-kind="${k}" aria-pressed="${state.kind === k}">${label}<small>${kindCount(k)}</small></button>`).join('') +
+    `<button type="button" data-kind="follow" class="follow-tab" aria-pressed="${state.kind === 'follow'}">★ Following<small>${followed.length}</small>${updates ? `<em>${updates} updated</em>` : ''}</button>`;
 
-  const pool = state.all.filter((p) => p.kind === state.kind && live(p));
+  const pool = state.all.filter((p) => inKindTab(p) && live(p));
   $('#osbar').innerHTML = '<span class="osbar-label">Runs on</span>' + OS_LIST.map(([os, svg]) => {
     const n = pool.filter((p) => !os || (p.os ?? []).includes(os)).length;
     return `<button type="button" data-os="${os}" aria-pressed="${state.os === os}" title="${os === 'Linux' ? 'Native Linux builds; Windows builds may also run under Proton' : os || 'Any OS'}">${svg}<span>${os || 'Any'}</span><small>${n}</small></button>`;
@@ -175,6 +189,11 @@ function card(p, i) {
   $('.spine-console', el).textContent = p.console;
   $('.spine-method', el).textContent = p.method;
 
+  const star = $('.follow', el);
+  star.dataset.id = p.id;
+  star.setAttribute('aria-pressed', String(isFollowed(p)));
+  if (hasUpdate(p)) el.classList.add('updated');
+
   const art = $('.art', el);
   art.href = `#p=${p.id}`;
   art.removeAttribute('target');
@@ -195,7 +214,8 @@ function card(p, i) {
   const st = $('.sticker', el);
   if (p.version) { st.textContent = p.version; st.title = p.versionFrom === 'tag' ? 'Newest git tag (no release)' : 'Latest release'; if (p.prerelease) st.classList.add('pre'); }
   else { st.textContent = 'no release'; st.classList.add('none'); }
-  if (isFresh(p)) $('.fresh', el).hidden = false;
+  if (hasUpdate(p)) { const f = $('.fresh', el); f.hidden = false; f.textContent = 'UPDATED'; f.classList.add('upd'); }
+  else if (isFresh(p)) $('.fresh', el).hidden = false;
 
   const t = $('.title', el);
   t.textContent = p.game;
@@ -231,7 +251,7 @@ function filtered() {
   const now = Date.now();
   return state.all.filter((p) => {
     if (live && DEAD.has(p.stage) && !stage) return false;
-    if (p.kind !== state.kind) return false;
+    if (!inKindTab(p)) return false;
     if (state.maker && makerOf(p.console) !== state.maker) return false;
     if (state.console && p.console !== state.console) return false;
     if (state.os && !(p.os ?? []).includes(state.os)) return false;
@@ -270,7 +290,7 @@ function readUrl() {
   const p = new URLSearchParams(location.hash.slice(1));
   $('#q').value = p.get('q') ?? '';
   state.console = p.get('console') ?? '';
-  state.kind = KINDS.some(([k]) => k === p.get('kind')) ? p.get('kind') : 'port';
+  state.kind = KINDS.some(([k]) => k === p.get('kind')) || p.get('kind') === 'follow' ? p.get('kind') : 'port';
   state.maker = p.get('maker') ?? (state.console ? makerOf(state.console) : '');
   if (p.has('os')) state.os = p.get('os') === 'any' ? '' : p.get('os');
   $('#f-method').value = p.get('method') ?? '';
@@ -346,6 +366,28 @@ async function main() {
     render();
   });
   $('#shelf').addEventListener('click', (e) => e.target.closest('.note')?.classList.toggle('open'));
+  // follow stars (registered first so a star click doesn't also open the details panel)
+  $('#shelf').addEventListener('click', (e) => {
+    const b = e.target.closest('.follow');
+    if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const p = state.all.find((x) => x.id === b.dataset.id);
+    toggleFollow(p);
+    b.setAttribute('aria-pressed', String(isFollowed(p)));
+    b.closest('.case').classList.toggle('updated', hasUpdate(p));
+    renderNav();
+  });
+  $('#detail-body').addEventListener('click', (e) => {
+    const b = e.target.closest('.d-follow');
+    if (!b) return;
+    const p = state.all.find((x) => x.id === b.dataset.id);
+    toggleFollow(p);
+    b.setAttribute('aria-pressed', String(isFollowed(p)));
+    b.textContent = isFollowed(p) ? '★ Following' : '☆ Follow';
+    const star = document.querySelector(`.follow[data-id="${CSS.escape(p.id)}"]`);
+    star?.setAttribute('aria-pressed', String(isFollowed(p)));
+    renderNav();
+  });
   // details: card art and board rows carry #p=<id>
   for (const root of [$('#shelf'), $('#board')]) root.addEventListener('click', (e) => {
     const a = e.target.closest('[data-id]');
@@ -376,6 +418,54 @@ async function main() {
 
 /* ---------------- details panel ---------------- */
 function ytId(u) { return String(u ?? '').match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/)?.[1] ?? null; }
+const SOURCE_NAMES = { seed: 'recompiled-games-list', adg: 'awesome-decomp-games', recompendium: 'Recompendium', recomplauncher: 'RecompLauncher’s catalog', extra: 'RecompShelf' };
+
+// Other projects for the same game: Ship of Harkinian, Longshot and Triforce for Ocarina of Time, etc.
+function altsHtml(p) {
+  const alts = (p.alts ?? []).map((id) => state.all.find((x) => x.id === id || x.aliases?.includes(id))).filter((x) => x && x.id !== p.id);
+  const uniq = [...new Map(alts.map((a) => [a.id, a])).values()]
+    .sort((a, b) => STAGE_ORDER.indexOf(a.stage) - STAGE_ORDER.indexOf(b.stage) || (b.released ?? '').localeCompare(a.released ?? ''));
+  if (!uniq.length) return '';
+  return `<h3>Other ways to play this game <small>${uniq.length}</small></h3><ul class="d-alts">${uniq.map((a) => `
+    <li><a href="#p=${esc(a.id)}" style="--c:${colorFor(a.console)}">
+      ${safeUrl(a.icon) ? `<img src="${esc(a.icon)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="ph"></span>'}
+      <span class="a-main"><b>${esc(a.project)}</b><small>${esc(a.method)} · ${esc(a.console)}${(a.os ?? []).length ? ` · ${esc(a.os.join(', '))}` : ''}</small></span>
+      <span class="a-ver">${a.version ? `<span class="mono">${esc(a.version)}</span>` : ''}<small>${a.released ? ago(a.released) : esc(a.stage)}</small></span>
+    </a></li>`).join('')}</ul>`;
+}
+
+// Release notes come from a separate file so the main list stays small.
+const noteShards = {};
+function mdLite(src) {
+  const inline = (t) => esc(t)
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (_, t2, u) => `<a href="${u}" target="_blank" rel="noopener">${t2}</a>`)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+    .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, (_, pre, u) => `${pre}<a href="${u}" target="_blank" rel="noopener">${u.length > 60 ? u.slice(0, 57) + '…' : u}</a>`);
+  let html = '', inList = false;
+  for (const raw of src.replace(/<[^>]+>/g, '').split(/\r?\n/)) {
+    const line = raw.trimEnd();
+    const li = line.match(/^\s*[-*+]\s+(.*)$/);
+    if (li) { if (!inList) { html += '<ul>'; inList = true; } html += `<li>${inline(li[1])}</li>`; continue; }
+    if (inList) { html += '</ul>'; inList = false; }
+    const h = line.match(/^#{1,6}\s+(.*)$/);
+    if (h) html += `<h4>${inline(h[1])}</h4>`;
+    else if (line.trim()) html += `<p>${inline(line)}</p>`;
+  }
+  return html + (inList ? '</ul>' : '');
+}
+async function loadNotes(p) {
+  const shardOf = (id) => { let h = 5381; for (const ch of id) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0; return h % 32; };
+  const get = (id) => (noteShards[shardOf(id)] ??= fetch(`data/notes/${shardOf(id)}.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))).then((n) => n[id]);
+  let text = await get(p.id);
+  for (const a of p.aliases ?? []) text ??= await get(a);
+  const box = $('#d-notes');
+  if (!text || !box) return;
+  box.innerHTML = `<h3>What’s new in ${esc(p.version ?? 'the latest release')}</h3><div class="d-relnotes">${mdLite(text)}</div>${text.length > 700 ? '<button type="button" class="more-notes">Show all</button>' : ''}`;
+  box.querySelector('.more-notes')?.addEventListener('click', (e) => { box.querySelector('.d-relnotes').classList.add('open'); e.target.remove(); });
+}
+
 function openDetail(id) {
   const p = state.all.find((x) => x.id === id || x.aliases?.includes(id));
   if (!p) return;
@@ -391,10 +481,11 @@ function openDetail(id) {
   $('#detail-body').innerHTML = `
     ${hero}
     <div class="d-main" style="--c:${color}">
-      <div class="d-tags"><span class="d-console">${esc(p.console)}</span><span>${esc(p.method)}</span><span class="pill st-${esc(p.stage.replace(/\s+/g, '-'))}"><span class="led"></span>${esc(p.stage)}</span>${p.ai ? '<span class="ai">AI-assisted</span>' : ''}${p.archived ? '<span>archived</span>' : ''}</div>
+      <div class="d-tags"><button type="button" class="d-follow" data-id="${esc(p.id)}" aria-pressed="${isFollowed(p)}">${isFollowed(p) ? '★ Following' : '☆ Follow'}</button><span class="d-console">${esc(p.console)}</span><span>${esc(p.method)}</span><span class="pill st-${esc(p.stage.replace(/\s+/g, '-'))}"><span class="led"></span>${esc(p.stage)}</span>${p.ai ? '<span class="ai">AI-assisted</span>' : ''}${p.archived ? '<span>archived</span>' : ''}${p.abandoned ? '<span>abandoned</span>' : ''}${p.inLauncher ? '<span class="rl" title="Installable from RecompLauncher">in RecompLauncher</span>' : ''}</div>
       <h2>${esc(p.game)}</h2>
       <p class="d-proj">${safeUrl(p.icon) ? `<img src="${esc(p.icon)}" alt="" referrerpolicy="no-referrer">` : ''}${esc(p.project)}${p.url ? ` <span>· ${esc(host(p.url))}</span>` : ''}</p>
       ${p.note ? `<p class="d-note">${esc(p.note)}</p>` : ''}
+      ${p.needs ? `<div class="d-needs"><b>What you need</b><p>${esc(p.needs)}</p></div>` : ''}
       ${p.games?.length ? `<h3>${p.games.length} games in this project</h3><ul class="d-games">${p.games.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>` : ''}
       <dl class="d-facts">
         ${row('Latest', p.version ? `<span class="mono">${esc(p.version)}</span>${p.prerelease ? ' <small>(pre-release)</small>' : ''}${p.versionFrom === 'tag' ? ' <small>(git tag)</small>' : ''}` : 'no release yet')}
@@ -412,10 +503,14 @@ function openDetail(id) {
         ${link(p.video, 'Video', 'play')}
         ${link(p.wiki, 'Wikipedia', 'wiki')}
       </div>
+      <div id="d-notes"></div>
+      ${altsHtml(p)}
       ${p.mods?.length ? `<h3>Mods &amp; community</h3><div class="links big">${p.mods.map((m) => link(m.url, m.label, 'mods')).join('')}</div>` : ''}
-      <p class="d-src">Listed via ${p.source === 'seed' ? 'recompiled-games-list' : p.source === 'adg' ? 'awesome-decomp-games' : 'RecompShelf'} · <a href="#p=${esc(p.id)}">link to this</a></p>
+      <p class="d-src">Listed via ${SOURCE_NAMES[p.source] ?? 'RecompShelf'} · <a href="#p=${esc(p.id)}">link to this</a></p>
     </div>`;
   history.replaceState(null, '', `#p=${encodeURIComponent(p.id)}`);
+  loadNotes(p);
+  if (hasUpdate(p)) { markSeen(p); renderNav(); document.querySelector(`.case[data-id="${CSS.escape(p.id)}"]`)?.classList.remove('updated'); }
   const d = $('#detail');
   if (!d.open) d.showModal();
   d.scrollTop = 0;

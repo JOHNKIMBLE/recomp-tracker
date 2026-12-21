@@ -317,3 +317,49 @@ input[type=search]:focus, select:focus, button:focus-visible, .chip:focus-visibl
   .osbar { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; } .osbar button { flex: none; }
   .osbar-label { display: none; }
 }
+
+/* ---------- follow ---------- */
+.follow {
+  position: absolute; z-index: 3; top: 34px; right: 10px; width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.18); background: rgba(13,12,11,.62); backdrop-filter: blur(6px);
+  color: rgba(255,255,255,.55); font-size: 16px; line-height: 1; cursor: pointer; opacity: 0; transition: opacity .15s, transform .15s, color .15s;
+}
+.case:hover .follow, .follow:focus-visible, .follow[aria-pressed=true] { opacity: 1; }
+.follow:hover { transform: scale(1.12); color: #fff; }
+.follow[aria-pressed=true] { color: #1a1406; background: var(--amber); border-color: var(--amber); box-shadow: 0 0 0 4px rgba(255,176,0,.2); }
+.shelf.list .follow { top: 50%; right: auto; left: 8px; width: 26px; height: 26px; font-size: 13px; transform: translateY(-50%); }
+.case.updated { border-color: #4ade80; box-shadow: 0 0 0 2px rgba(74,222,128,.35), 0 20px 34px -22px rgba(74,222,128,.7); }
+.fresh.upd { background: #ffb000; color: #1a1406; }
+.kinds .follow-tab { margin-left: auto; }
+.kinds .follow-tab em { font: 700 10.5px var(--mono); font-style: normal; color: #0d0c0b; background: #4ade80; border-radius: 999px; padding: 2px 7px; }
+@media (hover: none) { .follow { opacity: 1; } }
+
+/* ---------- details: follow, needs, notes, alternatives ---------- */
+.d-follow { font: 700 11.5px var(--mono); border-radius: 999px; padding: 3px 11px; cursor: pointer; border: 1px solid var(--amber); background: transparent; color: var(--amber); }
+.d-follow[aria-pressed=true] { background: var(--amber); color: #1a1406; }
+.d-tags .rl { border-color: #7c5cff; color: #b9a8ff; }
+.d-needs { margin: 14px 0 0; padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--c) 9%, var(--panel)); border: 1px solid color-mix(in srgb, var(--c) 35%, var(--line)); }
+.d-needs b { font: 700 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
+.d-needs p { margin: 4px 0 0; color: #d8cfc3; font-size: 13.5px; line-height: 1.5; }
+.d-relnotes { position: relative; max-height: 230px; overflow: hidden; font-size: 13.5px; line-height: 1.55; color: #d8cfc3; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 4px 16px 10px; }
+.d-relnotes:not(.open)::after { content: ''; position: absolute; inset: auto 0 0; height: 60px; background: linear-gradient(transparent, var(--panel)); }
+.d-relnotes.open { max-height: none; }
+.d-relnotes h4 { font: 700 13px var(--display); margin: 12px 0 4px; color: var(--text); }
+.d-relnotes p { margin: 6px 0; }
+.d-relnotes ul { margin: 4px 0; padding-left: 18px; }
+.d-relnotes code { font: 12px var(--mono); background: #0003; padding: 1px 5px; border-radius: 4px; }
+.d-relnotes a { color: var(--amber); word-break: break-word; }
+.more-notes { margin-top: 8px; font: 600 12px var(--mono); color: var(--amber); background: none; border: 0; cursor: pointer; padding: 0; }
+h3 small { font: 600 11px var(--mono); color: var(--muted); margin-left: 6px; }
+.d-alts { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.d-alts a {
+  display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 10px;
+  background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--c); color: var(--text); text-decoration: none;
+}
+.d-alts a:hover { border-color: var(--c); }
+.d-alts img, .d-alts .ph { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; background: #0003; }
+.d-alts .a-main { display: grid; min-width: 0; }
+.d-alts .a-main b { font: 700 14px var(--display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.d-alts small { color: var(--muted); font-size: 12px; }
+.d-alts .a-ver { display: grid; justify-items: end; font-size: 12px; }
+.d-alts .mono { font: 600 12px var(--mono); color: var(--amber); }

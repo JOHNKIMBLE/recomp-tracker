@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=e3bbcf5cb1">
+  <link rel="stylesheet" href="assets/style.css?v=2ee7dbc4a2">
 </head>
 <body>
   <header class="mast">
@@ -82,7 +82,7 @@
 
   <footer class="wrap foot">
     <p>Versions come from each project's latest release (or newest tag) and refresh every 6 hours. Covers come from the project's own repo or website. <span id="gen"></span></p>
-    <p>Catalog from <a href="https://github.com/wangxiaoxiang5599/recompiled-games-list">recompiled-games-list</a> (CC BY 4.0) and <a href="https://github.com/SubmitGame/awesome-decomp-games">awesome-decomp-games</a> (CC0), plus our own additions. Box art for games without project art comes from Wikipedia; mod hubs from Thunderstore and GameBanana. Made by <a href="https://connoregan.com">connoregan.com</a>. You need your own legally obtained copy of each game; nothing here hosts game data.</p>
+    <p>Catalog from <a href="https://github.com/wangxiaoxiang5599/recompiled-games-list">recompiled-games-list</a> (CC BY 4.0) and <a href="https://github.com/SubmitGame/awesome-decomp-games">awesome-decomp-games</a> (CC0), <a href="https://recompendium.com/en/">Recompendium</a> (data and "what you need" text under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), and the list of projects in <a href="https://recomplauncher.com">RecompLauncher</a>, plus our own additions. Box art for games without project art comes from Wikipedia; mod hubs from Thunderstore and GameBanana. Made by <a href="https://connoregan.com">connoregan.com</a>. You need your own legally obtained copy of each game; nothing here hosts game data.</p>
   </footer>
 
   <dialog id="detail" class="detail" aria-label="Project details">
@@ -92,6 +92,7 @@
 
   <template id="card">
     <li class="case">
+      <button type="button" class="follow" aria-pressed="false" title="Follow this project">★</button>
       <div class="spine"><span class="spine-console"></span><span class="spine-method"></span></div>
       <a class="art" target="_blank" rel="noopener">
         <span class="gen" aria-hidden="true"><span class="gen-title"></span></span>
@@ -110,6 +111,6 @@
     </li>
   </template>
 
-  <script src="assets/app.js?v=20eaf1855a" type="module"></script>
+  <script src="assets/app.js?v=0440905eb6" type="module"></script>
 </body>
 </html>

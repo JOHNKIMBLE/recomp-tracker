@@ -4,7 +4,11 @@
 //
 //   catalog  = community list (CC BY 4.0, wangxiaoxiang5599/recompiled-games-list)
 //            + awesome-decomp-games (CC0, SubmitGame): static recomps, plus decomps/source ports with a release
-//            + data/extras.json (projects we add ourselves)
+//            + Recompendium (CC BY-SA 4.0 data, nio03/unricopie): recomps, ports, decomps, tools, mods,
+//              plus each one's requirements ("what you need") text
+//            + RecompLauncher's public catalog (recomplauncher.com/pc-catalog.json): only which repos it
+//              lists, for which game and console; we fetch everything else ourselves
+//            + data/extras.json, emulators.json, tools.json (projects we add ourselves)
 //            + data/overrides.json (per-id fixes: homepage, docs, releaseRepo, hidden...)
 //   releases = GitHub GraphQL (batched), Gitea/Forgejo and GitLab REST for off-GitHub hosts.
 //
@@ -12,6 +16,10 @@
 // SEED_FILE / ADG_FILE = local copies of the two lists instead of downloading them.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readdirSync, mkdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const SEED_URL = 'https://raw.githubusercontent.com/wangxiaoxiang5599/recompiled-games-list/main/data/recompiled-games.json';
 const ADG_RAW = 'https://raw.githubusercontent.com/SubmitGame/awesome-decomp-games/main/';
@@ -65,6 +73,111 @@ const adg = adgBody.games
   .filter((g) => g.url && !/godotengine\//i.test(g.url) && (g.type === 'static-recomp' || g.type === 'tool' || ((g.type === 'decompilation' || g.type === 'source-port') && g.release && !g.inactive)))
   .map(fromAdg);
 
+// ---------- Recompendium (YAML files; sparse git clone of src/data) ----------
+// Console codes shared by Recompendium and RecompLauncher.
+const CODE = {
+  x360: 'Xbox 360', xbox: 'Xbox', xboxone: 'Xbox One', ps1: 'PS1', ps2: 'PS2', ps3: 'PS3', ps4: 'PS4', ps5: 'PS5', psp: 'PSP', vita: 'PS Vita',
+  n64: 'N64', snes: 'SNES', nes: 'NES', gamecube: 'GameCube', gc: 'GameCube', wii: 'Wii', wiiu: 'Wii U', switch: 'Switch', switch2: 'Switch',
+  gba: 'GBA', gb: 'Game Boy', gbc: 'Game Boy', nds: 'DS', ds: 'DS', '3ds': '3DS', virtualboy: 'Virtual Boy',
+  megadrive: 'Genesis', genesis: 'Genesis', megacd: 'Sega CD/32X', '32x': 'Sega CD/32X', saturn: 'Saturn', dreamcast: 'Dreamcast', dc: 'Dreamcast',
+  sms: 'Master System/Game Gear', gamegear: 'Master System/Game Gear', gg: 'Master System/Game Gear',
+  pc: 'PC', dos: 'DOS', mac: 'Mac', macos: 'Mac', amiga: 'Amiga', pc98: 'PC-98/PC-88', arcade: 'Arcade', neogeo: 'Arcade', mobile: 'Mobile',
+};
+const consoleOf = (c) => CODE[String(c ?? '').toLowerCase()] ?? 'Other';
+function miniYaml(text) {
+  // Enough YAML for these files: top-level scalars, [inline, lists], "- item" lists and one level of
+  // nested scalars (desc.en, requirements.en). Deeper structures (links) are skipped.
+  const out = {}; let top = null;
+  const val = (v) => {
+    v = v.trim();
+    if (v.startsWith('"')) { try { return JSON.parse(v); } catch { return v.slice(1, -1); } }
+    if (v.startsWith('[')) return v.slice(1, -1).split(',').map((x) => val(x)).filter(Boolean);
+    if (v === 'true' || v === 'false') return v === 'true';
+    return v.replace(/^'|'$/g, '');
+  };
+  for (const line of text.split(/\r?\n/)) {
+    if (!line.trim() || line.trimStart().startsWith('#')) continue;
+    let m;
+    if ((m = line.match(/^([A-Za-z]\w*):\s*(.*)$/))) { top = m[1]; out[top] = m[2].trim() === '' ? null : val(m[2]); continue; }
+    if (!top) continue;
+    if ((m = line.match(/^ {2}([A-Za-z]\w*):\s*(.+)$/))) { if (out[top] === null || typeof out[top] === 'object' && !Array.isArray(out[top])) (out[top] ??= {})[m[1]] = val(m[2]); continue; }
+    if ((m = line.match(/^ {0,2}-\s+([^:]+)$/))) { if (out[top] === null || Array.isArray(out[top])) (out[top] ??= []).push(val(m[1])); }
+  }
+  return out;
+}
+const RCP_STATUS = { fully: 'Working', stable: 'Working', playable: 'Working', usable: 'Working', beta: 'Beta', experimental: 'Early' };
+const RCP_METHOD = { recomps: 'Static recompilation', decomps: 'Decompilation' };
+const RCP_CATEGORY = { 'decomp-port': 'Decompilation', 'fan-remake': 'Fan remake', 'native-layer': 'Compatibility layer', 'source-port': 'Source port', 'game-engine': 'Engine reimplementation' };
+const RCP_KIND = { recompiler: 'Recompiler', launcher: 'Launcher / hub', library: 'Runtime / framework', manager: 'Mod manager', editor: 'Editor', mod: 'Mod' };
+function loadRecompendium() {
+  try {
+    let dir = process.env.RCP_DIR;
+    if (!dir) {
+      dir = join(mkdtempSync(join(tmpdir(), 'rcp-')), 'r');
+      execFileSync('git', ['clone', '-q', '--depth', '1', '--filter=blob:none', '--sparse', 'https://github.com/nio03/unricopie.git', dir], { stdio: 'ignore' });
+      execFileSync('git', ['-C', dir, 'sparse-checkout', 'set', 'src/data'], { stdio: 'ignore' });
+    }
+    const games = {};
+    const rows = [];
+    for (const sub of ['recomps', 'ports', 'decomps', 'tools', 'mods']) {
+      for (const f of readdirSync(join(dir, 'src/data', sub)).filter((f) => f.endsWith('.yaml'))) {
+        const y = miniYaml(readFileSync(join(dir, 'src/data', sub, f), 'utf8'));
+        const url = y.repoUrl ?? (y.repo ? `https://github.com/${y.repo}` : y.homepage);
+        if (!y.name || !url) continue;
+        const tool = sub === 'tools' || sub === 'mods';
+        const consoles = (y.consoles ?? [y.console]).filter(Boolean);
+        const gameName = typeof y.game === 'object' && y.game ? y.game.en : null;
+        rows.push({
+          id: `rcp-${sub}-${f.replace(/\.yaml$/, '')}`,
+          game: tool ? y.name : gameName ?? y.name,
+          project: y.repo?.split('/')[1] ?? y.name,
+          console: consoles.length > 1 ? 'Multi' : consoleOf(consoles[0]),
+          url,
+          homepage: y.homepage && y.homepage !== url ? y.homepage : undefined,
+          method: tool ? RCP_KIND[y.kind] ?? (sub === 'mods' ? 'Mod' : 'Tool / framework') : RCP_CATEGORY[y.category] ?? RCP_METHOD[sub] ?? 'Source port',
+          stage: y.takedown ? 'Taken down' : RCP_STATUS[y.status] ?? 'Unconfirmed',
+          abandoned: !!y.abandoned,
+          platforms: [],
+          note: y.desc?.en ?? '',
+          needs: y.requirements?.en ?? null,
+          ai: (y.tags ?? []).includes('ai-assisted'),
+          gameKeys: y.games ?? [],
+          kind: tool ? 'tool' : 'port',
+        });
+      }
+    }
+    return rows;
+  } catch (e) {
+    console.warn(`recompendium skipped: ${e.message}`);
+    return [];
+  }
+}
+const rcp = loadRecompendium();
+
+// ---------- RecompLauncher's catalog: which repos it ships, nothing more ----------
+async function loadRecompLauncher() {
+  try {
+    const body = process.env.RL_FILE ? readJson(process.env.RL_FILE) : await getJson('https://recomplauncher.com/pc-catalog.json');
+    return body.apps.filter((a) => a.repo && /^[\w.-]+\/[\w.-]+$/.test(a.repo)).map((a) => ({
+      id: `rl-${a.id}`,
+      game: a.game || a.name,
+      project: a.name,
+      console: consoleOf(a.origin),
+      url: `https://github.com/${a.repo}`,
+      method: /recomp/i.test(`${a.name} ${a.repo}`) ? 'Static recompilation' : 'Native port',
+      stage: 'Unconfirmed',
+      platforms: (a.systems ?? []).map((x) => ({ windows: 'Windows', linux: 'Linux', macos: 'macOS', android: 'Android', ios: 'iOS' })[x] ?? x),
+      note: '',
+      kind: 'port',
+      inLauncher: true,
+    }));
+  } catch (e) {
+    console.warn(`recomplauncher skipped: ${e.message}`);
+    return [];
+  }
+}
+const rl = await loadRecompLauncher();
+
 // One row per repo: the curated seed wins, awesome-decomp-games fills gaps (art, video, AI flag).
 const repoKey = (u) => { try { const x = new URL(u); return (x.hostname + '/' + x.pathname.split('/').filter(Boolean).slice(0, 2).join('/')).toLowerCase().replace(/\.git$/, ''); } catch { return null; } };
 const byId = new Map();
@@ -76,6 +189,17 @@ for (const r of adg) {
   if (hit) { const o = byId.get(hit); byId.set(hit, { ...o, adgArt: r.adgArt, video: r.video, ai: r.ai, homepage: o.homepage ?? r.homepage }); }
   else put({ ...r, source: 'adg' });
 }
+// Recompendium adds new repos and, for ones we already have, its requirements text and game ids.
+for (const r of rcp) {
+  const hit = byRepo.get(repoKey(r.url));
+  if (hit) { const o = byId.get(hit); byId.set(hit, { ...o, needs: o.needs ?? r.needs, gameKeys: r.gameKeys, homepage: o.homepage ?? r.homepage, ai: o.ai || r.ai }); }
+  else put({ ...r, source: 'recompendium' });
+}
+for (const r of rl) {
+  const hit = byRepo.get(repoKey(r.url));
+  if (hit) { const o = byId.get(hit); byId.set(hit, { ...o, inLauncher: true, platforms: o.platforms?.length ? o.platforms : r.platforms }); }
+  else put({ ...r, source: 'recomplauncher' });
+}
 for (const r of extras) {
   const hit = byRepo.get(repoKey(r.url));
   const id = hit && hit !== r.id ? hit : r.id;
@@ -83,7 +207,7 @@ for (const r of extras) {
 }
 for (const [id, o] of Object.entries(overrides)) if (byId.has(id)) byId.set(id, { ...byId.get(id), ...o });
 const rows = [...byId.values()].filter((r) => !r.hidden && r.game);
-console.log(`catalog: ${seed.length} seed + ${adg.length} awesome-decomp-games + ${extras.length} extras -> ${rows.length} rows`);
+console.log(`catalog: ${seed.length} seed + ${adg.length} awesome-decomp-games + ${rcp.length} recompendium + ${rl.length} recomplauncher + ${extras.length} extras -> ${rows.length} rows`);
 
 // ---------- where to look for releases ----------
 function parseRepo(url) {
@@ -180,8 +304,8 @@ const GH_FIELDS = `
   defaultBranchRef { name }
   readmeA: object(expression: "HEAD:README.md") { ... on Blob { text } }
   readmeB: object(expression: "HEAD:readme.md") { ... on Blob { text } }
-  latestRelease { tagName name publishedAt url releaseAssets(first: 50) { nodes { name } } }
-  releases(first: 1, orderBy: {field: CREATED_AT, direction: DESC}) { nodes { tagName name publishedAt url isPrerelease releaseAssets(first: 50) { nodes { name } } } }
+  latestRelease { tagName name publishedAt url description releaseAssets(first: 50) { nodes { name } } }
+  releases(first: 1, orderBy: {field: CREATED_AT, direction: DESC}) { nodes { tagName name publishedAt url isPrerelease description releaseAssets(first: 50) { nodes { name } } } }
   refs(refPrefix: "refs/tags/", first: 1, orderBy: {field: TAG_COMMIT_DATE, direction: DESC}) {
     nodes { name target { ... on Commit { committedDate } ... on Tag { tagger { date } target { ... on Commit { committedDate } } } } }
   }`;
@@ -220,7 +344,7 @@ function fromGithub(d, error) {
   };
   const rel = d.latestRelease ?? d.releases.nodes[0];
   if (rel) {
-    return { ...out, version: rel.tagName || rel.name, released: rel.publishedAt, releaseUrl: rel.url, prerelease: !d.latestRelease, versionFrom: 'release', assets: rel.releaseAssets?.nodes?.map((a) => a.name) ?? [] };
+    return { ...out, version: rel.tagName || rel.name, released: rel.publishedAt, releaseUrl: rel.url, prerelease: !d.latestRelease, versionFrom: 'release', notes: rel.description?.slice(0, 6000) ?? null, assets: rel.releaseAssets?.nodes?.map((a) => a.name) ?? [] };
   }
   const tag = d.refs.nodes[0];
   if (tag) {
@@ -240,7 +364,7 @@ async function fromGitea({ host, owner, name }) {
     Object.assign(out, (({ shot, logo }) => ({ readmeShot: shot, readmeLogo: logo }))(readmeImages(text, `${repo.html_url}/raw/branch/${repo.default_branch}/`)));
     const rels = await getJson(`${base}/releases?limit=1`).catch(() => []);
     const rel = rels[0];
-    if (rel) return { ...out, version: rel.tag_name || rel.name, released: rel.published_at, releaseUrl: rel.html_url, prerelease: rel.prerelease, versionFrom: 'release', assets: (rel.assets ?? []).map((a) => a.name) };
+    if (rel) return { ...out, version: rel.tag_name || rel.name, released: rel.published_at, releaseUrl: rel.html_url, prerelease: rel.prerelease, versionFrom: 'release', notes: rel.body?.slice(0, 6000) ?? null, assets: (rel.assets ?? []).map((a) => a.name) };
     return out;
   } catch (e) {
     return { repoState: e.status === 404 ? 'missing' : 'unknown' };
@@ -417,6 +541,11 @@ const out = rows.map((r, i) => {
     archived: !!x.archived,
     repoState: x.repoState ?? (targets[i] ? 'unknown' : 'none'),
     source: r.source,
+    needs: r.needs ?? null,
+    inLauncher: !!r.inLauncher,
+    abandoned: !!r.abandoned,
+    _gameKeys: r.gameKeys ?? [],
+    _notes: x.notes ?? null,
   };
 });
 
@@ -468,6 +597,54 @@ for (const list of groups.values()) {
 }
 out.length = 0;
 out.push(...merged);
+
+// ---------- other ways to play the same game ----------
+// Same Recompendium game id, or the same title once "Recompiled", "(SNES)", punctuation etc. are gone.
+// Remakes, remasters and console editions of one game count as the same game ("family").
+const FAMILY = { conkerlivereloaded: 'conkersbadfurday', conkerlive: 'conkersbadfurday' };
+const gameKey = (t) => {
+  let k = cleanTitle(String(t ?? '')
+    .replace(/\s*[:\-–]\s*(recomp(iled)?|pc port|decomp(ilation)?|native port)\b.*$/i, '')
+    .replace(/,\s*(nintendo\s+)?switch\s*2.*$/i, ''))
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’'`]/g, '')
+    .replace(/\b(recompiled|recompilation|recomp|pc port|port|decomp|decompilation|the|(nintendo )?switch 2 edition|definitive edition|special edition|anniversary edition|remake|remastered|remaster|deluxe|hd|3d|dx)\b/g, ' ')
+    .replace(/\b(live|&|and) reloaded\b/g, 'live')
+    .replace(/[^a-z0-9]+/g, '');
+  return FAMILY[k] ?? k;
+};
+// "Ocarina of Time / Majora's Mask" belongs to both games.
+const splitCombo = (t) => {
+  const parts = String(t).replace(/\s*\(.*$/, '').split(/\s+\/\s+|\s+\+\s+/);
+  if (parts.length < 2) return [t];
+  const prefix = parts[0].includes(':') ? parts[0].slice(0, parts[0].indexOf(':') + 1) + ' ' : '';
+  return [parts[0], ...parts.slice(1).map((x) => (x.includes(':') ? x : prefix + x))];
+};
+const byGame = new Map();
+for (const p of out) {
+  if (p.kind !== 'port') continue;
+  const keys = new Set([...(p._gameKeys ?? []).map((k) => `id:${k}`), ...[p.game, ...(p.games ?? [])].flatMap(splitCombo).map(gameKey).filter((k) => k.length > 2)]);
+  p._keys = keys;
+  for (const k of keys) byGame.set(k, [...(byGame.get(k) ?? []), p.id]);
+}
+for (const p of out) {
+  const alts = new Set();
+  for (const k of p._keys ?? []) for (const id of byGame.get(k)) if (id !== p.id) alts.add(id);
+  p.alts = [...alts].slice(0, 60);
+  delete p._keys; delete p._gameKeys;
+}
+
+// ---------- release notes: separate file, loaded only when a details panel opens ----------
+// Split into 32 shards by a hash of the id so a panel only downloads ~1/32 of them.
+const NOTE_SHARDS = 32;
+const shardOf = (id) => { let h = 5381; for (const ch of id) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0; return h % NOTE_SHARDS; };
+const shards = Array.from({ length: NOTE_SHARDS }, () => ({}));
+for (const p of out) {
+  const t = p._notes?.trim();
+  if (t) shards[shardOf(p.id)][p.id] = t.length > 3000 ? t.slice(0, 3000) + '…' : t;
+  delete p._notes;
+}
+mkdirSync('data/notes', { recursive: true });
+shards.forEach((sh, i) => writeFileSync(`data/notes/${i}.json`, JSON.stringify(sh) + '\n'));
 
 out.sort((a, b) => (b.released ?? '').localeCompare(a.released ?? '') || a.game.localeCompare(b.game));
 const generated = new Date().toISOString();
