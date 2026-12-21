@@ -774,6 +774,11 @@
   "page": null,
   "checked": "2026-12-21T17:17:29.622Z"
  },
+ "Dolphin": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/a/ad/Dolphin_video_game_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Dolphin_(video_game)",
+  "checked": "2026-12-21T17:32:58.623Z"
+ },
  "Donkey Kong Bananza": {
   "img": "https://upload.wikimedia.org/wikipedia/en/0/01/Donkey_Kong_Bananza_updated_box_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Donkey_Kong_Bananza",
