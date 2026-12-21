@@ -679,7 +679,8 @@ const active = (p) => ageDays(p.released) < 180 || ageDays(p.lastCommit) < 120;
 const supersede = (p, by, why) => { if (!p.superseded && by !== p.id) p.superseded = { by, why }; };
 for (const p of out) {
   if (p._moved) {
-    const by = p._moved.links.map(findProject).find((id) => id && id !== p.id) ?? null;
+    // the successor has to be a project for the same game; a link to the author's other work isn't one
+    const by = p._moved.links.map(findProject).find((id) => id && id !== p.id && (p.alts ?? []).includes(id)) ?? null;
     supersede(p, by, 'moved');
   }
 }
