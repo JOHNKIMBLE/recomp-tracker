@@ -1029,6 +1029,11 @@
   "page": null,
   "checked": "2026-12-21T17:52:58.412Z"
  },
+ "Celeste 64: Fragments of the Mountain": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/7/7f/Celeste_64_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Celeste_64%3A_Fragments_of_the_Mountain",
+  "checked": "2026-12-21T18:48:20.649Z"
+ },
  "Cemu": {
   "img": null,
   "page": null,
@@ -7164,6 +7169,11 @@
   "page": "https://en.wikipedia.org/wiki/Syndicate_(1993_video_game)",
   "checked": "2026-12-21T17:53:08.827Z"
  },
+ "Syndicate Wars": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/e/ec/Syndicate_Wars_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Syndicate_Wars",
+  "checked": "2026-12-21T18:48:20.649Z"
+ },
  "Syndicate": {
   "img": null,
   "page": null,
@@ -8733,6 +8743,11 @@
   "img": null,
   "page": null,
   "checked": "2026-12-21T17:01:12.873Z"
+ },
+ "gopher64": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-21T18:48:20.649Z"
  },
  "heavymetal": {
   "img": null,
