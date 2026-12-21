@@ -764,6 +764,11 @@
   "page": "https://en.wikipedia.org/wiki/DoDonPachi_SaiDaiOuJou",
   "checked": "2026-12-21T16:54:00.768Z"
  },
+ "Dolphin VR Redux": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-21T17:17:29.622Z"
+ },
  "Donkey Kong Bananza": {
   "img": "https://upload.wikimedia.org/wikipedia/en/0/01/Donkey_Kong_Bananza_updated_box_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Donkey_Kong_Bananza",
@@ -943,6 +948,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/2/24/FIFA_10_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/FIFA_10",
   "checked": "2026-12-21T17:00:45.110Z"
+ },
+ "FIFA Street 3": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/1/19/FIFA_Street_3_boxshot.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/FIFA_Street_3",
+  "checked": "2026-12-21T17:17:29.622Z"
  },
  "FIFA Street": {
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Easports_fifa_logo.svg/960px-Easports_fifa_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1598,6 +1608,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/b/b5/MarioKart8Boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Mario_Kart_8",
   "checked": "2026-12-21T16:54:01.316Z"
+ },
+ "Mario Kart Arcade GP 2": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-21T17:17:29.622Z"
  },
  "Mario Kart Wii - Service Pack": {
   "img": null,
@@ -3173,6 +3188,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/d/d8/Last_Story_Box_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/The_Last_Story",
   "checked": "2026-12-21T17:00:50.386Z"
+ },
+ "The Legend of Dragoon": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/3/32/Legend_of_Dragoon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/The_Legend_of_Dragoon",
+  "checked": "2026-12-21T17:17:29.622Z"
  },
  "The Legend of Spyro: A New Beginning": {
   "img": "https://upload.wikimedia.org/wikipedia/en/b/b6/LegendofSpyro_cover_PS2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
