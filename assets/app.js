@@ -186,7 +186,7 @@ function card(p, i) {
 
   const spine = $('.spine', el);
   if (isDark(color)) spine.classList.add('light');
-  $('.spine-console', el).textContent = p.console;
+  $('.spine-console', el).textContent = sourceOf(p);
   $('.spine-method', el).textContent = p.method;
 
   const star = $('.follow', el);
@@ -412,7 +412,8 @@ async function main() {
     if (location.hash.startsWith('#p=')) return openDetail(decodeURIComponent(location.hash.slice(3)));
     readUrl(); render();
   });
-  if (location.hash.startsWith('#p=')) { render(); openDetail(decodeURIComponent(location.hash.slice(3))); }
+  // render() rewrites the address bar, so take the project id out of it first
+  if (location.hash.startsWith('#p=')) { const id = decodeURIComponent(location.hash.slice(3)); render(); openDetail(id); }
   else render();
 }
 
@@ -421,17 +422,36 @@ function ytId(u) { return String(u ?? '').match(/(?:v=|youtu\.be\/|shorts\/)([\w
 const SOURCE_NAMES = { seed: 'recompiled-games-list', adg: 'awesome-decomp-games', recompendium: 'Recompendium', recomplauncher: 'RecompLauncher’s catalog', extra: 'RecompShelf' };
 
 // Other projects for the same game: Ship of Harkinian, Longshot and Triforce for Ocarina of Time, etc.
+// Which copy of the game a project is built from: "N64", "Switch 2", "3DS"... Switch 2 editions are
+// filed under Switch in the data, so read them off the title or note.
+function sourceOf(p) {
+  if (p.console === 'Switch' && /switch\s*2|\bns2\b|\bnx2/i.test(`${p.game} ${p.project} ${p.note}`)) return 'Switch 2';
+  return p.console;
+}
+const NO_COPY = new Set(['PC', 'Multi', 'Other', 'Mobile']);
+const needsLine = (p) => p.needs ?? (p.kind === 'port' && !NO_COPY.has(p.console) ? `Your own copy of the ${sourceOf(p)} version of ${p.games?.length ? 'each game' : p.game.replace(/\s*\(.*$/, '')}.` : null);
+
 function altsHtml(p) {
   const alts = (p.alts ?? []).map((id) => state.all.find((x) => x.id === id || x.aliases?.includes(id))).filter((x) => x && x.id !== p.id);
   const uniq = [...new Map(alts.map((a) => [a.id, a])).values()]
     .sort((a, b) => STAGE_ORDER.indexOf(a.stage) - STAGE_ORDER.indexOf(b.stage) || (b.released ?? '').localeCompare(a.released ?? ''));
   if (!uniq.length) return '';
-  return `<h3>Other ways to play this game <small>${uniq.length}</small></h3><ul class="d-alts">${uniq.map((a) => `
+  // Group by the copy you'd need: this project's version first, then the biggest groups.
+  const groups = new Map();
+  for (const a of uniq) groups.set(sourceOf(a), [...(groups.get(sourceOf(a)) ?? []), a]);
+  const mine = sourceOf(p);
+  const order = [...groups.keys()].sort((a, b) => (b === mine) - (a === mine) || groups.get(b).length - groups.get(a).length);
+  const row = (a) => `
     <li><a href="#p=${esc(a.id)}" style="--c:${colorFor(a.console)}">
       ${safeUrl(a.icon) ? `<img src="${esc(a.icon)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="ph"></span>'}
-      <span class="a-main"><b>${esc(a.project)}</b><small>${esc(a.method)} · ${esc(a.console)}${(a.os ?? []).length ? ` · ${esc(a.os.join(', '))}` : ''}</small></span>
+      <span class="a-main"><b>${esc(a.project)}</b><small>${esc(a.method)}${(a.os ?? []).length ? ` · ${esc(a.os.join(', '))}` : ''}${a.games?.length ? ` · ${a.games.length} games` : ''}</small></span>
       <span class="a-ver">${a.version ? `<span class="mono">${esc(a.version)}</span>` : ''}<small>${a.released ? ago(a.released) : esc(a.stage)}</small></span>
-    </a></li>`).join('')}</ul>`;
+    </a></li>`;
+  return `<h3>Other ways to play this game <small>${uniq.length}</small></h3>` + order.map((src) => {
+    const list = groups.get(src);
+    const label = NO_COPY.has(src) ? `${src} projects` : `Built from the ${src} version${src === mine ? ' (same as this one)' : ''}`;
+    return `<p class="d-alt-head" style="--c:${colorFor(src === 'Switch 2' ? 'Switch' : src)}">${esc(label)} <small>${list.length}</small></p><ul class="d-alts">${list.map(row).join('')}</ul>`;
+  }).join('');
 }
 
 // Release notes come from a separate file so the main list stays small.
@@ -481,11 +501,11 @@ function openDetail(id) {
   $('#detail-body').innerHTML = `
     ${hero}
     <div class="d-main" style="--c:${color}">
-      <div class="d-tags"><button type="button" class="d-follow" data-id="${esc(p.id)}" aria-pressed="${isFollowed(p)}">${isFollowed(p) ? '★ Following' : '☆ Follow'}</button><span class="d-console">${esc(p.console)}</span><span>${esc(p.method)}</span><span class="pill st-${esc(p.stage.replace(/\s+/g, '-'))}"><span class="led"></span>${esc(p.stage)}</span>${p.ai ? '<span class="ai">AI-assisted</span>' : ''}${p.archived ? '<span>archived</span>' : ''}${p.abandoned ? '<span>abandoned</span>' : ''}${p.inLauncher ? '<span class="rl" title="Installable from RecompLauncher">in RecompLauncher</span>' : ''}</div>
+      <div class="d-tags"><button type="button" class="d-follow" data-id="${esc(p.id)}" aria-pressed="${isFollowed(p)}">${isFollowed(p) ? '★ Following' : '☆ Follow'}</button><span class="d-console">${esc(sourceOf(p))}</span><span>${esc(p.method)}</span><span class="pill st-${esc(p.stage.replace(/\s+/g, '-'))}"><span class="led"></span>${esc(p.stage)}</span>${p.ai ? '<span class="ai">AI-assisted</span>' : ''}${p.archived ? '<span>archived</span>' : ''}${p.abandoned ? '<span>abandoned</span>' : ''}${p.inLauncher ? '<span class="rl" title="Installable from RecompLauncher">in RecompLauncher</span>' : ''}</div>
       <h2>${esc(p.game)}</h2>
       <p class="d-proj">${safeUrl(p.icon) ? `<img src="${esc(p.icon)}" alt="" referrerpolicy="no-referrer">` : ''}${esc(p.project)}${p.url ? ` <span>· ${esc(host(p.url))}</span>` : ''}</p>
       ${p.note ? `<p class="d-note">${esc(p.note)}</p>` : ''}
-      ${p.needs ? `<div class="d-needs"><b>What you need</b><p>${esc(p.needs)}</p></div>` : ''}
+      ${needsLine(p) ? `<div class="d-needs"><b>What you need</b><p>${esc(needsLine(p))}</p></div>` : ''}
       ${p.games?.length ? `<h3>${p.games.length} games in this project</h3><ul class="d-games">${p.games.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>` : ''}
       <dl class="d-facts">
         ${row('Latest', p.version ? `<span class="mono">${esc(p.version)}</span>${p.prerelease ? ' <small>(pre-release)</small>' : ''}${p.versionFrom === 'tag' ? ' <small>(git tag)</small>' : ''}` : 'no release yet')}

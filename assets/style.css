@@ -363,3 +363,7 @@ h3 small { font: 600 11px var(--mono); color: var(--muted); margin-left: 6px; }
 .d-alts small { color: var(--muted); font-size: 12px; }
 .d-alts .a-ver { display: grid; justify-items: end; font-size: 12px; }
 .d-alts .mono { font: 600 12px var(--mono); color: var(--amber); }
+
+.d-alt-head { margin: 14px 0 6px; font: 700 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c); display: flex; align-items: center; gap: 8px; }
+.d-alt-head::before { content: ''; width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
+.d-alt-head small { color: var(--muted); letter-spacing: 0; }
