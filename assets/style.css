@@ -381,3 +381,15 @@ h3 small { font: 600 11px var(--mono); color: var(--muted); margin-left: 6px; }
 .d-alts li.old { opacity: .55; }
 .d-alts em { font: 600 10px var(--mono); font-style: normal; color: #ffd27a; margin-left: 6px; }
 .toggle small { color: var(--muted); font: 11px var(--mono); }
+
+/* ---------- decomp progress ---------- */
+.progress { position: relative; height: 16px; border-radius: 4px; background: #0004; border: 1px solid var(--line); overflow: hidden; }
+.progress span { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 55%, #000), var(--c)); opacity: .75; }
+.progress b { position: relative; display: block; font: 700 10px/14px var(--mono); padding: 0 6px; color: #fff; text-shadow: 0 1px 2px #000; letter-spacing: .04em; }
+.games b { color: var(--amber); font-weight: 700; margin-right: 4px; }
+
+.scraped { margin: 6px 0 0; font: 500 12px/1 var(--mono); color: var(--muted); letter-spacing: .03em; display: inline-flex; align-items: center; gap: 7px; }
+.scraped b { color: var(--ink, #f3ead8); font-weight: 700; }
+.scraped i { width: 7px; height: 7px; border-radius: 50%; background: #5ad16b; box-shadow: 0 0 0 0 #5ad16b88; animation: pulse 2.4s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 7px #5ad16b00; } 100% { box-shadow: 0 0 0 0 #5ad16b00; } }
+.d-relnotes hr { border: 0; border-top: 1px solid var(--line); margin: 12px 0; }

@@ -56,3 +56,31 @@ npx serve .        # or any static server; opening index.html from disk can't fe
 - **Search** ignores accents, case and punctuation, and matches every word you type, so "pokemon" finds "Pokémon" and "zelda ocarina" finds "The Legend of Zelda: Ocarina of Time".
 - **Other ways to play** groups projects that share a Recompendium game id or the same cleaned-up title.
 - **Following** is stored in your browser's localStorage only. A followed project that ships a new release gets an "UPDATED" badge until you open it.
+
+## More sources (scripts/lists.mjs)
+
+Read on every refresh and merged by repo, after the main catalogs:
+
+| List | Feeds | Kept when |
+| --- | --- | --- |
+| [awesome-game-decompilations](https://github.com/CharlotteCross1998/awesome-game-decompilations) | Ports & recomps | the repo has a release |
+| [awesome-reverse-engineer-anything](https://github.com/maluramichael/awesome-reverse-engineer-anything) (CC BY 4.0) | all tabs | always |
+| [awesome-gta6-reverse-engineering](https://github.com/Ahmet-Dedeler/awesome-gta6-reverse-engineering) | GTA VI ports + tools | 25+ stars |
+| [awesome-oss-alternatives](https://github.com/RunaCapital/awesome-oss-alternatives) (MIT) | Software & rebuilds | always |
+| [Adobe-Alternatives](https://github.com/KenneyNL/Adobe-Alternatives) | Software & rebuilds | always |
+| [awesome-open-source-alternatives](https://github.com/diegoleme/awesome-open-source-alternatives) (MIT) | Software & rebuilds | always |
+
+Matching decompilations also get a progress bar from [decomp.dev](https://decomp.dev) (cached in `data/decomp-progress.json`).
+
+## Discovery (scripts/discover.mjs)
+
+Once a week the refresh also searches GitHub for projects no list has yet:
+
+- repos whose build files pull in a recomp toolchain (N64ModernRuntime / N64Recomp, XenonRecomp, ReXGlue, PS2Recomp)
+- repos tagged `static-recompilation`, `recompilation`, `decompilation`, `n64recomp`, `xenonrecomp`, `rexglue`, `ps2recomp` or `recomp`
+
+A repo is added only if it passes every check: not archived or a template, pushed in the last 12 months, 10+ stars,
+15+ commits, a real code base, an owner account older than 60 days, not an empty fork, not a list, and nothing that looks
+like a malware lure (bare-executable releases without source, password-protected downloads, download-bait wording,
+GTA VI repos from new or small accounts). Rejected repos are kept in `data/discovered.json` with the reason and checked
+again after 30 days. Run `node scripts/discover.mjs --recheck` to re-judge everything now.

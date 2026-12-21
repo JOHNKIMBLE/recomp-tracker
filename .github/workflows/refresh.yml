@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['data/*.json', '!data/projects.json', '!data/wiki-art.json', '!data/index.json', '!data/detail/**', 'scripts/build.mjs', 'assets/**', 'index.html']
+    paths: ['data/*.json', '!data/projects.json', '!data/wiki-art.json', '!data/decomp-progress.json', '!data/discovered.json', '!data/index.json', '!data/detail/**', 'scripts/build.mjs', 'assets/**', 'index.html']
 
 permissions:
   contents: write
@@ -24,6 +24,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Discover new projects (weekly)
+        run: node scripts/discover.mjs --if-older 6
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Build data/projects.json
         run: node scripts/build.mjs
         env:
@@ -33,10 +38,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Only "generated" changing isn't worth a commit.
-          if git diff --quiet -I '"generated"' -- data/projects.json data/index.json && git diff --quiet -- data/wiki-art.json data/detail index.html && [ -z "$(git status --porcelain data/detail)" ]; then
+          if git diff --quiet -I '"generated"' -- data/projects.json data/index.json && git diff --quiet -- data/wiki-art.json data/decomp-progress.json data/discovered.json data/detail index.html && [ -z "$(git status --porcelain data/detail)" ]; then
             echo "No project changes"; exit 0
           fi
-          git add -A data/projects.json data/index.json data/wiki-art.json data/detail index.html
+          git add -A data/projects.json data/index.json data/wiki-art.json data/decomp-progress.json data/discovered.json data/detail index.html
           git commit -m "Refresh project data"
           git pull --rebase -X theirs origin main
           git push

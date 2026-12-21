@@ -12,7 +12,7 @@ const CONSOLE_COLORS = {
   'SNES': '#b39ddb', 'NES': '#d9534f', 'GBA': '#7e6ff0', 'DS': '#cfd8dc', '3DS': '#e0404e', 'Game Boy': '#9bbc0f',
   'Dreamcast': '#f08a24', 'Genesis': '#4a4a4a', 'Saturn': '#5d6d7e', 'PS Vita': '#2a6bd1', 'Amiga': '#e57f1e',
 };
-const colorFor = (c) => CONSOLE_COLORS[c] ?? '#c0b6a8';
+const colorFor = (c) => CONSOLE_COLORS[c] ?? (typeof SOFT_COLORS !== 'undefined' && SOFT_COLORS[c]) ?? '#c0b6a8';
 function isDark(hex) {
   const n = parseInt(hex.slice(1), 16);
   return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) < 150;
@@ -43,7 +43,7 @@ function ago(iso) {
 }
 const isFresh = (p) => p.released && Date.now() - Date.parse(p.released) < 7 * DAY;
 
-const KINDS = [['port', 'Ports & recomps'], ['emulator', 'Emulators'], ['tool', 'Tools, launchers & mods']];
+const KINDS = [['port', 'Ports & recomps'], ['emulator', 'Emulators'], ['tool', 'Tools, launchers & mods'], ['software', 'Software & rebuilds']];
 // Followed projects live in this browser only: { id: release date you last saw }.
 const follows = (() => { try { return JSON.parse(localStorage.getItem('follows')) ?? {}; } catch { return {}; } })();
 const saveFollows = () => localStorage.setItem('follows', JSON.stringify(follows));
@@ -63,6 +63,10 @@ const MAKERS = {
   'Arcade & mobile': { color: '#ff5ea8', consoles: ['Arcade', 'Mobile'] },
 };
 const makerOf = (c) => Object.keys(MAKERS).find((m) => MAKERS[m].consoles.includes(c)) ?? 'Other';
+// Software has categories instead of consoles; there the category is the group and there's no sub-row.
+const osOk = (p) => !state.os || (p.os ?? []).includes(state.os) || (p.kind === 'software' && !p.os?.length);
+const groupOf = (p) => (p.kind === 'software' ? p.console : makerOf(p.console));
+const SOFT_COLORS = { 'Security & privacy': '#ff5d5d', 'Design & photo': '#ff6b9a', 'Video & animation': '#b07cff', 'Audio & music': '#2ed3b7', 'Office & docs': '#4f9dff', Communication: '#5ad16b', 'AI & coding': '#ffb000', 'Hardware & firmware': '#ff7a45', 'Protocols & formats': '#9bc53d', 'Compatibility layers': '#7fd1ff', 'Business & analytics': '#e4c06b', 'Other software': '#a89f94' };
 const OS_LIST = [
   ['Windows', '<svg viewBox="0 0 16 16"><path d="M1 3l6-.9V7.5H1V3Zm7-1 7-1v6.5H8V2ZM1 8.5h6v5.4L1 13V8.5Zm7 0h7V15l-7-1V8.5Z"/></svg>'],
   ['Linux', '<svg viewBox="0 0 16 16"><path d="M8 1c-1.7 0-2.6 1.4-2.6 3.2 0 1-.2 1.6-.8 2.5C3.7 8 2.8 9.6 3 11.2c-.6.3-1 .8-.8 1.4.3.8 1.3.7 2 1.2.8.6 1.6 1.4 2.5.9.4-.2.6-.6 1.3-.6s.9.4 1.3.6c.9.5 1.7-.3 2.5-.9.7-.5 1.7-.4 2-1.2.2-.6-.2-1.1-.8-1.4.2-1.6-.7-3.2-1.6-4.5-.6-.9-.8-1.5-.8-2.5C10.6 2.4 9.7 1 8 1Zm-1 3a.6.8 0 1 1 0 1.6A.6.8 0 0 1 7 4Zm2 0a.6.8 0 1 1 0 1.6A.6.8 0 0 1 9 4ZM8 5.9l1.2.7L8 7.4l-1.2-.8L8 5.9Z"/></svg>'],
@@ -82,7 +86,7 @@ function flap(text, len, cls = '') {
   return `<span class="flap ${cls}">${[...t].map((ch) => `<i data-ch="${esc(ch)}">${esc(ch)}</i>`).join('')}</span>`;
 }
 function renderBoard() {
-  const all = state.all.filter((p) => p.released && !DEAD.has(p.stage) && !p.superseded && inKindTab(p) && (!state.os || (p.os ?? []).includes(state.os))).sort((a, b) => b.released.localeCompare(a.released)).slice(0, BOARD_ROWS * BOARD_PAGES);
+  const all = state.all.filter((p) => p.released && !DEAD.has(p.stage) && !p.superseded && inKindTab(p) && osOk(p)).sort((a, b) => b.released.localeCompare(a.released)).slice(0, BOARD_ROWS * BOARD_PAGES);
   const pages = Math.ceil(all.length / BOARD_ROWS);
   state.boardPage = Math.max(0, Math.min(state.boardPage, pages - 1));
   const latest = all.slice(state.boardPage * BOARD_ROWS, (state.boardPage + 1) * BOARD_ROWS);
@@ -133,7 +137,7 @@ function renderCounters() {
 // what the other filters already allow, so the numbers match what you'll see.
 const inKindTab = (p) => (state.kind === 'follow' ? isFollowed(p) : p.kind === state.kind);
 function renderNav() {
-  const inOs = (p) => !state.os || (p.os ?? []).includes(state.os);
+  const inOs = osOk;
   const live = (p) => !($('#f-live').checked && DEAD.has(p.stage)) && (!p.superseded || $('#f-old').checked || state.kind === 'follow');
   $('#old-n').textContent = `(${state.all.filter((p) => p.superseded && inKindTab(p)).length})`;
   const kindCount = (k) => state.all.filter((p) => p.kind === k && inOs(p) && live(p)).length;
@@ -150,14 +154,14 @@ function renderNav() {
 
   const inKind = pool.filter(inOs);
   const makerCount = new Map();
-  for (const p of inKind) makerCount.set(makerOf(p.console), (makerCount.get(makerOf(p.console)) ?? 0) + 1);
-  const makers = [...Object.keys(MAKERS), 'Other'].filter((m) => makerCount.get(m));
-  $('#makers').innerHTML = `<button type="button" data-maker="" aria-pressed="${!state.maker}" style="--c:var(--amber)">All systems<small>${inKind.length}</small></button>` +
-    makers.map((m) => `<button type="button" data-maker="${esc(m)}" aria-pressed="${state.maker === m}" style="--c:${MAKERS[m]?.color ?? '#9a9187'}">${esc(m)}<small>${makerCount.get(m)}</small></button>`).join('');
+  for (const p of inKind) makerCount.set(groupOf(p), (makerCount.get(groupOf(p)) ?? 0) + 1);
+  const makers = (state.kind === 'software' ? [...makerCount.keys()].sort((a, b) => makerCount.get(b) - makerCount.get(a)) : [...Object.keys(MAKERS), 'Other']).filter((m) => makerCount.get(m));
+  $('#makers').innerHTML = `<button type="button" data-maker="" aria-pressed="${!state.maker}" style="--c:var(--amber)">${state.kind === 'software' ? 'All categories' : 'All systems'}<small>${inKind.length}</small></button>` +
+    makers.map((m) => `<button type="button" data-maker="${esc(m)}" aria-pressed="${state.maker === m}" style="--c:${MAKERS[m]?.color ?? SOFT_COLORS[m] ?? '#9a9187'}">${esc(m)}<small>${makerCount.get(m)}</small></button>`).join('');
 
-  if (!state.maker) { $('#consoles').innerHTML = ''; return; }
+  if (!state.maker || state.kind === 'software') { $('#consoles').innerHTML = ''; return; }
   const counts = new Map();
-  for (const p of inKind) if (makerOf(p.console) === state.maker) counts.set(p.console, (counts.get(p.console) ?? 0) + 1);
+  for (const p of inKind) if (groupOf(p) === state.maker) counts.set(p.console, (counts.get(p.console) ?? 0) + 1);
   const order = MAKERS[state.maker]?.consoles ?? [...counts.keys()].sort();
   $('#consoles').innerHTML = order.filter((c) => counts.get(c)).map((c) =>
     `<button type="button" class="chip" data-console="${esc(c)}" style="--c:${colorFor(c)}" aria-pressed="${state.console === c}">${esc(c)} <small>${counts.get(c)}</small></button>`).join('');
@@ -238,6 +242,14 @@ function card(p, i) {
     ico.src = p.icon;
   } else ico.remove();
 
+  if (p.replaces?.length) {
+    const g = $('.games', el);
+    g.hidden = false;
+    g.innerHTML = `<b>Replaces</b> ${esc(p.replaces.slice(0, 4).join(', '))}${p.replaces.length > 4 ? ` +${p.replaces.length - 4}` : ''}`;
+  }
+  if (p.progress != null) {
+    $('.meta', el).insertAdjacentHTML('beforebegin', `<div class="progress" title="Matching decompilation progress, from decomp.dev"><span style="width:${Math.min(100, p.progress)}%"></span><b>${p.progress.toFixed(p.progress >= 99.95 || p.progress < 10 ? 1 : 0)}% decompiled</b></div>`);
+  }
   if (p.games?.length) {
     const g = $('.games', el);
     g.hidden = false;
@@ -263,9 +275,9 @@ function filtered() {
     if (live && DEAD.has(p.stage) && !stage) return false;
     if (p.superseded && !$('#f-old').checked && state.kind !== 'follow') return false;
     if (!inKindTab(p)) return false;
-    if (state.maker && makerOf(p.console) !== state.maker) return false;
+    if (state.maker && groupOf(p) !== state.maker) return false;
     if (state.console && p.console !== state.console) return false;
-    if (state.os && !(p.os ?? []).includes(state.os)) return false;
+    if (!osOk(p)) return false;
     if (method && p.method !== method) return false;
     if (stage && p.stage !== stage) return false;
     if (age === 'none' && p.released) return false;
@@ -330,11 +342,12 @@ function writeUrl() {
 
 async function main() {
   const data = await (await fetch('data/index.json', { cache: 'no-cache' })).json();
-  state.all = data.projects.map((p) => ({ ...p, _search: ` ${fold([p.game, p.project, p.console, p.method, p.note, p.version, sourceOf(p), ...(p.games ?? [])].join(' '))} ` }));
+  state.all = data.projects.map((p) => ({ ...p, _search: ` ${fold([p.game, p.project, p.console, p.method, p.note, p.version, sourceOf(p), ...(p.games ?? []), ...(p.replaces ?? [])].join(' '))} ` }));
   const uniq = (k) => [...new Set(state.all.map((p) => p[k]))];
   for (const m of uniq('method').sort()) $('#f-method').append(new Option(m, m));
   for (const s of STAGE_ORDER.filter((s) => uniq('stage').includes(s))) $('#f-stage').append(new Option(s, s));
   $('#gen').textContent = `Last refreshed ${fmtDate(data.generated)} (${ago(data.generated)}).`;
+  showScrape(data.generated);
 
   readUrl();
   renderCounters();
@@ -449,7 +462,7 @@ async function loadDetail(p) {
   return p;
 }
 
-const SOURCE_NAMES = { seed: 'recompiled-games-list', adg: 'awesome-decomp-games', recompendium: 'Recompendium', recomplauncher: 'RecompLauncher’s catalog', extra: 'RecompShelf' };
+const SOURCE_NAMES = { discover: 'RecompShelf discovery (toolchain / topic search)', seed: 'recompiled-games-list', adg: 'awesome-decomp-games', recompendium: 'Recompendium', recomplauncher: 'RecompLauncher’s catalog', extra: 'RecompShelf', agd: 'awesome-game-decompilations', rea: 'awesome-reverse-engineer-anything', gta6: 'awesome-gta6-reverse-engineering', runa: 'awesome-oss-alternatives', adobe: 'Adobe-Alternatives', oss: 'awesome-open-source-alternatives' };
 
 // Other projects for the same game: Ship of Harkinian, Longshot and Triforce for Ocarina of Time, etc.
 // Which copy of the game a project is built from: "N64", "Switch 2", "3DS"... Switch 2 editions are
@@ -511,13 +524,25 @@ function mdLite(src) {
     .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (_, t2, u) => `<a href="${u}" target="_blank" rel="noopener">${t2}</a>`)
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+    .replace(/(^|[\s(])[*_]([^*_\s][^*_]*?)[*_](?=[\s).,:;!?]|$)/g, '$1<i>$2</i>')
     .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, (_, pre, u) => `${pre}<a href="${u}" target="_blank" rel="noopener">${u.length > 60 ? u.slice(0, 57) + '…' : u}</a>`);
+  // Release notes mix Markdown with raw HTML: keep HTML links as Markdown links, turn line breaks into
+  // new lines, drop every other tag, then decode entities (&nbsp; &amp; &#39; ...) so they aren't shown raw.
+  const ENT = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", ndash: '–', mdash: '—', hellip: '…', copy: '©', reg: '®', trade: '™', rarr: '→', larr: '←', middot: '·', bull: '•' };
+  const text = src
+    .replace(/<a\s[^>]*href=["']?(https?:[^"'\s>]+)["']?[^>]*>([\s\S]*?)<\/a>/gi, (_, u, t) => { const label = t.replace(/<[^>]+>/g, '').trim(); return label ? `[${label}](${u})` : ''; })
+    .replace(/<br\s*\/?>|<\/(p|div|li|h\d)>/gi, '\n')
+    .replace(/<li[^>]*>/gi, '\n- ')
+    .replace(/<h(\d)[^>]*>/gi, (_, n) => '\n' + '#'.repeat(Number(n)) + ' ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (m, e) => (e[0] === '#' ? String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : Number(e.slice(1))) : ENT[e.toLowerCase()] ?? m));
   let html = '', inList = false;
-  for (const raw of src.replace(/<[^>]+>/g, '').split(/\r?\n/)) {
+  for (const raw of text.split(/\r?\n/)) {
     const line = raw.trimEnd();
-    const li = line.match(/^\s*[-*+]\s+(.*)$/);
+    const li = line.match(/^\s*(?:[-*+]|\d+[.)])\s+(.*)$/);
     if (li) { if (!inList) { html += '<ul>'; inList = true; } html += `<li>${inline(li[1])}</li>`; continue; }
     if (inList) { html += '</ul>'; inList = false; }
+    if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(line)) { html += '<hr>'; continue; }
     const h = line.match(/^#{1,6}\s+(.*)$/);
     if (h) html += `<h4>${inline(h[1])}</h4>`;
     else if (line.trim()) html += `<p>${inline(line)}</p>`;
@@ -528,6 +553,21 @@ function notesHtml(p) {
   const text = p.relnotes;
   if (!text) return '';
   return `<div id="d-notes"><h3>What’s new in ${esc(p.version ?? 'the latest release')}</h3><div class="d-relnotes">${mdLite(text)}</div>${text.length > 700 ? '<button type="button" class="more-notes">Show all</button>' : ''}</div>`;
+}
+
+// The last refresh run, not the last data change: runs that find nothing new don't commit.
+function showScrape(fallback) {
+  const sc = $('#scraped');
+  if (!sc) return;
+  const put = (when, how) => {
+    sc.innerHTML = `<i></i>Last scrape <b>${ago(when)}</b> · ${new Date(when).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}`;
+    sc.title = `${how} Refreshes every 6 hours.`;
+  };
+  put(fallback, `Data last changed ${fallback}.`);
+  fetch('https://api.github.com/repos/JOHNKIMBLE/recomp-tracker/actions/workflows/refresh.yml/runs?status=success&per_page=1')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j) => { const run = j?.workflow_runs?.[0]; if (run && run.updated_at > fallback) put(run.updated_at, `Last refresh run finished ${run.updated_at}; data last changed ${fallback}.`); })
+    .catch(() => {});
 }
 
 async function openDetail(id) {
@@ -559,6 +599,8 @@ async function openDetail(id) {
         ${row('Last commit', p.lastCommit ? `${fmtDate(p.lastCommit)} <small>${ago(p.lastCommit)}</small>` : '')}
         ${row('Stars', p.stars != null ? `★ ${p.stars.toLocaleString()}` : '')}
         ${row('Runs on', (p.os ?? []).join(', ') || 'unknown')}
+        ${row('Replaces', p.replaces?.length ? esc(p.replaces.join(', ')) : '')}
+        ${row('Decompiled', p.progress != null ? `${p.progress.toFixed(1)}% <small><a href="${esc(p.progressUrl ?? 'https://decomp.dev')}" target="_blank" rel="noopener">decomp.dev</a></small>` : '')}
         ${row('Downloads', p.downloads ? `${p.downloads.toLocaleString()} <small>this release</small>` : '')}
         ${row('Started', p.created ? `${fmtDate(p.created)} <small>${ago(p.created)}</small>` : '')}
         ${row('Language', p.language ? esc(p.language) : '')}

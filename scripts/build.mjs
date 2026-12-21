@@ -17,6 +17,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { LISTS, parseAgd, parseRea, parseGta6, parseRuna, parseAdobe, parseDiego } from './lists.mjs';
 import { mkdtempSync, readdirSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -109,6 +110,7 @@ const RCP_STATUS = { fully: 'Working', stable: 'Working', playable: 'Working', u
 const RCP_METHOD = { recomps: 'Static recompilation', decomps: 'Decompilation' };
 const RCP_CATEGORY = { 'decomp-port': 'Decompilation', 'fan-remake': 'Fan remake', 'native-layer': 'Compatibility layer', 'source-port': 'Source port', 'game-engine': 'Engine reimplementation' };
 const RCP_KIND = { recompiler: 'Recompiler', launcher: 'Launcher / hub', library: 'Runtime / framework', manager: 'Mod manager', editor: 'Editor', mod: 'Mod' };
+const RCP_GAME_NAMES = [];
 function loadRecompendium() {
   try {
     let dir = process.env.RCP_DIR;
@@ -119,6 +121,12 @@ function loadRecompendium() {
     }
     const games = {};
     const rows = [];
+    // game titles (games.yaml: "slug:\n  name: ...") help name projects that only give their own name
+    let slugNow = null;
+    for (const line of readFileSync(join(dir, 'src/data/games.yaml'), 'utf8').split(/\r?\n/)) {
+      const k = line.match(/^([\w-]+):\s*$/); if (k) { slugNow = k[1]; continue; }
+      const n = line.match(/^ {2}name:\s*(.+)$/); if (n && slugNow) RCP_GAME_NAMES.push(String(n[1]).trim().replace(/^"|"$/g, ''));
+    }
     for (const sub of ['recomps', 'ports', 'decomps', 'tools', 'mods']) {
       for (const f of readdirSync(join(dir, 'src/data', sub)).filter((f) => f.endsWith('.yaml'))) {
         const y = miniYaml(readFileSync(join(dir, 'src/data', sub, f), 'utf8'));
@@ -179,6 +187,44 @@ async function loadRecompLauncher() {
 }
 const rl = await loadRecompLauncher();
 
+// ---------- the Markdown lists (see lists.mjs) ----------
+async function readme(repo) {
+  try {
+    const r = await fetch(`https://api.github.com/repos/${repo}/readme`, { headers: { ...UA, accept: 'application/vnd.github.raw', ...(TOKEN ? { authorization: `bearer ${TOKEN}` } : {}) } });
+    return r.ok ? await r.text() : '';
+  } catch { return ''; }
+}
+const md = Object.fromEntries(await Promise.all(Object.entries(LISTS).map(async ([k, repo]) => [k, await readme(repo)])));
+const listRows = [
+  ...parseAgd(md.agd).map((r) => ({ ...r, source: 'agd' })),
+  ...parseRea(md.rea, consoleOf).map((r) => ({ ...r, source: 'rea' })),
+  ...parseGta6(md.gta6).map((r) => ({ ...r, source: 'gta6' })),
+  ...parseRuna(md.runa).map((r) => ({ ...r, source: 'runa' })),
+  ...parseAdobe(md.adobe).map((r) => ({ ...r, source: 'adobe' })),
+  ...parseDiego(md.diego).map((r) => ({ ...r, source: 'oss' })),
+];
+// Repos found by scripts/discover.mjs (toolchain users + topic tags) that passed its quality checks.
+const TOOLCHAIN_CONSOLE = { N64Recomp: 'N64', XenonRecomp: 'Xbox 360', ReXGlue: 'Xbox 360', PS2Recomp: 'PS2' };
+// Tools and helpers that showed up in the same searches: splitters, installers, stores, libraries.
+const discKind = (d) => {
+  const t = `${d.name} ${d.description}`;
+  if (/\bemulator\b/i.test(t) && !/recomp|\bport\b/i.test(t)) return 'emulator';
+  if (/\b(tool|toolkit|toolchain|sdk|framework|library|runtime for|recompiler|decompiler|disassembler|splitter|installer|launcher|app store|homebrew store|desktop app|mod (loader|manager)|turn windows|set up fan-made|compilers?)\b/i.test(t)
+    && !/\b(decompilation|disassembly|recompilation|port) of (?!sead)/i.test(t)) return 'tool';
+  return d.kind ?? 'port';
+};
+const discovered = existsSync('data/discovered.json') ? readJson('data/discovered.json').accepted ?? [] : [];
+for (const d of discovered) {
+  const fromTopic = d.topics.map((t) => consoleOf(t.replace(/-/g, ''))).find((c) => c !== 'Other')
+    ?? (d.topics.some((t) => /xbox-?360|x360/.test(t)) ? 'Xbox 360' : d.topics.some((t) => /gamecube/.test(t)) ? 'GameCube' : null);
+  listRows.push({
+    id: `disc-${d.url.split('/').slice(-2).join('-').toLowerCase().replace(/[^a-z0-9]+/g, '-')}`, game: d.name, project: d.name, url: d.url,
+    homepage: d.homepage ?? undefined, console: TOOLCHAIN_CONSOLE[d.toolchain] ?? fromTopic ?? 'Other', method: d.method,
+    stage: 'Unconfirmed', platforms: [], note: d.description, kind: discKind(d), source: 'discover',
+  });
+}
+console.log(`lists: ${Object.keys(LISTS).map((k) => `${k} ${listRows.filter((r) => r.id.startsWith({ agd: 'agd', rea: 'rea', gta6: 'gta6', runa: 'runa', adobe: 'adobe', diego: 'oss' }[k] + '-')).length}`).join(', ')}, discovered ${discovered.length}`);
+
 // One row per repo: the curated seed wins, awesome-decomp-games fills gaps (art, video, AI flag).
 const repoKey = (u) => { try { const x = new URL(u); return (x.hostname + '/' + x.pathname.split('/').filter(Boolean).slice(0, 2).join('/')).toLowerCase().replace(/\.git$/, ''); } catch { return null; } };
 const byId = new Map();
@@ -201,6 +247,14 @@ for (const r of rl) {
   if (hit) { const o = byId.get(hit); byId.set(hit, { ...o, inLauncher: true, platforms: o.platforms?.length ? o.platforms : r.platforms }); }
   else put({ ...r, source: 'recomplauncher' });
 }
+// Lists only add what's missing; for software, every list's "replaces" names are combined.
+for (const r of listRows) {
+  const hit = byRepo.get(repoKey(r.url));
+  if (!hit) { put(r); continue; }
+  const o = byId.get(hit);
+  if (r.replaces?.length) byId.set(hit, { ...o, replaces: [...new Set([...(o.replaces ?? []), ...r.replaces])], kind: o.kind ?? r.kind, console: o.kind === 'software' || !o.kind ? o.console : o.console });
+  else if (r.ai && !o.ai) byId.set(hit, { ...o, ai: true });
+}
 for (const r of extras) {
   const hit = byRepo.get(repoKey(r.url));
   const id = hit && hit !== r.id ? hit : r.id;
@@ -208,7 +262,7 @@ for (const r of extras) {
 }
 for (const [id, o] of Object.entries(overrides)) if (byId.has(id)) byId.set(id, { ...byId.get(id), ...o });
 const rows = [...byId.values()].filter((r) => !r.hidden && r.game);
-console.log(`catalog: ${seed.length} seed + ${adg.length} awesome-decomp-games + ${rcp.length} recompendium + ${rl.length} recomplauncher + ${extras.length} extras -> ${rows.length} rows`);
+console.log(`catalog: ${seed.length} seed + ${adg.length} awesome-decomp-games + ${rcp.length} recompendium + ${rl.length} recomplauncher + ${listRows.length} from lists + ${extras.length} extras -> ${rows.length} rows`);
 
 // ---------- where to look for releases ----------
 function parseRepo(url) {
@@ -343,6 +397,7 @@ function fromGithub(d, error) {
     ogImage: d.usesCustomOpenGraphImage ? d.openGraphImageUrl : null,
     readmeShot: readme.shot, readmeLogo: readme.logo,
     moved: movedNotice(d.readmeA?.text ?? d.readmeB?.text, d.description),
+    readmeHead: String(d.readmeA?.text ?? d.readmeB?.text ?? '').replace(/<[^>]+>|!\[[^\]]*\]\([^)]*\)/g, ' ').slice(0, 3000),
     community: communityLinks(d.readmeA?.text ?? d.readmeB?.text),
     license: d.licenseInfo?.spdxId && d.licenseInfo.spdxId !== 'NOASSERTION' ? d.licenseInfo.spdxId : d.licenseInfo ? 'Other' : null,
     language: d.primaryLanguage?.name ?? null, created: d.createdAt, issues: d.hasIssuesEnabled ? `${d.url}/issues` : null,
@@ -403,6 +458,7 @@ async function fromGitea({ host, owner, name }) {
     const text = await fetch(`${base}/raw/README.md`, { headers: UA, signal: AbortSignal.timeout(15000) }).then((r) => (r.ok ? r.text() : '')).catch(() => '');
     Object.assign(out, (({ shot, logo }) => ({ readmeShot: shot, readmeLogo: logo }))(readmeImages(text, `${repo.html_url}/raw/branch/${repo.default_branch}/`)));
     out.moved = movedNotice(text, repo.description);
+    out.readmeHead = text.replace(/<[^>]+>|!\[[^\]]*\]\([^)]*\)/g, ' ').slice(0, 3000);
     out.community = communityLinks(text);
     out.created = repo.created_at; out.language = repo.language || null; out.description = repo.description || null;
     if (repo.has_issues) out.issues = `${repo.html_url}/issues`;
@@ -450,6 +506,13 @@ for (let i = 0; i < rows.length; i++) {
 }
 
 // The project's own website: its og:image and favicon.
+// Lists of everything (disassemblies, throwaway GTA VI repos): keep only what shipped / has a following.
+{
+  const keep = rows.map((r, i) => !(r.requireRelease && !info[i]?.version) && !(r.minStars && (info[i]?.stars ?? 0) < r.minStars));
+  const dropped = keep.filter((k) => !k).length;
+  for (const arr of [rows, info, targets]) { const kept = arr.filter((_, i) => keep[i]); arr.length = 0; arr.push(...kept); }
+  console.log(`dropped ${dropped} list entries with no release / too few stars`);
+}
 const homepages = rows.map((r, i) => safeHttps(r.homepage ?? info[i]?.homepage));
 const site = new Array(rows.length).fill(null);
 await pool([...homepages.keys()].filter((i) => homepages[i]), 8, async (i) => { site[i] = await scrapeHomepage(homepages[i]); });
@@ -546,7 +609,7 @@ async function wikiArt(titles) {
   }
   writeFileSync(WIKI_CACHE, JSON.stringify(Object.fromEntries(Object.entries(wikiCache).sort()), null, 1) + '\n');
 }
-const bare = rows.map((r, i) => (pickCover(r, info[i] ?? {}, site[i])[0] ? null : cleanTitle(r.game)));
+const bare = rows.map((r, i) => ((r.kind ?? 'port') !== 'port' || pickCover(r, info[i] ?? {}, site[i])[0] ? null : cleanTitle(r.game)));
 await wikiArt(bare.filter(Boolean));
 console.log(`wikipedia art for ${bare.filter((t) => t && wikiCache[t]?.img).length} of ${bare.filter(Boolean).length} bare cards`);
 
@@ -596,9 +659,59 @@ const out = rows.map((r, i) => {
     issues: x.issues ?? null, downloads: x.downloads ?? null,
     note2: !r.note && x.description ? x.description : undefined,
     _moved: x.moved ?? null,
+    replaces: r.replaces ?? [],
+    _readme: x.readmeHead ?? '', _desc: x.description ?? '',
     _forkOf: x.forkOf ?? null,
   };
 });
+
+const DAY_MS = 86400000;
+const ageDays = (d) => (d ? (Date.now() - Date.parse(d)) / DAY_MS : Infinity);
+
+// ---------- a game name for projects that only give their own ("FaceShip" -> Super Mario Galaxy 2) ----------
+{
+  const squash = (t) => String(t ?? '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const byRepoName = new Map(); // same repo name in RecompLauncher's catalog (forks/mirrors keep the name)
+  for (const r of rl) if (r.game && squash(r.game) !== squash(r.project)) byRepoName.set(squash(r.url.split('/').pop()), r.game);
+  const titles = new Set(RCP_GAME_NAMES);
+  for (const r of rows) if ((r.kind ?? 'port') === 'port' && r.game && squash(cleanTitle(r.game)) !== squash(r.project)) titles.add(cleanTitle(r.game));
+  for (const r of rl) if (r.game) titles.add(cleanTitle(r.game));
+  const known = [...titles].filter((t) => t.length >= 6 && !/^(the |a )?\w+$/i.test(t) || t.length >= 9)
+    .map((t) => [t, new RegExp(`(^|[^\\p{L}\\p{N}])${t.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/[:\-–]\s*/g, '[:\\-–]?\\s*')}([^\\p{L}\\p{N}]|$)`, 'u')])
+    .sort((a, b) => b[0].length - a[0].length);
+  let fixed = 0;
+  for (const p of out) {
+    if (p.kind !== 'port' || squash(cleanTitle(p.game)) !== squash(p.project)) continue;
+    let g = byRepoName.get(squash(String(p.url).split('/').pop()));
+    if (!g) {
+      const text = `${p._desc} ${p.note} ${p._readme}`.toLowerCase();
+      g = known.find(([t, re]) => squash(t) !== squash(p.project) && re.test(text))?.[0];
+    }
+    if (g) { p.game = g; fixed++; }
+  }
+  for (const p of out) { delete p._readme; delete p._desc; }
+  console.log(`game names found for ${fixed} projects that only had their own name`);
+}
+
+// ---------- decomp.dev progress for matching decompilations ----------
+const DD_CACHE = 'data/decomp-progress.json';
+const ddCache = existsSync(DD_CACHE) ? readJson(DD_CACHE) : {};
+{
+  const want = out.filter((p) => p.method === 'Decompilation' && /github\.com\//.test(p.url ?? ''));
+  const stale = want.filter((p) => { const c = ddCache[repoKey(p.url)]; return !c || ageDays(c.checked) > (c.pct == null ? 14 : 3); });
+  await pool(stale, 6, async (p) => {
+    const k = repoKey(p.url), path = k.split('/').slice(1).join('/');
+    try {
+      const r = await fetch(`https://decomp.dev/${path}?mode=shield`, { headers: { ...UA, accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
+      const j = r.ok ? await r.json() : null;
+      const pct = j?.message ? parseFloat(j.message) : NaN;
+      ddCache[k] = { pct: Number.isFinite(pct) ? pct : null, checked: new Date().toISOString() };
+    } catch { /* try again next run */ }
+  });
+  for (const p of want) { const c = ddCache[repoKey(p.url)]; if (c?.pct != null) { p.progress = c.pct; p.progressUrl = `https://decomp.dev/${repoKey(p.url).split('/').slice(1).join('/')}`; } }
+  writeFileSync(DD_CACHE, JSON.stringify(Object.fromEntries(Object.entries(ddCache).sort()), null, 1) + '\n');
+  console.log(`decomp.dev progress for ${want.filter((p) => p.progress != null).length} of ${want.length} decompilations`);
+}
 
 // ---------- which OSes a project ships for ----------
 // Listed platforms first; otherwise read them off the latest release's file names, then the note.
@@ -690,8 +803,7 @@ for (const p of out) {
 //  - it's a GitHub fork of a project we list, with fewer stars and no newer release of its own
 //  - the original went quiet while a fork of it kept shipping (the fork takes over)
 //  - it's archived or marked abandoned while another project for the same game is active
-const DAY_MS = 86400000;
-const ageDays = (d) => (d ? (Date.now() - Date.parse(d)) / DAY_MS : Infinity);
+
 const byKey = new Map(), byHost = new Map(), byIdOut = new Map();
 const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, '').toLowerCase(); } catch { return null; } };
 for (const p of out) {
@@ -749,7 +861,7 @@ for (const p of out) { if (!p.note && p.note2) p.note = p.note2; delete p.note2;
 const SHARDS = 32;
 const shardOf = (id) => { let h = 5381; for (const ch of id) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0; return h % SHARDS; };
 const SLIM = ['id', 'game', 'console', 'project', 'url', 'homepage', 'docs', 'cover', 'coverFit', 'icon', 'kind', 'method', 'stage', 'os',
-  'version', 'released', 'releaseUrl', 'prerelease', 'lastCommit', 'stars', 'rankStars', 'ai', 'archived', 'superseded', 'games', 'aliases', 'note', 'mods'];
+  'version', 'released', 'releaseUrl', 'prerelease', 'lastCommit', 'stars', 'rankStars', 'ai', 'archived', 'superseded', 'games', 'aliases', 'note', 'mods', 'replaces', 'progress'];
 const empty = (v) => v == null || v === false || v === '' || (Array.isArray(v) && !v.length);
 const short = (t, n) => (t && t.length > n ? t.slice(0, t.lastIndexOf(' ', n) > n * 0.6 ? t.lastIndexOf(' ', n) : n) + '…' : t);
 const slim = out.map((p) => {
