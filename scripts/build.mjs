@@ -3,15 +3,17 @@
 // version and release date.
 //
 //   catalog  = community list (CC BY 4.0, wangxiaoxiang5599/recompiled-games-list)
+//            + awesome-decomp-games (CC0, SubmitGame): static recomps, plus decomps/source ports with a release
 //            + data/extras.json (projects we add ourselves)
 //            + data/overrides.json (per-id fixes: homepage, docs, releaseRepo, hidden...)
 //   releases = GitHub GraphQL (batched), Gitea/Forgejo and GitLab REST for off-GitHub hosts.
 //
 // Needs GITHUB_TOKEN (Actions provides one; locally: GITHUB_TOKEN=$(gh auth token) node scripts/build.mjs).
-// SEED_FILE=path reads a local copy of the seed list instead of downloading it.
-import { readFileSync, writeFileSync } from 'node:fs';
+// SEED_FILE / ADG_FILE = local copies of the two lists instead of downloading them.
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const SEED_URL = 'https://raw.githubusercontent.com/wangxiaoxiang5599/recompiled-games-list/main/data/recompiled-games.json';
+const ADG_RAW = 'https://raw.githubusercontent.com/SubmitGame/awesome-decomp-games/main/';
 const TOKEN = process.env.GITHUB_TOKEN;
 if (!TOKEN) throw new Error('GITHUB_TOKEN is required');
 const UA = { 'user-agent': 'recomp-tracker-build' };
@@ -31,11 +33,55 @@ if (!Array.isArray(seed) || seed.length < 50) throw new Error('seed list looks w
 const extras = readJson('data/extras.json');
 const overrides = readJson('data/overrides.json');
 
+// awesome-decomp-games: bigger, auto-refreshed, CC0. We take every static recomp, and decomps /
+// source ports only once they've shipped a release (playable, not just a reverse-engineering effort).
+const adgBody = process.env.ADG_FILE ? readJson(process.env.ADG_FILE) : await getJson(ADG_RAW + 'data/games.json');
+if (!Array.isArray(adgBody?.games) || adgBody.games.length < 500) throw new Error('awesome-decomp-games list looks wrong; refusing to overwrite');
+const PLATFORM = { 'og xbox': 'Xbox', 'switch2': 'Switch', 'Switch 2': 'Switch', 'ami': 'Amiga', '': 'Other', 'Multi': 'Other', 'Game Boy Color': 'Game Boy' };
+const METHOD = { 'static-recomp': 'Static recompilation', decompilation: 'Decompilation', 'source-port': 'Source port' };
+const STAGE_BY_PLAY = { 5: 'Working', 4: 'Beta', 3: 'Early', 2: 'Early', 1: 'Unconfirmed' };
+const ytThumb = (v) => { const id = String(v ?? '').match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/)?.[1]; return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null; };
+function fromAdg(g) {
+  const shot = g.screenshot ? (/^https?:/.test(g.screenshot) ? g.screenshot : ADG_RAW + g.screenshot.replace(/^\/+/, '')) : null;
+  return {
+    id: `adg-${g.id}`,
+    game: g.title,
+    console: PLATFORM[g.platform] ?? g.platform,
+    project: g.repo?.split('/')[1] ?? g.title,
+    url: g.url,
+    homepage: g.homepage && !/github\.com\//i.test(g.homepage) ? g.homepage : undefined,
+    method: METHOD[g.type],
+    stage: g.link_ok === false ? 'Offline' : STAGE_BY_PLAY[g.ratings?.playability] ?? 'Unconfirmed',
+    platforms: [],
+    note: g.note || g.description || '',
+    ai: !!g.ai_flag,
+    adgArt: shot ?? g.og_image ?? g.thumb_src ?? ytThumb(g.video) ?? null,
+    video: g.video ?? null,
+  };
+}
+const adg = adgBody.games
+  .filter((g) => g.url && (g.type === 'static-recomp' || ((g.type === 'decompilation' || g.type === 'source-port') && g.release && !g.inactive)))
+  .map(fromAdg);
+
+// One row per repo: the curated seed wins, awesome-decomp-games fills gaps (art, video, AI flag).
+const repoKey = (u) => { try { const x = new URL(u); return (x.hostname + '/' + x.pathname.split('/').filter(Boolean).slice(0, 2).join('/')).toLowerCase().replace(/\.git$/, ''); } catch { return null; } };
 const byId = new Map();
-for (const r of seed) byId.set(r.id, { ...r, source: 'seed' });
-for (const r of extras) byId.set(r.id, { ...byId.get(r.id), ...r, source: 'extra' });
+const byRepo = new Map();
+const put = (r) => { byId.set(r.id, r); const k = repoKey(r.url); if (k) byRepo.set(k, r.id); };
+for (const r of seed) put({ ...r, source: 'seed' });
+for (const r of adg) {
+  const hit = byRepo.get(repoKey(r.url));
+  if (hit) { const o = byId.get(hit); byId.set(hit, { ...o, adgArt: r.adgArt, video: r.video, ai: r.ai, homepage: o.homepage ?? r.homepage }); }
+  else put({ ...r, source: 'adg' });
+}
+for (const r of extras) {
+  const hit = byRepo.get(repoKey(r.url));
+  const id = hit && hit !== r.id ? hit : r.id;
+  byId.set(id, { ...byId.get(id), ...r, id, source: 'extra' });
+}
 for (const [id, o] of Object.entries(overrides)) if (byId.has(id)) byId.set(id, { ...byId.get(id), ...o });
-const rows = [...byId.values()].filter((r) => !r.hidden);
+const rows = [...byId.values()].filter((r) => !r.hidden && r.game);
+console.log(`catalog: ${seed.length} seed + ${adg.length} awesome-decomp-games + ${extras.length} extras -> ${rows.length} rows`);
 
 // ---------- where to look for releases ----------
 function parseRepo(url) {
@@ -105,7 +151,16 @@ async function scrapeHomepage(url) {
       const r = await fetch(fav, { headers: UA, signal: AbortSignal.timeout(8000) }).catch(() => null);
       if (r?.ok && /image|icon|octet/i.test(r.headers.get('content-type') ?? '')) icon = fav;
     }
-    return { ogImage: meta('og:image') ?? meta('twitter:image') ?? meta('twitter:image:src'), icon };
+    let pageImg = null;
+    for (const tag of html.match(/<img\b[^>]*>/gi) ?? []) {
+      const src = tag.match(/\bsrc\s*=\s*["']([^"']+)["']/i)?.[1];
+      if (!src || src.startsWith('data:') || JUNK_IMG.test(src) || /logo|icon|avatar|sprite|pixel|spacer/i.test(src)) continue;
+      const w = +(tag.match(/\bwidth\s*=\s*["']?(\d+)/i)?.[1] ?? 999);
+      if (w < 200) continue;
+      pageImg = abs(src);
+      if (pageImg) break;
+    }
+    return { ogImage: meta('og:image') ?? meta('twitter:image') ?? meta('twitter:image:src'), pageImg, icon };
   } catch {
     return {};
   }
@@ -123,8 +178,8 @@ const GH_FIELDS = `
   defaultBranchRef { name }
   readmeA: object(expression: "HEAD:README.md") { ... on Blob { text } }
   readmeB: object(expression: "HEAD:readme.md") { ... on Blob { text } }
-  latestRelease { tagName name publishedAt url }
-  releases(first: 1, orderBy: {field: CREATED_AT, direction: DESC}) { nodes { tagName name publishedAt url isPrerelease } }
+  latestRelease { tagName name publishedAt url releaseAssets(first: 50) { nodes { name } } }
+  releases(first: 1, orderBy: {field: CREATED_AT, direction: DESC}) { nodes { tagName name publishedAt url isPrerelease releaseAssets(first: 50) { nodes { name } } } }
   refs(refPrefix: "refs/tags/", first: 1, orderBy: {field: TAG_COMMIT_DATE, direction: DESC}) {
     nodes { name target { ... on Commit { committedDate } ... on Tag { tagger { date } target { ... on Commit { committedDate } } } } }
   }`;
@@ -163,7 +218,7 @@ function fromGithub(d, error) {
   };
   const rel = d.latestRelease ?? d.releases.nodes[0];
   if (rel) {
-    return { ...out, version: rel.tagName || rel.name, released: rel.publishedAt, releaseUrl: rel.url, prerelease: !d.latestRelease, versionFrom: 'release' };
+    return { ...out, version: rel.tagName || rel.name, released: rel.publishedAt, releaseUrl: rel.url, prerelease: !d.latestRelease, versionFrom: 'release', assets: rel.releaseAssets?.nodes?.map((a) => a.name) ?? [] };
   }
   const tag = d.refs.nodes[0];
   if (tag) {
@@ -183,7 +238,7 @@ async function fromGitea({ host, owner, name }) {
     Object.assign(out, (({ shot, logo }) => ({ readmeShot: shot, readmeLogo: logo }))(readmeImages(text, `${repo.html_url}/raw/branch/${repo.default_branch}/`)));
     const rels = await getJson(`${base}/releases?limit=1`).catch(() => []);
     const rel = rels[0];
-    if (rel) return { ...out, version: rel.tag_name || rel.name, released: rel.published_at, releaseUrl: rel.html_url, prerelease: rel.prerelease, versionFrom: 'release' };
+    if (rel) return { ...out, version: rel.tag_name || rel.name, released: rel.published_at, releaseUrl: rel.html_url, prerelease: rel.prerelease, versionFrom: 'release', assets: (rel.assets ?? []).map((a) => a.name) };
     return out;
   } catch (e) {
     return { repoState: e.status === 404 ? 'missing' : 'unknown' };
@@ -235,13 +290,101 @@ function pickCover(r, x, w) {
   if (x.ogImage) return [x.ogImage, 'cover'];
   if (w?.ogImage) return [w.ogImage, 'cover'];
   if (x.readmeShot) return [x.readmeShot, 'cover'];
+  if (r.adgArt) return [r.adgArt, 'cover'];
+  if (w?.pageImg) return [w.pageImg, 'cover'];
   if (x.readmeLogo) return [x.readmeLogo, 'logo'];
   return [null, null];
 }
 
+// ---------- community mod hubs (Thunderstore communities, GameBanana game pages) ----------
+const normName = (t) => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/\b(recompiled|recompilation|recomp|pc port|port|decomp|decompilation|the)\b/g, '').replace(/[^a-z0-9]+/g, '');
+async function modHubs() {
+  const hubs = [];
+  try {
+    let url = 'https://thunderstore.io/api/experimental/community/?page_size=500';
+    for (let page = 0; url && page < 20; page++) {
+      const body = await getJson(url);
+      for (const c of body.results ?? []) hubs.push({ key: normName(c.name), label: 'Thunderstore', url: `https://thunderstore.io/c/${c.identifier}/`, recompish: /recomp|port|decomp/i.test(c.name) });
+      url = body.pagination?.next_link;
+    }
+  } catch (e) { console.warn('thunderstore:', e.message); }
+  for (const term of ['Recompiled', 'Recomp', 'PC Port', 'Decomp']) {
+    try {
+      const body = await getJson(`https://gamebanana.com/apiv11/Util/Search/Results?_sSearchString=${encodeURIComponent(term)}&_sModelName=Game&_nPerpage=50`);
+      for (const g of body._aRecords ?? []) hubs.push({ key: normName(g._sName), label: 'GameBanana', url: g._sProfileUrl, recompish: true });
+    } catch (e) { console.warn('gamebanana:', e.message); }
+  }
+  // only hubs named for a port/recomp count; a plain "Majora's Mask" community is for the original game
+  return hubs.filter((h) => h.recompish && h.key.length >= 4);
+}
+const hubs = await modHubs();
+function modsFor(r) {
+  // the project's own name always counts; the game's title only for recomps (a decomp/engine of the
+  // same game is a different program, and a hub for "X Recompiled" mods won't fit it)
+  const byTitle = r.method === 'Static recompilation' ? [normName(r.game), normName(String(r.game).replace(/\s*\(.*$/, ''))] : [];
+  const keys = new Set([normName(r.project), ...byTitle].filter((k) => k.length >= 4));
+  const seen = new Set();
+  const auto = hubs.filter((h) => keys.has(h.key) && !seen.has(h.url) && seen.add(h.url)).map(({ label, url }) => ({ label, url }));
+  return [...(r.mods ?? []), ...auto.filter((a) => !(r.mods ?? []).some((m) => m.url === a.url))];
+}
+console.log(`mod hubs: ${hubs.length} candidates`);
+
+// ---------- Wikipedia box art for whatever is still bare ----------
+// Exact-title lookups, 50 per request, cached in data/wiki-art.json so we don't re-ask every run.
+const WIKI_CACHE = 'data/wiki-art.json';
+const wikiCache = existsSync(WIKI_CACHE) ? readJson(WIKI_CACHE) : {};
+const cleanTitle = (t) => t.replace(/\s*\(.*$/, '').replace(/[)\]]+/g, '').replace(/\s+(PC Port|Recomp(iled)?|Remastered Port|Decomp(ilation)?)$/i, '').replace(/\s+/g, ' ').trim();
+async function wikiLookup(titles) {
+  const url = 'https://en.wikipedia.org/w/api.php?' + new URLSearchParams({
+    action: 'query', format: 'json', formatversion: '2', redirects: '1', prop: 'pageimages|description|pageprops',
+    piprop: 'original|thumbnail', pithumbsize: '640', pilicense: 'any', ppprop: 'disambiguation', titles: titles.join('|'),
+  });
+  let body;
+  for (let attempt = 1; ; attempt++) {
+    try { body = await getJson(url, { 'user-agent': 'recomp-tracker-build/1.0 (static site generator)' }); break; }
+    catch (e) { if (e.status !== 429 || attempt >= 5) throw e; await new Promise((r) => setTimeout(r, 4000 * attempt)); }
+  }
+  await new Promise((r) => setTimeout(r, 1200)); // stay well under Wikipedia's anonymous rate limit
+  const norm = new Map();
+  for (const n of body.query?.normalized ?? []) norm.set(n.to, n.from);
+  for (const n of body.query?.redirects ?? []) norm.set(n.to, norm.get(n.from) ?? n.from);
+  const found = {};
+  for (const pg of body.query?.pages ?? []) {
+    const asked = norm.get(pg.title) ?? pg.title;
+    const isGame = /video game|game\b/i.test(pg.description ?? '') && !pg.pageprops?.disambiguation;
+    const img = pg.thumbnail?.source ?? pg.original?.source;
+    found[asked] = !pg.missing && isGame && img ? { img, page: `https://en.wikipedia.org/wiki/${encodeURIComponent(pg.title.replace(/ /g, '_'))}` } : null;
+  }
+  return found;
+}
+async function wikiArt(titles) {
+  const now = Date.now();
+  const stale = (k) => !wikiCache[k] || now - Date.parse(wikiCache[k].checked) > (wikiCache[k].img ? 30 : 10) * 86400000;
+  const want = [...new Set(titles)].filter(stale);
+  for (let i = 0; i < want.length; i += 50) {
+    const chunk = want.slice(i, i + 50);
+    try {
+      const a = await wikiLookup(chunk);
+      const miss = chunk.filter((t) => !a[t]);
+      const b = miss.length ? await wikiLookup(miss.map((t) => `${t} (video game)`)) : {};
+      for (const t of chunk) {
+        const hit = a[t] ?? b[`${t} (video game)`] ?? null;
+        wikiCache[t] = { img: hit?.img ?? null, page: hit?.page ?? null, checked: new Date().toISOString() };
+      }
+    } catch (e) { console.warn('wikipedia:', e.message); }
+  }
+  writeFileSync(WIKI_CACHE, JSON.stringify(Object.fromEntries(Object.entries(wikiCache).sort()), null, 1) + '\n');
+}
+const bare = rows.map((r, i) => (pickCover(r, info[i] ?? {}, site[i])[0] ? null : cleanTitle(r.game)));
+await wikiArt(bare.filter(Boolean));
+console.log(`wikipedia art for ${bare.filter((t) => t && wikiCache[t]?.img).length} of ${bare.filter(Boolean).length} bare cards`);
+
 const out = rows.map((r, i) => {
   const x = info[i] ?? {};
-  const [cover, coverFit] = pickCover(r, x, site[i]);
+  let [cover, coverFit] = pickCover(r, x, site[i]);
+  const wiki = bare[i] ? wikiCache[bare[i]] : null;
+  if (!cover && wiki?.img) [cover, coverFit] = [wiki.img, 'box'];
   return {
     id: r.id,
     game: r.game,
@@ -252,6 +395,10 @@ const out = rows.map((r, i) => {
     docs: r.docs ?? null,
     cover, coverFit,
     icon: r.icon ?? site[i]?.icon ?? x.avatar ?? null,
+    video: r.video ?? null,
+    mods: modsFor(r),
+    wiki: wiki?.page ?? null,
+    ai: !!r.ai,
     method: r.method,
     // A repo GitHub no longer serves (deleted, private or DMCA'd: GraphQL can't tell them apart) is offline.
     stage: x.repoState === 'blocked' ? 'Taken down' : x.repoState === 'missing' && r.stage !== 'Taken down' ? 'Offline' : r.stage,
@@ -270,9 +417,55 @@ const out = rows.map((r, i) => {
   };
 });
 
+// ---------- which OSes a project ships for ----------
+// Listed platforms first; otherwise read them off the latest release's file names, then the note.
+const OS_RULES = [
+  ['Windows', /win(dows|64|32|_x64|-x64)?\b|\.exe$|\.msi$|\.msix|x86_64-pc-windows|mingw/i],
+  ['Linux', /linux|\.appimage$|\.deb$|\.rpm$|\.flatpak|steam ?deck|steamos|x86_64-unknown-linux/i],
+  ['macOS', /mac(os|osx)?\b|darwin|osx|\.dmg$|apple-?silicon|universal2/i],
+  ['Android', /android|\.apk$|\.aab$/i],
+  ['iOS', /\bios\b|iphone|ipad|\.ipa$|tvos/i],
+];
+function osOf(listed, assets, note) {
+  const found = new Set();
+  for (const pl of listed ?? []) for (const [os, re] of OS_RULES) if (re.test(pl)) found.add(os);
+  if (!found.size) for (const a of assets ?? []) for (const [os, re] of OS_RULES) if (re.test(a)) found.add(os);
+  if (!found.size && note) for (const [os, re] of OS_RULES) if (os !== 'Windows' ? re.test(note) : /\bwindows\b|\.exe\b|\bwin64\b/i.test(note)) found.add(os);
+  return OS_RULES.map(([os]) => os).filter((os) => found.has(os));
+}
+out.forEach((p, i) => { p.os = osOf(rows[i].platforms, info[i]?.assets, p.note); });
+
+// ---------- one card per repo: projects like nxnative cover many games ----------
+const STAGE_RANK = { Working: 0, Beta: 1, Early: 2, Unconfirmed: 3, Offline: 4, 'Taken down': 5 };
+const groups = new Map();
+for (const p of out) { const k = repoKey(p.url) ?? p.id; groups.set(k, [...(groups.get(k) ?? []), p]); }
+const merged = [];
+for (const list of groups.values()) {
+  if (list.length === 1) { merged.push(list[0]); continue; }
+  list.sort((a, b) => (STAGE_RANK[a.stage] ?? 9) - (STAGE_RANK[b.stage] ?? 9) || (b.released ?? '').localeCompare(a.released ?? ''));
+  const base = list[0];
+  const games = [...new Set(list.map((p) => p.game.replace(/\s*\((?:[^()]|\([^()]*\))*\)\s*$/, '').trim()))].sort((a, b) => a.localeCompare(b));
+  const consoles = [...new Set(list.map((p) => p.console))];
+  merged.push({
+    ...base,
+    game: base.project,
+    games,
+    console: consoles.length === 1 ? consoles[0] : 'Multi',
+    note: base.note,
+    cover: base.cover ?? list.find((p) => p.cover)?.cover ?? null,
+    coverFit: base.cover ? base.coverFit : list.find((p) => p.cover)?.coverFit ?? null,
+    mods: [...new Map(list.flatMap((p) => p.mods).map((m) => [m.url, m])).values()],
+    os: OS_RULES.map(([os]) => os).filter((os) => list.some((p) => p.os.includes(os))),
+    aliases: list.map((p) => p.id),
+  });
+}
+out.length = 0;
+out.push(...merged);
+
 out.sort((a, b) => (b.released ?? '').localeCompare(a.released ?? '') || a.game.localeCompare(b.game));
 const generated = new Date().toISOString();
 writeFileSync('data/projects.json', JSON.stringify({ generated, count: out.length, projects: out }, null, 1) + '\n');
 
 const n = (f) => out.filter(f).length;
+console.log(`${n((p) => p.mods.length)} projects with mod pages, ${n((p) => p.games)} multi-game projects, ${n((p) => !p.os.length)} with unknown OS`);
 console.log(`${out.length} projects: ${n((p) => p.version)} with a version, ${n((p) => p.versionFrom === 'tag')} from tags only, ${n((p) => p.repoState === 'blocked')} blocked, ${n((p) => p.repoState === 'missing')} missing, ${n((p) => p.homepage)} with a homepage`);

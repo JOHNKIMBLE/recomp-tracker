@@ -5,9 +5,10 @@ A static GitHub Pages site listing game recompilation, decompilation and native-
 ## How it works
 
 - `scripts/build.mjs` builds `data/projects.json`:
-  - **Catalog**: the community [recompiled-games-list](https://github.com/wangxiaoxiang5599/recompiled-games-list) (CC BY 4.0), plus `data/extras.json` (our own additions), with per-project fixes from `data/overrides.json`.
+  - **Catalog**: the community [recompiled-games-list](https://github.com/wangxiaoxiang5599/recompiled-games-list) (CC BY 4.0), plus [awesome-decomp-games](https://github.com/SubmitGame/awesome-decomp-games) (CC0: every static recomp, plus decomps and source ports that have shipped a release), plus `data/extras.json` (our own additions; a partial entry with just `url` and a few fields patches a listed project), with per-project fixes from `data/overrides.json`.
   - **Versions**: latest release (or newest tag) and its date, from the GitHub GraphQL API in batches of 40, and from the Gitea/Forgejo or GitLab API for projects hosted elsewhere (e.g. Triforce on `git.triforceproject.com`). The repo's own "website" field fills in the homepage link.
-  - **Art**: each card's cover is the repo's custom social-preview image, else the website's `og:image`, else the first screenshot/GIF in the README (badges skipped; logos are shown on a backdrop). Icons are the website favicon or the repo owner's avatar. With no art, the card gets a generated cover in its console's color. Set `cover`, `coverFit` (`cover`/`logo`) or `icon` in extras/overrides to pick your own.
+  - **Art**: each card's cover is the repo's custom social-preview image, else the website's `og:image`, else the first screenshot/GIF in the README (badges skipped; logos are shown on a backdrop). Icons are the website favicon or the repo owner's avatar. Still bare? Box art from the game's Wikipedia article (cached in `data/wiki-art.json`). With nothing at all, the card gets a generated cover in its console's color. Set `cover`, `coverFit` (`cover`/`logo`) or `icon` in extras/overrides to pick your own.
+  - **Mods**: Thunderstore communities and GameBanana game pages whose name matches the project are linked automatically; add your own with `"mods": [{"label": "...", "url": "..."}]`.
 - `.github/workflows/refresh.yml` runs the build every 6 hours and commits the JSON when something changed.
 - `index.html` + `assets/` render it client-side: search, filters, sortable columns, shareable filter URLs.
 

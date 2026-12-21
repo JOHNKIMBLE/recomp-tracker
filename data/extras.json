@@ -42,5 +42,120 @@
       "Linux"
     ],
     "note": "D3D12 Xbox Series compatibility layer + launcher, not a static recomp. Fork of larp, whose repo was DMCA'd by Take-Two on 2026-12-16."
+  },
+  {
+    "id": "vicelauncher",
+    "game": "Grand Theft Auto VI (port launcher)",
+    "console": "Multi",
+    "project": "ViceLauncher",
+    "url": "https://github.com/LuckyHead11/ViceLauncher",
+    "homepage": "https://luckyhead11.github.io/ViceLauncher/",
+    "method": "Launcher / hub",
+    "stage": "Working",
+    "platforms": [
+      "Windows",
+      "Linux"
+    ],
+    "note": "Installs, builds and runs the GTA VI PC port projects tracked at buildwatch.online against your own copy. Built-in Mods tab (PortWatch catalogue), presets, saves, run reports.",
+    "mods": [
+      {
+        "label": "Mods tab (in app)",
+        "url": "https://github.com/LuckyHead11/ViceLauncher#readme"
+      }
+    ]
+  },
+  {
+    "id": "recomplauncher",
+    "game": "Many games (recomp launcher)",
+    "console": "Multi",
+    "project": "RecompLauncher",
+    "url": "https://github.com/elripalda/RecompLauncher",
+    "method": "Launcher / hub",
+    "stage": "Working",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "note": "Find, install, update and play PC recomps from one launcher; catalog of ~200 fan ports. Has an SDK so recomps can report settings and achievements."
+  },
+  {
+    "id": "saros-recomp",
+    "game": "Saros",
+    "console": "PS5",
+    "project": "Saros-Recomp",
+    "url": "https://github.com/portingpete/Saros-Recomp",
+    "homepage": "https://portingpete.github.io/Saros-Recomp/",
+    "method": "Static recompilation",
+    "stage": "Early",
+    "platforms": [
+      "Windows"
+    ],
+    "note": "Saros running natively on Windows via AnyPS5; prologue playable. Needs your own PS5 dump."
+  },
+  {
+    "id": "demons-souls-pc",
+    "game": "Demon's Souls (PS5 remake)",
+    "console": "PS5",
+    "project": "DemonsSoulsPC",
+    "url": "https://github.com/Razoc/DemonsSoulsPC",
+    "method": "Static recompilation",
+    "stage": "Early",
+    "platforms": [
+      "Windows"
+    ],
+    "note": "Native PC port of the PS5 Demon's Souls from your own dump; launcher compatible with RecompLauncher."
+  },
+  {
+    "id": "anybox",
+    "game": "Xbox Series apps",
+    "console": "Xbox Series",
+    "project": "AnyBox",
+    "url": "https://github.com/boykopovar/AnyBox",
+    "method": "Compatibility layer",
+    "stage": "Early",
+    "platforms": [
+      "Windows"
+    ],
+    "note": "Compatibility layer for Xbox Series apps on Windows, from the AnyPS5 author."
+  },
+  {
+    "id": "anyps5-fix",
+    "url": "https://github.com/boykopovar/AnyPS5",
+    "game": "PS5 games (AnyPS5)",
+    "method": "Runtime / porting tool",
+    "console": "PS5",
+    "note": "Relinks PS5 executables into native Windows/Linux binaries and reimplements the system libraries; no emulation. Several community game ports build on it (Saros, Astro Bot)."
+  },
+  {
+    "id": "gen1recomp-mods",
+    "url": "https://github.com/bryanthaboi/gen1recomp",
+    "game": "Pokémon Red/Blue/Yellow, Gold/Silver/Crystal, FireRed/LeafGreen, Ruby/Sapphire/Emerald",
+    "console": "Game Boy",
+    "mods": [
+      {
+        "label": "Mod index",
+        "url": "https://bryanthaboi.github.io/gen1recomp-mod-index/"
+      },
+      {
+        "label": "Voxel 3D mod",
+        "url": "https://github.com/scottcandy34/DramaticShapeVoxelMod-latest"
+      }
+    ]
+  },
+  {
+    "id": "gen2recomped-mods",
+    "url": "https://github.com/UNDERdecoded/Gen2Recomped",
+    "console": "Game Boy",
+    "mods": [
+      {
+        "label": "Voxel 3D mod (Gen 2)",
+        "url": "https://github.com/UNDERdecoded/Gen2Recomped-DramaticShapes"
+      },
+      {
+        "label": "Gen 1 mod index",
+        "url": "https://bryanthaboi.github.io/gen1recomp-mod-index/"
+      }
+    ]
   }
 ]

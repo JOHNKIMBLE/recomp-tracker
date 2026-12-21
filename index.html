@@ -18,6 +18,7 @@
         <span class="brand-mark" aria-hidden="true"></span>
         <div>
           <h1>Recomp<span>Shelf</span></h1>
+          <p class="by">by <a href="https://connoregan.com" target="_blank" rel="noopener">connoregan.com</a> · <a href="https://github.com/JOHNKIMBLE/recomp-tracker" target="_blank" rel="noopener">source</a></p>
           <p class="tagline">Console games rebuilt as native PC programs. Where to get them, what version they're on, and when it dropped.</p>
         </div>
       </div>
@@ -28,6 +29,11 @@
       <div class="board">
         <div class="board-head">
           <span class="board-title">Now shipping</span>
+          <span class="board-pager">
+            <button type="button" id="b-newer" aria-label="Newer releases">◀ Newer</button>
+            <span id="b-page" class="board-page"></span>
+            <button type="button" id="b-older" aria-label="Older releases">Older ▶</button>
+          </span>
           <span class="board-clock" id="clock"></span>
         </div>
         <div class="board-cols" aria-hidden="true"><span>Game</span><span>Version</span><span>Date</span><span>Status</span></div>
@@ -37,6 +43,15 @@
   </header>
 
   <main class="wrap">
+    <div class="osbar" role="group" aria-label="Runs on" id="osbar">
+      <span class="osbar-label">Runs on</span>
+      <button type="button" data-os="Windows">Windows</button>
+      <button type="button" data-os="Linux" title="Native Linux builds (Windows builds may still run under Proton)">Linux</button>
+      <button type="button" data-os="macOS">macOS</button>
+      <button type="button" data-os="Android">Android</button>
+      <button type="button" data-os="iOS">iOS</button>
+      <button type="button" data-os="">Any</button>
+    </div>
     <nav class="consoles" id="consoles" aria-label="Filter by console"></nav>
 
     <section class="toolbar" aria-label="Filters">
@@ -58,20 +73,26 @@
       </select>
       <label class="toggle"><input type="checkbox" id="f-live" checked><span>Hide dead links</span></label>
       <div class="view" role="group" aria-label="Layout">
-        <button type="button" data-view="shelf" aria-pressed="true" title="Shelf">▦</button>
-        <button type="button" data-view="list" aria-pressed="false" title="List">☰</button>
+        <button type="button" data-view="shelf" aria-pressed="true">▦ Tiles</button>
+        <button type="button" data-view="list" aria-pressed="false">☰ List</button>
       </div>
     </section>
     <p class="count" id="count" aria-live="polite"></p>
 
     <ul class="shelf" id="shelf"></ul>
+    <div id="more" class="more" hidden></div>
     <p class="empty" id="empty" hidden>Nothing on the shelf matches that.</p>
   </main>
 
   <footer class="wrap foot">
     <p>Versions come from each project's latest release (or newest tag) and refresh every 6 hours. Covers come from the project's own repo or website. <span id="gen"></span></p>
-    <p>Catalog seeded from <a href="https://github.com/wangxiaoxiang5599/recompiled-games-list">recompiled-games-list</a> (CC BY 4.0), plus our own additions. You need your own legally obtained copy of each game; nothing here hosts game data.</p>
+    <p>Catalog from <a href="https://github.com/wangxiaoxiang5599/recompiled-games-list">recompiled-games-list</a> (CC BY 4.0) and <a href="https://github.com/SubmitGame/awesome-decomp-games">awesome-decomp-games</a> (CC0), plus our own additions. Box art for games without project art comes from Wikipedia; mod hubs from Thunderstore and GameBanana. Made by <a href="https://connoregan.com">connoregan.com</a>. You need your own legally obtained copy of each game; nothing here hosts game data.</p>
   </footer>
+
+  <dialog id="detail" class="detail" aria-label="Project details">
+    <button type="button" class="detail-x" id="detail-x" aria-label="Close">✕</button>
+    <div id="detail-body"></div>
+  </dialog>
 
   <template id="card">
     <li class="case">
@@ -84,9 +105,10 @@
       </a>
       <div class="body">
         <h3 class="title"></h3>
+        <p class="games" hidden></p>
         <div class="byline"><img class="ico" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="proj"></span></div>
         <p class="note"></p>
-        <div class="meta"><span class="led"></span><span class="stage"></span><span class="when"></span></div>
+        <div class="meta"><span class="led"></span><span class="stage"></span><span class="os"></span><span class="when"></span></div>
         <div class="links"></div>
       </div>
     </li>

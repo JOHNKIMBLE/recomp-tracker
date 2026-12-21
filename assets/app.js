@@ -8,6 +8,9 @@ const CONSOLE_COLORS = {
   'N64': '#f2c23a', 'GameCube': '#7b6cf6', 'Wii': '#9fe3ff', 'Wii U': '#18a8e0', 'Switch': '#ff3c3c',
   'PS1': '#c9c3b8', 'PS2': '#3a5bd9', 'PS3': '#9aa3ad', 'PS4': '#2f6fe0', 'PSP': '#e070c8',
   'Xbox': '#2fbf4a', 'Xbox 360': '#9be15d', 'Xbox Series': '#1fd16b', 'Other': '#ff9f5a',
+  'PS5': '#e8edf5', 'PC': '#8fa3b8', 'DOS': '#6fb3a8', 'Arcade': '#ff5ea8', 'Mobile': '#a0e7a0', 'Multi': '#ffb000',
+  'SNES': '#b39ddb', 'NES': '#d9534f', 'GBA': '#7e6ff0', 'DS': '#cfd8dc', '3DS': '#e0404e', 'Game Boy': '#9bbc0f',
+  'Dreamcast': '#f08a24', 'Genesis': '#4a4a4a', 'Saturn': '#5d6d7e', 'PS Vita': '#2a6bd1', 'Amiga': '#e57f1e',
 };
 const colorFor = (c) => CONSOLE_COLORS[c] ?? '#c0b6a8';
 function isDark(hex) {
@@ -20,6 +23,9 @@ const ICONS = {
   code: '<svg viewBox="0 0 16 16"><path d="M5.7 3.3 1 8l4.7 4.7 1-1L3 8l3.7-3.7-1-1Zm4.6 0-1 1L13 8l-3.7 3.7 1 1L15 8l-4.7-4.7Z"/></svg>',
   web: '<svg viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm5.9 7h-2.5a12 12 0 0 0-1.1-4.9A6 6 0 0 1 13.9 7ZM8 2c.7.9 1.4 2.6 1.5 5h-3C6.6 4.6 7.3 2.9 8 2ZM5.7 2.1A12 12 0 0 0 4.6 7H2.1a6 6 0 0 1 3.6-4.9ZM2.1 9h2.5c.1 1.9.5 3.6 1.1 4.9A6 6 0 0 1 2.1 9ZM8 14c-.7-.9-1.4-2.6-1.5-5h3c-.1 2.4-.8 4.1-1.5 5Zm2.3-.1c.6-1.3 1-3 1.1-4.9h2.5a6 6 0 0 1-3.6 4.9Z"/></svg>',
   docs: '<svg viewBox="0 0 16 16"><path d="M2 1h8l4 4v10H2V1Zm2 2v10h8V6H9V3H4Zm1 5h6v1.5H5V8Zm0 2.5h6V12H5v-1.5Z"/></svg>',
+  mods: '<svg viewBox="0 0 16 16"><path d="M6 1h4v2.1a5 5 0 0 1 1.6.9l1.8-1 2 3.4-1.8 1a5 5 0 0 1 0 1.8l1.8 1-2 3.4-1.8-1a5 5 0 0 1-1.6.9V15H6v-2.1a5 5 0 0 1-1.6-.9l-1.8 1-2-3.4 1.8-1a5 5 0 0 1 0-1.8l-1.8-1 2-3.4 1.8 1A5 5 0 0 1 6 3.1V1Zm2 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg>',
+  play: '<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5-9-5.5Z"/></svg>',
+  wiki: '<svg viewBox="0 0 16 16"><path d="M1 4h4v1H4l2.3 6L8 6.8 7 5h-.8V4h3.6v1H9l.7 1.5L10.6 5h-.9V4H13v1h-.6l-2 4.1 1.3 2.9L14 5h-1V4h3v1h-.8l-3.1 8h-.7L9.1 9.6 7.3 13h-.7L3 5H1V4Z"/></svg>',
   dl: '<svg viewBox="0 0 16 16"><path d="M7 1h2v7.6l2.6-2.6L13 7.4 8 12.4 3 7.4 4.4 6 7 8.6V1ZM2 13h12v2H2v-2Z"/></svg>',
 };
 
@@ -37,7 +43,9 @@ function ago(iso) {
 }
 const isFresh = (p) => p.released && Date.now() - Date.parse(p.released) < 7 * DAY;
 
-const state = { all: [], console: '', view: localStorage.getItem('view') || 'shelf' };
+const OS_SHORT = { Windows: 'WIN', Linux: 'LNX', macOS: 'MAC', Android: 'AND', iOS: 'iOS' };
+const state = { os: localStorage.getItem('os') ?? 'Windows', all: [], console: '', view: localStorage.getItem('view') || 'shelf', boardPage: 0, list: [], shown: 0 };
+const BOARD_ROWS = 7, BOARD_PAGES = 200, PAGE = 120, CHIPS_SHOWN = 14;
 
 /* ---------------- split-flap board ---------------- */
 const FLAP_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-';
@@ -46,13 +54,20 @@ function flap(text, len, cls = '') {
   return `<span class="flap ${cls}">${[...t].map((ch) => `<i data-ch="${esc(ch)}">${esc(ch)}</i>`).join('')}</span>`;
 }
 function renderBoard() {
-  const latest = state.all.filter((p) => p.released && !DEAD.has(p.stage)).sort((a, b) => b.released.localeCompare(a.released)).slice(0, 7);
+  const all = state.all.filter((p) => p.released && !DEAD.has(p.stage) && (!state.os || (p.os ?? []).includes(state.os))).sort((a, b) => b.released.localeCompare(a.released)).slice(0, BOARD_ROWS * BOARD_PAGES);
+  const pages = Math.ceil(all.length / BOARD_ROWS);
+  state.boardPage = Math.max(0, Math.min(state.boardPage, pages - 1));
+  const latest = all.slice(state.boardPage * BOARD_ROWS, (state.boardPage + 1) * BOARD_ROWS);
+  const first = latest[0]?.released, last = latest.at(-1)?.released;
+  const md = (iso) => new Date(iso).toLocaleString('en', { month: 'short', day: 'numeric' });
+  $('#b-page').textContent = first ? (md(first) === md(last) ? md(first) : `${md(last)} – ${md(first)}`) + ` · ${state.boardPage + 1}/${pages}` : '';
+  $('#b-newer').disabled = state.boardPage === 0;
+  $('#b-older').disabled = state.boardPage >= pages - 1;
   $('#board').innerHTML = latest.map((p) => {
     const d = new Date(p.released);
     const date = `${d.toLocaleString('en', { month: 'short' })} ${String(d.getDate()).padStart(2, '0')}`;
-    const href = safeUrl(p.releaseUrl) ?? safeUrl(p.url) ?? '#';
-    return `<li><a class="board-row" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(p.game)} — ${esc(p.project)}">
-      ${flap(p.game, 40)}${flap(p.version ?? '', 12, 'v')}${flap(date, 6)}${flap(p.stage, 7, `s-${p.stage}`)}</a></li>`;
+    return `<li><a class="board-row" href="#p=${esc(p.id)}" data-id="${esc(p.id)}" title="${esc(p.game)} — ${esc(p.project)}">
+      ${flap(p.games ? `${p.project} · ${p.games.length} games` : p.game.replace(/\s*\(.*$/, ''), 40)}${flap(p.version ?? '', 12, 'v')}${flap(date, 6)}${flap(p.stage, 7, `s-${p.stage.replace(/\s+/g, '-')}`)}</a></li>`;
   }).join('');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // Every cell spins through random characters, then lands left-to-right, row by row.
@@ -86,12 +101,14 @@ function renderCounters() {
   }
 }
 function renderChips() {
+  queueMicrotask(() => { const m = $('.more-chip'); if (m) m.dataset.label = m.textContent; });
   const counts = new Map();
   for (const p of state.all) counts.set(p.console, (counts.get(p.console) ?? 0) + 1);
   const list = [...counts].sort((a, b) => b[1] - a[1]);
   $('#consoles').innerHTML =
     `<button type="button" class="chip" data-console="" style="--c:var(--amber)" aria-pressed="${!state.console}">All <small>${state.all.length}</small></button>` +
-    list.map(([c, n]) => `<button type="button" class="chip" data-console="${esc(c)}" style="--c:${colorFor(c)}" aria-pressed="${state.console === c}">${esc(c)} <small>${n}</small></button>`).join('');
+    list.map(([c, n], i) => `<button type="button" class="chip${i >= CHIPS_SHOWN && state.console !== c ? ' extra' : ''}" data-console="${esc(c)}" style="--c:${colorFor(c)}" aria-pressed="${state.console === c}">${esc(c)} <small>${n}</small></button>`).join('') +
+    (list.length > CHIPS_SHOWN ? `<button type="button" class="chip more-chip" style="--c:#6e6862">+${list.length - CHIPS_SHOWN} more</button>` : '');
 }
 
 /* ---------------- shelf ---------------- */
@@ -102,6 +119,7 @@ function linksFor(p) {
   const home = safeUrl(p.homepage);
   if (home && home !== repo) out.push(`<a href="${esc(home)}" target="_blank" rel="noopener">${ICONS.web}Website</a>`);
   if (safeUrl(p.docs)) out.push(`<a href="${esc(p.docs)}" target="_blank" rel="noopener">${ICONS.docs}Docs</a>`);
+  if (p.mods?.length) out.push(`<a href="${esc(p.mods[0].url)}" target="_blank" rel="noopener">${ICONS.mods}Mods</a>`);
   if (safeUrl(p.releaseUrl)) out.push(`<a class="dl" href="${esc(p.releaseUrl)}" target="_blank" rel="noopener">${ICONS.dl}Download</a>`);
   return out.join('');
 }
@@ -121,13 +139,17 @@ function card(p, i) {
   $('.spine-method', el).textContent = p.method;
 
   const art = $('.art', el);
-  art.href = safeUrl(p.homepage) ?? safeUrl(p.url) ?? '#';
+  art.href = `#p=${p.id}`;
+  art.removeAttribute('target');
+  art.dataset.id = p.id;
+  el.dataset.id = p.id;
   art.setAttribute('aria-label', `${p.game} — ${p.project}`);
   $('.gen', el).dataset.mark = p.console;
   $('.gen-title', el).textContent = p.game;
   const img = $('.art img', el);
   if (safeUrl(p.cover)) {
     if (p.coverFit === 'logo') art.classList.add('logo');
+    if (p.coverFit === 'box') { art.classList.add('box'); art.style.setProperty('--bg', `url("${p.cover.replace(/"/g, '%22')}")`); }
     img.addEventListener('load', () => img.classList.add('in'), { once: true });
     img.addEventListener('error', () => { img.remove(); art.classList.remove('logo'); }, { once: true });
     img.src = p.cover;
@@ -138,7 +160,9 @@ function card(p, i) {
   else { st.textContent = 'no release'; st.classList.add('none'); }
   if (isFresh(p)) $('.fresh', el).hidden = false;
 
-  $('.title', el).textContent = p.game;
+  const t = $('.title', el);
+  t.textContent = p.game;
+  if (p.ai) t.insertAdjacentHTML('beforeend', ' <span class="ai" title="Flagged as AI-assisted / vibe-coded by awesome-decomp-games">AI</span>');
   $('.proj', el).textContent = p.project + (p.stars ? `  ★ ${p.stars >= 1000 ? (p.stars / 1000).toFixed(1) + 'k' : p.stars}` : '');
   const ico = $('.ico', el);
   if (safeUrl(p.icon)) {
@@ -147,6 +171,13 @@ function card(p, i) {
     ico.src = p.icon;
   } else ico.remove();
 
+  if (p.games?.length) {
+    const g = $('.games', el);
+    g.hidden = false;
+    g.innerHTML = `<b>${p.games.length} games:</b> ${esc(p.games.join(', '))}`;
+    $('.gen-title', el).textContent = `${p.project} · ${p.games.length} games`;
+  }
+  $('.os', el).innerHTML = (p.os ?? []).map((o) => `<i class="${o === state.os ? 'on' : ''}" title="${o}">${OS_SHORT[o]}</i>`).join('');
   const note = $('.note', el);
   if (p.note) { note.textContent = p.note; note.title = 'Click to expand'; } else note.remove();
   $('.stage', el).textContent = p.stage + (p.archived ? ' · archived' : '');
@@ -164,6 +195,7 @@ function filtered() {
   return state.all.filter((p) => {
     if (live && DEAD.has(p.stage) && !stage) return false;
     if (state.console && p.console !== state.console) return false;
+    if (state.os && !(p.os ?? []).includes(state.os)) return false;
     if (method && p.method !== method) return false;
     if (stage && p.stage !== stage) return false;
     if (age === 'none' && p.released) return false;
@@ -183,10 +215,14 @@ function render() {
   const list = filtered().sort((a, b) => SORTS[$('#sort').value](a, b) || a.game.localeCompare(b.game));
   const shelf = $('#shelf');
   shelf.className = `shelf ${state.view === 'list' ? 'list' : ''}`;
-  shelf.replaceChildren(...list.map(card));
+  state.list = list;
+  state.shown = Math.min(PAGE, list.length);
+  shelf.replaceChildren(...list.slice(0, state.shown).map(card));
+  $('#more').hidden = state.shown >= list.length;
   $('#empty').hidden = list.length > 0;
   $('#count').textContent = `${list.length} of ${state.all.length} on the shelf`;
   for (const b of document.querySelectorAll('.chip')) b.setAttribute('aria-pressed', String(b.dataset.console === state.console));
+  for (const b of document.querySelectorAll('#osbar button')) b.setAttribute('aria-pressed', String(b.dataset.os === state.os));
   for (const b of document.querySelectorAll('.view button')) b.setAttribute('aria-pressed', String(b.dataset.view === state.view));
   writeUrl();
 }
@@ -196,6 +232,7 @@ function readUrl() {
   const p = new URLSearchParams(location.hash.slice(1));
   $('#q').value = p.get('q') ?? '';
   state.console = p.get('console') ?? '';
+  if (p.has('os')) state.os = p.get('os') === 'any' ? '' : p.get('os');
   $('#f-method').value = p.get('method') ?? '';
   $('#f-stage').value = p.get('stage') ?? '';
   $('#f-age').value = p.get('age') ?? '';
@@ -207,6 +244,7 @@ function writeUrl() {
   const set = (k, v) => v && p.set(k, v);
   set('q', $('#q').value.trim());
   set('console', state.console);
+  if (state.os !== 'Windows') p.set('os', state.os || 'any');
   set('method', $('#f-method').value);
   set('stage', $('#f-stage').value);
   set('age', $('#f-age').value);
@@ -217,7 +255,7 @@ function writeUrl() {
 
 async function main() {
   const data = await (await fetch('data/projects.json', { cache: 'no-cache' })).json();
-  state.all = data.projects.map((p) => ({ ...p, _search: [p.game, p.project, p.console, p.method, p.note, p.version].join(' ').toLowerCase() }));
+  state.all = data.projects.map((p) => ({ ...p, _search: [p.game, p.project, p.console, p.method, p.note, p.version, ...(p.games ?? [])].join(' ').toLowerCase() }));
   const uniq = (k) => [...new Set(state.all.map((p) => p[k]))];
   for (const m of uniq('method').sort()) $('#f-method').append(new Option(m, m));
   for (const s of STAGE_ORDER.filter((s) => uniq('stage').includes(s))) $('#f-stage').append(new Option(s, s));
@@ -232,9 +270,19 @@ async function main() {
   let t;
   $('#q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 140); });
   for (const id of ['#f-method', '#f-stage', '#f-age', '#f-live', '#sort']) $(id).addEventListener('change', render);
+  $('#osbar').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    state.os = b.dataset.os;
+    localStorage.setItem('os', state.os);
+    state.boardPage = 0;
+    renderBoard();
+    render();
+  });
   $('#consoles').addEventListener('click', (e) => {
     const b = e.target.closest('.chip');
     if (!b) return;
+    if (b.classList.contains('more-chip')) { const open = $('#consoles').classList.toggle('all'); b.textContent = open ? 'fewer' : b.dataset.label; return; }
     state.console = state.console === b.dataset.console ? '' : b.dataset.console;
     render();
   });
@@ -246,8 +294,79 @@ async function main() {
     render();
   });
   $('#shelf').addEventListener('click', (e) => e.target.closest('.note')?.classList.toggle('open'));
-  window.addEventListener('hashchange', () => { readUrl(); render(); });
-  render();
+  // details: card art and board rows carry #p=<id>
+  for (const root of [$('#shelf'), $('#board')]) root.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-id]');
+    if (!a || e.target.closest('.links') || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    openDetail(a.dataset.id);
+  });
+  $('#detail-x').addEventListener('click', () => $('#detail').close());
+  $('#detail').addEventListener('click', (e) => { if (e.target === $('#detail')) $('#detail').close(); });
+  $('#detail').addEventListener('close', () => { if (location.hash.startsWith('#p=')) history.replaceState(null, '', location.pathname + location.search); writeUrl(); });
+  $('#b-newer').addEventListener('click', () => { state.boardPage--; renderBoard(); });
+  $('#b-older').addEventListener('click', () => { state.boardPage++; renderBoard(); });
+  // load more cards as the sentinel scrolls into view
+  new IntersectionObserver((ents) => {
+    if (!ents[0].isIntersecting || state.shown >= state.list.length) return;
+    const next = state.list.slice(state.shown, state.shown + PAGE);
+    $('#shelf').append(...next.map((p, i) => card(p, i)));
+    state.shown += next.length;
+    $('#more').hidden = state.shown >= state.list.length;
+  }, { rootMargin: '800px' }).observe($('#more'));
+  window.addEventListener('hashchange', () => {
+    if (location.hash.startsWith('#p=')) return openDetail(decodeURIComponent(location.hash.slice(3)));
+    readUrl(); render();
+  });
+  if (location.hash.startsWith('#p=')) { render(); openDetail(decodeURIComponent(location.hash.slice(3))); }
+  else render();
+}
+
+/* ---------------- details panel ---------------- */
+function ytId(u) { return String(u ?? '').match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/)?.[1] ?? null; }
+function openDetail(id) {
+  const p = state.all.find((x) => x.id === id || x.aliases?.includes(id));
+  if (!p) return;
+  const color = colorFor(p.console);
+  const yt = ytId(p.video);
+  const hero = yt
+    ? `<div class="d-hero video"><iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="${esc(p.game)} video" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
+    : safeUrl(p.cover) ? `<div class="d-hero ${p.coverFit === 'cover' ? '' : 'fit'}" style="--bg:url('${esc(p.cover)}')"><img src="${esc(p.cover)}" alt="" referrerpolicy="no-referrer"></div>`
+    : `<div class="d-hero gen-hero"><span>${esc(p.game)}</span></div>`;
+  const row = (k, v) => (v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : '');
+  const link = (u, label, icon) => (safeUrl(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${ICONS[icon] ?? ''}${esc(label)}</a>` : '');
+  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+  $('#detail-body').innerHTML = `
+    ${hero}
+    <div class="d-main" style="--c:${color}">
+      <div class="d-tags"><span class="d-console">${esc(p.console)}</span><span>${esc(p.method)}</span><span class="pill st-${esc(p.stage.replace(/\s+/g, '-'))}"><span class="led"></span>${esc(p.stage)}</span>${p.ai ? '<span class="ai">AI-assisted</span>' : ''}${p.archived ? '<span>archived</span>' : ''}</div>
+      <h2>${esc(p.game)}</h2>
+      <p class="d-proj">${safeUrl(p.icon) ? `<img src="${esc(p.icon)}" alt="" referrerpolicy="no-referrer">` : ''}${esc(p.project)}${p.url ? ` <span>· ${esc(host(p.url))}</span>` : ''}</p>
+      ${p.note ? `<p class="d-note">${esc(p.note)}</p>` : ''}
+      ${p.games?.length ? `<h3>${p.games.length} games in this project</h3><ul class="d-games">${p.games.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>` : ''}
+      <dl class="d-facts">
+        ${row('Latest', p.version ? `<span class="mono">${esc(p.version)}</span>${p.prerelease ? ' <small>(pre-release)</small>' : ''}${p.versionFrom === 'tag' ? ' <small>(git tag)</small>' : ''}` : 'no release yet')}
+        ${row('Released', p.released ? `${fmtDate(p.released)} <small>${ago(p.released)}</small>` : '')}
+        ${row('Last commit', p.lastCommit ? `${fmtDate(p.lastCommit)} <small>${ago(p.lastCommit)}</small>` : '')}
+        ${row('Stars', p.stars != null ? `★ ${p.stars.toLocaleString()}` : '')}
+        ${row('Runs on', (p.os ?? []).join(', ') || 'unknown')}
+      </dl>
+      <h3>Links</h3>
+      <div class="links big">
+        ${link(p.releaseUrl, `Download ${p.version ?? ''}`, 'dl').replace('<a ', '<a class="dl" ')}
+        ${link(p.url, /github\.com/.test(p.url ?? '') ? 'GitHub' : `Source (${host(p.url)})`, /github\.com/.test(p.url ?? '') ? 'github' : 'code')}
+        ${p.homepage && p.homepage !== p.url ? link(p.homepage, host(p.homepage) || 'Website', 'web') : ''}
+        ${link(p.docs, 'Docs', 'docs')}
+        ${link(p.video, 'Video', 'play')}
+        ${link(p.wiki, 'Wikipedia', 'wiki')}
+      </div>
+      ${p.mods?.length ? `<h3>Mods &amp; community</h3><div class="links big">${p.mods.map((m) => link(m.url, m.label, 'mods')).join('')}</div>` : ''}
+      <p class="d-src">Listed via ${p.source === 'seed' ? 'recompiled-games-list' : p.source === 'adg' ? 'awesome-decomp-games' : 'RecompShelf'} · <a href="#p=${esc(p.id)}">link to this</a></p>
+    </div>`;
+  history.replaceState(null, '', `#p=${encodeURIComponent(p.id)}`);
+  const d = $('#detail');
+  if (!d.open) d.showModal();
+  d.scrollTop = 0;
 }
 
 main().catch((e) => { $('#count').textContent = `Could not load data/projects.json: ${e.message}`; });
