@@ -139,8 +139,6 @@ function topGames(list, n, skip = new Set()) {
   }
   return out;
 }
-const NOT_CONSOLE = new Set(['Other', 'Mobile', ...MAKERS.Computers.consoles, 'Multi']);
-const TITLES = { port: 'Popular and new', emulator: 'Popular emulators', tool: 'Popular tools', software: 'Popular software' };
 function renderHome() {
   const home = $('#home');
   home.hidden = state.kind === 'follow' || !!activeFilters().length || !!$('#q').value.trim();
@@ -149,14 +147,9 @@ function renderHome() {
   if (home.hidden) return;
   const pool = state.all.filter((p) => inKindTab(p) && osOk(p) && !DEAD.has(p.stage) && !p.superseded).sort(SORTS.stars);
   const ready = pool.filter((p) => p.stage === 'Working' && p.version);
-  // Console games first: that's what this site is for. Rebuilt PC games get a row of their own.
-  const popular = topGames(state.kind === 'port' ? ready.filter((p) => !NOT_CONSOLE.has(p.console) || p.games) : pool, RAIL);
-  const classics = state.kind === 'port' ? topGames(ready.filter((p) => groupOf(p) === 'Computers'), RAIL) : [];
-  // One row for both: the big playable games and this week's big releases take turns.
-  const taken = new Set(popular.slice(0, RAIL / 2).map((p) => p.g ?? p.id));
-  const fresh = topGames(pool.filter(isFresh), RAIL / 2, taken);
-  const mixed = popular.slice(0, RAIL / 2).flatMap((p, i) => [p, fresh[i]]).filter(Boolean);
-  mixed.push(...fresh.slice(popular.length));
+  // Only what came out in the last 7 days, biggest first. For ports it also has to be playable.
+  const hot = topGames((state.kind === 'port' ? ready : pool).filter(isFresh), RAIL);
+  const classics = state.kind === 'port' ? topGames(ready.filter((p) => groupOf(p) === 'Computers'), RAIL, new Set(hot.map((p) => p.g ?? p.id))) : [];
   const playable = topGames(pool.filter((p) => p.playableSince && Date.now() - Date.parse(p.playableSince) < 45 * DAY)
     .sort((a, b) => b.playableSince.localeCompare(a.playableSince)), RAIL);
   const rail = (id, title, sub, list, go) => {
@@ -166,7 +159,7 @@ function renderHome() {
     sec.innerHTML = `<div class="rail-head"><h2>${title}</h2><p>${sub}</p>${go ? `<button type="button" data-go="${go}">See all</button>` : ''}</div><ul class="rail" tabindex="0" aria-label="${title}"></ul>`;
     $('.rail', sec).append(...list.map(card));
   };
-  rail('#rail-popular', TITLES[state.kind], state.kind === 'port' ? 'The biggest games you can play now, and this week’s biggest releases' : 'The most-starred, and this week’s biggest releases', mixed, 'all');
+  rail('#rail-popular', 'Popular this week', state.kind === 'port' ? 'Playable games with a release in the last 7 days, biggest first' : 'Released in the last 7 days, biggest first', hot, state.kind === 'port' ? 'age=7&stage=Working&sort=stars' : 'age=7&sort=stars');
   rail('#rail-pc', 'Rebuilt PC classics', 'Older PC games with modern engines', classics, 'maker=Computers&stage=Working&sort=stars');
   rail('#rail-playable', 'Just became playable', 'Moved up to playable in the last few weeks', playable);
 }
@@ -481,7 +474,6 @@ async function main() {
   $('#home').addEventListener('click', (e) => {
     const go = e.target.closest('[data-go]')?.dataset.go;
     if (!go) return;
-    if (go === 'all') { $('#sort').value = 'stars'; render(); $('#results').scrollIntoView(); return; }
     const q = new URLSearchParams(go);
     if (q.has('maker')) state.maker = q.get('maker');
     if (q.has('stage')) $('#f-stage').value = q.get('stage');
