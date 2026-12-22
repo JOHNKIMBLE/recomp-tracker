@@ -484,3 +484,14 @@ input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible
 #board .flap i.spin { animation: flip .09s linear infinite !important; }
 .board-title, .board-page { white-space: nowrap; }
 @media (max-width: 760px) { .board-title { letter-spacing: .12em; } }
+
+/* ---------- download facts, screenshots, files ---------- */
+.spec { margin: 0; font: 500 11.5px/1.5 var(--mono); color: var(--muted); }
+.shelf.list .spec { display: none; }
+.links a small { font: 500 11px var(--mono); opacity: .75; }
+.d-shots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 46%); gap: 10px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: #4a423a transparent; }
+.d-shots a { display: block; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #0b0a09; }
+.d-shots img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.d-files { list-style: none; margin: 0; padding: 0; }
+.d-files li { display: grid; grid-template-columns: minmax(0, 1fr) 76px 70px; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+.d-files li:first-child { border-top: 0; } .d-files a { overflow-wrap: anywhere; color: #d8cfc3; } .d-files li.on a { color: var(--amber); } .d-files .mono { text-align: right; }

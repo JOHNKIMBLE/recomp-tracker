@@ -184,7 +184,7 @@ function gamePage(g) {
   const row = (p) => `<tr class="${p.score <= -100 ? 'old' : ''}${p === b && n > 1 ? ' is-best' : ''}">
 <th scope="row"><a href="${esc(proj(p))}">${esc(p.project)}</a>${p === b && n > 1 ? ' <em>Best pick</em>' : ''}<small>${esc(p.method)}${p.games?.length ? `, covers ${p.games.length} games` : ''}${p.superseded ? ', superseded' : ''}</small></th>
 <td data-l="Status">${status(p)}</td>
-<td data-l="Runs on">${esc((p.os ?? []).join(', ') || 'Not stated')}</td>
+<td data-l="Runs on">${esc((p.os ?? []).join(', ') || (p.noBuild ? 'Source code only' : 'Not stated'))}</td>
 <td data-l="You need">${esc(copyName(p))}</td>
 <td data-l="Latest">${p.version ? `<span class="mono">${esc(clip(p.version, 28))}</span>` : 'No release'}${p.released ? `<small>${day(p.released)}</small>` : ''}</td>
 <td data-l="Stars">${roughly(p.rankStars ?? p.stars ?? 0) ?? 'Under 10'}</td>

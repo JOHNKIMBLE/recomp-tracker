@@ -7,5 +7,290 @@
   "adg-chenxiao07-kytyps5": {
     "kind": "emulator",
     "game": "KytyPS5"
+  },
+  "rl-cataclysm-dda": {
+    "stage": "Working",
+    "stageWhy": "checked by hand on Dec 22, 2026: long-running game with stable releases"
+  },
+  "agd-diasurgical-devilution": {
+    "stage": "Working",
+    "stageWhy": "checked by hand on Dec 22, 2026: complete reconstruction of Diablo; runs with your own DIABDAT.MPQ"
+  },
+  "rl-openhv": {
+    "stage": "Working",
+    "stageWhy": "checked by hand on Dec 22, 2026: complete strategy game with regular releases"
+  },
+  "agd-rubberduckycooly-sonic-1-2-2013-decompilation": {
+    "stage": "Working",
+    "stageWhy": "checked by hand on Dec 22, 2026: complete decompilation with ready-made builds"
+  },
+  "agd-rubberduckycooly-sonic-mania-decompilation": {
+    "stage": "Working",
+    "stageWhy": "checked by hand on Dec 22, 2026: complete decompilation with ready-made builds"
+  },
+  "agd-rubberduckycooly-sonic-cd-11-decompilation": {
+    "stage": "Working",
+    "stageWhy": "checked by hand on Dec 22, 2026: complete decompilation with ready-made builds"
+  },
+  "rl-cataclysm-tlg": {
+    "stage": "Working",
+    "stageWhy": "checked by hand on Dec 22, 2026: stable fork of Cataclysm with daily builds"
+  },
+  "rl-principia": {
+    "stage": "Working",
+    "stageWhy": "checked by hand on Dec 22, 2026: finished game, released for Windows, Linux and Android"
+  },
+  "rl-openlierox": {
+    "stage": "Working",
+    "stageWhy": "checked by hand on Dec 22, 2026: complete game with regular releases"
+  },
+  "rl-opensa": {
+    "stage": "Working",
+    "stageWhy": "checked by hand on Dec 22, 2026: its README says all 100 missions are in and only cosmetic work is left"
+  },
+  "rl-opensoldat": {
+    "stage": "Beta",
+    "stageWhy": "checked by hand on Dec 22, 2026: its README says this version is not in a finished state"
+  },
+  "disc-gibbo101-ra2-decomp": {
+    "stage": "Source only",
+    "stageWhy": "checked by hand on Dec 22, 2026: its README says it is not a playable release"
+  },
+  "rcp-decomps-super-mario-64": {
+    "stage": "Source only",
+    "stageWhy": "checked by hand on Dec 22, 2026: it builds the original N64 ROM; the release only holds a build tool"
+  },
+  "rl-srb2": {
+    "stage": "Working",
+    "stageWhy": "checked by hand on Dec 22, 2026: complete game with stable releases"
+  },
+  "rl-emptyepsilon": {
+    "stage": "Working",
+    "stageWhy": "checked by hand on Dec 22, 2026: complete game with stable releases"
+  },
+  "adobe-photopea": {
+    "platforms": [
+      "web"
+    ]
+  },
+  "adobe-pixlr": {
+    "platforms": [
+      "web"
+    ]
+  },
+  "adobe-kleki": {
+    "platforms": [
+      "web"
+    ]
+  },
+  "adobe-lospec-pixel-editor": {
+    "platforms": [
+      "web"
+    ]
+  },
+  "adobe-kapwing": {
+    "platforms": [
+      "web"
+    ]
+  },
+  "adobe-jitter": {
+    "platforms": [
+      "web"
+    ]
+  },
+  "adobe-pikimov": {
+    "platforms": [
+      "web"
+    ]
+  },
+  "adobe-wide-video": {
+    "platforms": [
+      "web"
+    ]
+  },
+  "adobe-svgcode": {
+    "platforms": [
+      "web"
+    ]
+  },
+  "adobe-mesh2motion": {
+    "platforms": [
+      "web"
+    ]
+  },
+  "adobe-boxy-svg": {
+    "platforms": [
+      "web"
+    ]
+  },
+  "adobe-wick-editor": {
+    "platforms": [
+      "web"
+    ]
+  },
+  "adobe-embedpdf": {
+    "platforms": [
+      "web"
+    ]
+  },
+  "adobe-corel-vector": {
+    "platforms": [
+      "web"
+    ]
+  },
+  "runa-baserow": {
+    "platforms": [
+      "web"
+    ]
+  },
+  "oss-pagure": {
+    "platforms": [
+      "web"
+    ]
+  },
+  "oss-glitchtip": {
+    "platforms": [
+      "web"
+    ]
+  },
+  "oss-gitlab-ce": {
+    "platforms": [
+      "web"
+    ]
+  },
+  "runa-vuestorefront-vue-storefront": {
+    "platforms": [
+      "web"
+    ]
+  },
+  "outbreakweb": {
+    "platforms": [
+      "web"
+    ]
+  },
+  "rcp-recomps-monster-hunter-tri": {
+    "platforms": [
+      "web"
+    ]
+  },
+  "rcp-ports-diddy-kong-racing-golden-balloon-web": {
+    "platforms": [
+      "web"
+    ]
+  },
+  "psp-web-recomp": {
+    "platforms": [
+      "web"
+    ]
+  },
+  "adg-tripplyons-pokeemerald-3d": {
+    "platforms": [
+      "web"
+    ]
+  },
+  "oss-inkscape": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ]
+  },
+  "oss-gimp": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ]
+  },
+  "oss-krita": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ]
+  },
+  "oss-kdenlive": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ]
+  },
+  "oss-scribusproject-scribus": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ]
+  },
+  "runa-osohq-oso": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ]
+  },
+  "adg-terrycavanagh-vvvvvv": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ]
+  },
+  "adobe-affinity": {
+    "platforms": [
+      "Windows",
+      "macOS"
+    ]
+  },
+  "adg-mkw-sp-mkw-sp": {
+    "platforms": [
+      "console"
+    ]
+  },
+  "adg-techprogabe-prime-x": {
+    "platforms": [
+      "console"
+    ]
+  },
+  "adg-alexander-clawthorne-custom-robo-recomp": {
+    "platforms": [
+      "console"
+    ]
+  },
+  "adg-ihaideez-botw": {
+    "platforms": [
+      "console"
+    ]
+  },
+  "adg-rangi42-polishedcrystal": {
+    "platforms": [
+      "console"
+    ]
+  },
+  "adg-pokabbie-pokeemerald-rogue": {
+    "platforms": [
+      "console"
+    ]
+  },
+  "adg-anthonybongers-ghostsandgraves": {
+    "platforms": [
+      "console"
+    ]
+  },
+  "adg-nocss42-gardengate": {
+    "platforms": [
+      "Windows"
+    ]
+  },
+  "adg-shonumi-gbe-plus": {
+    "platforms": [
+      "Windows"
+    ],
+    "kind": "emulator"
+  },
+  "rl-k2xpc": {
+    "stage": "Working",
+    "stageWhy": "checked by hand on Dec 22, 2026: its README says the whole campaign has been played through"
   }
 }

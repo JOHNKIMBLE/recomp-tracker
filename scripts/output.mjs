@@ -3,8 +3,8 @@ import { writeFileSync } from 'node:fs';
 
 export const SLIM = ['id', 'game', 'console', 'project', 'url', 'homepage', 'docs', 'cover', 'coverFit', 'icon', 'kind', 'method', 'stage', 'stageGuess', 'os',
   'version', 'released', 'releaseUrl', 'prerelease', 'lastCommit', 'stars', 'rankStars', 'ai', 'archived', 'superseded', 'playableSince', 'games', 'aliases', 'note', 'mods', 'replaces', 'progress',
-  'g', 'best', 'score', 'facts'];
-const empty = (v) => v == null || v === false || v === '' || (Array.isArray(v) && !v.length);
+  'g', 'best', 'score', 'facts', 'gfx', 'mb', 'downloads', 'noBuild'];
+const empty = (v) => v == null || v === false || v === '' || (Array.isArray(v) && !v.length) || (v?.constructor === Object && !Object.keys(v).length);
 const short = (t, n) => (t && t.length > n ? t.slice(0, t.lastIndexOf(' ', n) > n * 0.6 ? t.lastIndexOf(' ', n) : n) + '…' : t);
 
 export function writeIndex(out, generated, ranked) {
@@ -13,6 +13,7 @@ export function writeIndex(out, generated, ranked) {
     for (const k of SLIM) if (!empty(p[k])) o[k] = p[k];
     if (o.note) o.note = short(o.note, 160);
     if (o.mods) o.mods = o.mods.slice(0, 1);
+    if (o.stageGuess) o.stageGuess = 1; // the reason is in the detail file
     if (o.rankStars === o.stars) delete o.rankStars;
     if (o.lastCommit) o.lastCommit = o.lastCommit.slice(0, 10);
     return o;

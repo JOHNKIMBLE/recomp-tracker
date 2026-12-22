@@ -43,7 +43,7 @@ function ago(iso) {
 }
 // "~Working" is our estimate from the release and README; no mark means a list rated it.
 const stageLabel = (p) => (p.stageGuess && p.stage !== 'Source only' ? '~' : '') + p.stage;
-const isFresh = (p) => p.released && Date.now() - Date.parse(p.released) < 7 * DAY;
+const isFresh = (p) => p.released && p.stage !== 'Source only' && Date.now() - Date.parse(p.released) < 7 * DAY;
 
 const KINDS = [['port', 'Ports'], ['emulator', 'Emulators'], ['tool', 'Tools & mods'], ['software', 'Software']];
 // Followed projects live in this browser only: { id: release date you last saw }.
@@ -67,7 +67,7 @@ const MAKERS = {
 const makerOf = (c) => Object.keys(MAKERS).find((m) => MAKERS[m].consoles.includes(c)) ?? 'Other';
 // Software has categories instead of consoles; there the category is the group and there's no sub-row.
 const noOs = (p) => !p.os?.length && p.kind !== 'software';
-const osOk = (p) => !state.os || (p.os ?? []).includes(state.os) || (p.kind === 'software' && !p.os?.length) || ($('#f-noos').checked && noOs(p));
+const osOk = (p) => !state.os || (p.os ?? []).includes(state.os) || (p.os ?? []).includes('Web') || (p.kind === 'software' && !p.os?.length) || ($('#f-noos').checked && noOs(p));
 const groupOf = (p) => (p.kind === 'software' ? p.console : makerOf(p.console));
 const SOFT_COLORS = { 'Security & privacy': '#ff5d5d', 'Design & photo': '#ff6b9a', 'Video & animation': '#b07cff', 'Audio & music': '#2ed3b7', 'Office & docs': '#4f9dff', Communication: '#5ad16b', 'AI & coding': '#ffb000', 'Hardware & firmware': '#ff7a45', 'Protocols & formats': '#9bc53d', 'Compatibility layers': '#7fd1ff', 'Business & analytics': '#e4c06b', 'Other software': '#a89f94' };
 const OS_LIST = [
@@ -79,7 +79,11 @@ const OS_LIST = [
   ['Console', '<svg viewBox="0 0 16 16"><path d="M4.5 4h7A3.5 3.5 0 0 1 15 7.5v3a1.8 1.8 0 0 1-3.2 1.1L10.6 10H5.4l-1.2 1.6A1.8 1.8 0 0 1 1 10.5v-3A3.5 3.5 0 0 1 4.5 4Zm.3 1.8v1H3.7v1h1.1v1h1v-1h1.1v-1H5.8v-1h-1Zm5.9.2a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6Zm1.4 1.6a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6Z"/></svg>'],
   ['', '<svg viewBox="0 0 16 16"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 2a5 5 0 0 1 4.6 3H3.4A5 5 0 0 1 8 3ZM3 8l.1-1h9.8l.1 1-.1 1H3.1L3 8Zm.4 2h9.2A5 5 0 0 1 8 13a5 5 0 0 1-4.6-3Z"/></svg>'],
 ];
-const OS_SHORT = { Windows: 'WIN', Linux: 'LNX', macOS: 'MAC', Android: 'AND', iOS: 'iOS', Console: 'CON' };
+const OS_SHORT = { Windows: 'WIN', Linux: 'LNX', macOS: 'MAC', Android: 'AND', iOS: 'iOS', Console: 'CON', Web: 'WEB' };
+const OS_NAME = { Console: 'Consoles and handhelds (homebrew)', Web: 'Web browser (some you host yourself, for example in Docker)' };
+const osText = (p) => (p.os?.length ? p.os.map((o) => OS_NAME[o] ?? o).join(', ') : p.noBuild ? 'nothing to run yet, only source code' : 'unknown');
+const sizeOf = (p) => { const n = p.mb?.[state.os] ?? p.mb?.any ?? (state.os ? null : Math.max(0, ...Object.values(p.mb ?? {}))); return n ? (n >= 1024 ? `${(n / 1024).toFixed(1)} GB` : `${n} MB`) : ''; };
+const compact = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e4 ? `${Math.round(n / 1000)}k` : n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n));
 const state = { kind: 'port', maker: '', os: localStorage.getItem('os') ?? 'Windows', all: [], console: '', view: localStorage.getItem('view') || 'shelf', boardPage: 0, list: [], shown: 0 };
 const BOARD_ROWS = matchMedia('(max-width: 760px)').matches ? 5 : 7, BOARD_PAGES = 200, RAIL = 24, PAGE = 120, CHIPS_SHOWN = 14;
 
@@ -92,7 +96,7 @@ function flap(text, len, cls = '') {
 // `turned`: the visitor pressed a page button, which always plays the flip. Otherwise it's skipped for
 // people whose system asks for less motion (on Windows: Animation effects off).
 function renderBoard(turned = false) {
-  const all = state.all.filter((p) => p.released && !DEAD.has(p.stage) && !p.superseded && inKindTab(p) && osOk(p)).sort((a, b) => b.released.localeCompare(a.released)).slice(0, BOARD_ROWS * BOARD_PAGES);
+  const all = state.all.filter((p) => p.released && p.stage !== 'Source only' && !DEAD.has(p.stage) && !p.superseded && inKindTab(p) && osOk(p)).sort((a, b) => b.released.localeCompare(a.released)).slice(0, BOARD_ROWS * BOARD_PAGES);
   const pages = Math.ceil(all.length / BOARD_ROWS);
   state.boardPage = Math.max(0, Math.min(state.boardPage, pages - 1));
   const latest = all.slice(state.boardPage * BOARD_ROWS, (state.boardPage + 1) * BOARD_ROWS);
@@ -237,7 +241,7 @@ function linksFor(p) {
   if (home && home !== repo) out.push(`<a href="${esc(home)}" target="_blank" rel="noopener">${ICONS.web}Website</a>`);
   if (safeUrl(p.docs)) out.push(`<a href="${esc(p.docs)}" target="_blank" rel="noopener">${ICONS.docs}Docs</a>`);
   if (p.mods?.length) out.push(`<a href="${esc(p.mods[0].url)}" target="_blank" rel="noopener">${ICONS.mods}Mods</a>`);
-  if (safeUrl(p.releaseUrl)) out.push(`<a class="dl" href="${esc(p.releaseUrl)}" target="_blank" rel="noopener">${ICONS.dl}Download</a>`);
+  if (safeUrl(p.releaseUrl)) out.push(`<a class="dl" href="${esc(p.releaseUrl)}" target="_blank" rel="noopener">${ICONS.dl}${p.stage === 'Source only' ? 'Release page' : 'Download'}${sizeOf(p) && p.stage !== 'Source only' ? ` <small>${sizeOf(p)}</small>` : ''}</a>`);
   return out.join('');
 }
 
@@ -295,7 +299,8 @@ function card(p, i) {
   } else img.remove();
 
   const st = $('.sticker', el);
-  if (p.version) { st.textContent = p.version; st.title = p.versionFrom === 'tag' ? 'Newest git tag (no release)' : 'Latest release'; if (p.prerelease) st.classList.add('pre'); }
+  if (p.stage === 'Source only') { st.textContent = 'source only'; st.classList.add('none'); st.title = 'No build of the game to download'; }
+  else if (p.version) { st.textContent = p.version; st.title = p.versionFrom === 'tag' ? 'Newest git tag (no release)' : 'Latest release'; if (p.prerelease) st.classList.add('pre'); }
   else { st.textContent = 'no release'; st.classList.add('none'); }
   if (hasUpdate(p)) { const f = $('.fresh', el); f.hidden = false; f.textContent = 'UPDATED'; f.classList.add('upd'); }
   else if (isFresh(p)) $('.fresh', el).hidden = false;
@@ -330,7 +335,9 @@ function card(p, i) {
     $('.links', el).insertAdjacentHTML('beforebegin', `<a class="ways" href="game/${esc(p.g)}/">${p.best ? '<b>Best pick</b> of ' : 'Compare all '}${ways} ways to play</a>`);
   }
   if (p.facts?.length) $('.meta', el).insertAdjacentHTML('beforebegin', `<p class="facts">${p.facts.slice(0, 3).map((f) => `<span>${esc(f)}</span>`).join('')}${p.facts.length > 3 ? `<span title="${esc(p.facts.slice(3).join(', '))}">+${p.facts.length - 3}</span>` : ''}</p>`);
-  $('.os', el).innerHTML = (p.os ?? []).map((o) => `<i class="${o === state.os ? 'on' : ''}" title="${o}">${OS_SHORT[o]}</i>`).join('');
+  $('.os', el).innerHTML = (p.os ?? []).map((o) => `<i class="${o === state.os ? 'on' : ''}" title="${OS_NAME[o] ?? o}">${OS_SHORT[o]}</i>`).join('');
+  const spec = [p.downloads >= 10 && `${compact(p.downloads)} downloads`, ...(p.gfx ?? []).slice(0, 3)].filter(Boolean);
+  if (spec.length) $('.meta', el).insertAdjacentHTML('beforebegin', `<p class="spec">${spec.map(esc).join(' · ')}</p>`);
   const note = $('.note', el);
   if (p.note) { note.textContent = p.note; note.title = 'Click to expand'; } else note.remove();
   $('.stage', el).textContent = stageLabel(p) + (p.archived ? ' · archived' : '');
@@ -699,6 +706,12 @@ function gameLine(p) {
   if (ways < 2) return `<p class="d-game"><a href="${url}">${esc(title)} page</a></p>`;
   return `<p class="d-game">${p.best ? `<b>Best pick for ${esc(title)}.</b> ${esc(p.bestWhy ?? '')} ` : ''}<a href="${url}">Compare all ${ways} ways to play</a></p>`;
 }
+// What the latest release contains. The names link to the release page, where the project explains them.
+function filesHtml(p) {
+  if (!p.files?.length || !safeUrl(p.releaseUrl)) return '';
+  const size = (b) => (b >= 1073741824 ? `${(b / 1073741824).toFixed(1)} GB` : b >= 1048576 ? `${Math.round(b / 1048576)} MB` : b ? `${Math.max(1, Math.round(b / 1024))} KB` : '');
+  return `<h3>Files in ${esc(p.version)}</h3><ul class="d-files">${p.files.map((f) => `<li class="${f.os && f.os === state.os ? 'on' : ''}"><a href="${esc(p.releaseUrl)}" target="_blank" rel="noopener">${esc(f.name)}</a><span>${esc(f.os ?? '')}</span><span class="mono">${size(f.size)}</span></li>`).join('')}</ul>`;
+}
 // Where each fact came from, and a way to correct it.
 function sourcesHtml(p) {
   const via = SOURCE_NAMES[p.source] ?? 'RecompShelf', from = p.from ?? {};
@@ -706,11 +719,13 @@ function sourcesHtml(p) {
   const rows = [
     ['Listed by', via],
     ['Game name', from.game ?? via],
-    ['Status', p.stageGuess ? `estimated by RecompShelf: ${p.stageGuess}` : DEAD.has(p.stage) ? 'the repo no longer opens' : via],
+    ['Status', from.stage ? from.stage : p.stageGuess ? `estimated by RecompShelf: ${p.stageGuess}` : DEAD.has(p.stage) ? 'the repo no longer opens' : via],
     ['Version and date', p.version ? (p.versionFrom === 'tag' ? 'newest git tag, there is no release' : `latest release on ${gh ? 'GitHub' : 'the project’s own site'}`) : 'no release or tag found'],
-    ['Runs on', p.os?.length ? (from.os === 'list' ? via : from.os ?? via) : 'not stated anywhere we looked'],
+    ['Runs on', p.os?.length ? (from.os === 'list' ? via : from.os ?? via) : p.noBuild ? 'there is no build to run yet' : 'not stated anywhere we looked'],
+    (p.gfx?.length || p.kits?.length) && ['Graphics and tools', 'README, picked out automatically'],
+    p.shots?.length && ['Screenshots', 'README'],
     p.facts?.length && ['Feature tags', 'README, picked out automatically'],
-    needsLine(p) && ['What you need', p.needs ? (p.rcpPage ? 'Recompendium' : via) : 'assumed from the original system'],
+    needsLine(p) && ['What you need', p.needs ? from.needs ?? (p.rcpPage ? 'Recompendium' : via) : 'assumed from the original system'],
     p.coverFit === 'box' && ['Picture', 'box art from Wikipedia'],
   ].filter(Boolean);
   const title = `Mistake: ${p.project}`, body = `Project: ${p.project} (${p.game})\nPage: https://johnkimble.github.io/recomp-tracker/#p=${p.id}\nRepo: ${p.url ?? ''}\n\nWhat's wrong, and what should it say?\n\n`;
@@ -749,27 +764,33 @@ async function openDetail(id) {
         ${row('Last commit', p.lastCommit ? `${fmtDate(p.lastCommit)} <small>${ago(p.lastCommit)}</small>` : '')}
         ${row('Stars', p.stars != null ? `★ ${p.stars.toLocaleString()}` : '')}
         ${row('Status', `${esc(stageLabel(p))}${p.stageGuess ? ` <small>estimated: ${esc(p.stageGuess)}</small>` : ''}`)}
-        ${row('Runs on', (p.os ?? []).join(', ') || 'unknown')}
+        ${row('Runs on', osText(p))}
+        ${row('Graphics', p.gfx?.length ? p.gfx.join(', ') : '')}
+        ${row('Tools and libraries', p.kits?.length ? p.kits.map(esc).join(', ') : '')}
         ${row('Replaces', p.replaces?.length ? esc(p.replaces.join(', ')) : '')}
         ${row('Decompiled', p.progress != null ? `${p.progress.toFixed(1)}% <small><a href="${esc(p.progressUrl ?? 'https://decomp.dev')}" target="_blank" rel="noopener">decomp.dev</a></small>` : '')}
         ${row('Downloads', p.downloads ? `${p.downloads.toLocaleString()} <small>this release</small>` : '')}
+        ${row('Releases', p.releases > 1 ? p.releases.toLocaleString() : '')}
+        ${row('Open issues', p.openIssues ? p.openIssues.toLocaleString() : '')}
         ${row('Started', p.created ? `${fmtDate(p.created)} <small>${ago(p.created)}</small>` : '')}
         ${row('Language', p.language ? esc(p.language) : '')}
         ${row('License', p.license ? esc(p.license) : '')}
       </dl>
+      ${p.shots?.length ? `<h3>Screenshots</h3><div class="d-shots">${p.shots.filter(safeUrl).map((s) => `<a href="${esc(s)}" target="_blank" rel="noopener"><img src="${esc(s)}" alt="Screenshot from the project’s README" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>`).join('')}</div>` : ''}
       <h3>Links</h3>
       <div class="links big">
-        ${link(p.releaseUrl, `Download ${p.version ?? ''}`, 'dl').replace('<a ', '<a class="dl" ')}
+        ${link(p.releaseUrl, p.stage === 'Source only' ? `Release page (${p.version ?? ''})` : `Download ${p.version ?? ''}`, 'dl').replace('<a ', '<a class="dl" ')}
         ${link(p.url, /github\.com/.test(p.url ?? '') ? 'GitHub' : `Source (${host(p.url)})`, /github\.com/.test(p.url ?? '') ? 'github' : 'code')}
         ${p.homepage && p.homepage !== p.url ? link(p.homepage, host(p.homepage) || 'Website', 'web') : ''}
         ${link(p.docs, 'Docs', 'docs')}
-        ${link(p.video, 'Video', 'play')}
+        ${link(p.video ?? p.trailer, 'Video', 'play')}
         ${link(p.wiki, 'Wikipedia', 'wiki')}
         ${link(p.rcpPage, 'Recompendium', 'docs')}
         ${link(p.issues, 'Issues', 'code')}
         ${/github\.com/.test(p.url ?? '') ? link(`${p.url.replace(/\/$/, '')}/releases`, 'All releases', 'dl') : ''}
       </div>
       ${p.community?.length ? `<h3>Community</h3><div class="links big">${p.community.map((c) => link(c.url, c.label, 'web')).join('')}</div>` : ''}
+      ${filesHtml(p)}
       ${notesHtml(p)}
       ${altsHtml(p)}
       ${p.mods?.length ? `<h3>Mods &amp; community</h3><div class="links big">${p.mods.map((m) => link(m.url, m.label, 'mods')).join('')}</div>` : ''}

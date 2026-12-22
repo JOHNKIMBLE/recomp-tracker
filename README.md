@@ -110,3 +110,14 @@ a table of all its projects. `game/` lists them A to Z and `sitemap.xml` covers 
 `readmeFacts` in `scripts/infer.mjs` reads the feature tags (controller, widescreen, 60 FPS, mods...) out of
 READMEs, skipping any sentence that says "not yet", "planned" and the like. `playableSince` marks projects
 that moved up to Working, for the "Just became playable" row.
+
+## Details read from the projects themselves (`scripts/extract.mjs`)
+
+From each README, file list and latest release: an opening description, what you need to bring, graphics
+APIs and libraries, up to six screenshots, a video, a docs link, and the release files with their sizes.
+A field stays empty when the text isn't clear.
+
+- **Status** is estimated only when no list rates a project (`guessStage` in `infer.mjs`), and shows with a `~`.
+- **Runs on** falls back from the lists to release file names, the description, the README, then the repo's
+  build files. `Web` covers browser and self-hosted software. `noBuild` means there is nothing to run yet.
+- Hand ratings go in `data/overrides.json` as `stage` plus `stageWhy`, and systems as `platforms`.

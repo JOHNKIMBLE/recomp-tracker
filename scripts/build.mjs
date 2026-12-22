@@ -20,7 +20,8 @@ import { LISTS, parseAgd, parseRea, parseGta6, parseRuna, parseAdobe, parseDiego
 import { stamp } from './stamp.mjs';
 import { gameKey, splitCombo, rankGames, writePages } from './games.mjs';
 import { SLIM, writeIndex } from './output.mjs';
-import { makeNamer, squash, guessStage, osFromReadme, runsOnConsole, readmeFacts, gameCopies } from './infer.mjs';
+import { makeNamer, squash, guessStage, osFromReadme, runsOnConsole, readmeFacts, gameCopies, runsAsServer, osFromFiles } from './infer.mjs';
+import { readmeIntro, readmeNeeds, readmeTech, readmeShots, readmeVideo, readmeDocs, releaseFiles } from './extract.mjs';
 import { mkdtempSync, readdirSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -375,8 +376,10 @@ const GH_FIELDS = `
   defaultBranchRef { name }
   readmeA: object(expression: "HEAD:README.md") { ... on Blob { text } }
   readmeB: object(expression: "HEAD:readme.md") { ... on Blob { text } }
-  latestRelease { tagName name publishedAt url description releaseAssets(first: 50) { nodes { name downloadCount } } }
-  releases(first: 1, orderBy: {field: CREATED_AT, direction: DESC}) { nodes { tagName name publishedAt url isPrerelease description releaseAssets(first: 50) { nodes { name downloadCount } } } }
+  tree: object(expression: "HEAD:") { ... on Tree { entries { name } } }
+  issues(states: OPEN) { totalCount } repositoryTopics(first: 12) { nodes { topic { name } } }
+  latestRelease { tagName name publishedAt url description releaseAssets(first: 50) { nodes { name size downloadCount } } }
+  releases(first: 1, orderBy: {field: CREATED_AT, direction: DESC}) { totalCount nodes { tagName name publishedAt url isPrerelease description releaseAssets(first: 50) { nodes { name size downloadCount } } } }
   refs(refPrefix: "refs/tags/", first: 1, orderBy: {field: TAG_COMMIT_DATE, direction: DESC}) {
     nodes { name target { ... on Commit { committedDate } ... on Tag { tagger { date } target { ... on Commit { committedDate } } } } }
   }`;
@@ -385,18 +388,34 @@ async function githubBatch(repos) {
   const q = 'query {' + repos.map((r, i) => `r${i}: repository(owner: ${JSON.stringify(r.owner)}, name: ${JSON.stringify(r.name)}) {${GH_FIELDS}}`).join('\n') + '}';
   for (let attempt = 1; ; attempt++) {
     const res = await fetch('https://api.github.com/graphql', {
-      method: 'POST',
+      method: 'POST', signal: AbortSignal.timeout(90000),
       headers: { ...UA, authorization: `bearer ${TOKEN}`, 'content-type': 'application/json' },
       body: JSON.stringify({ query: q }),
-    });
-    if (res.ok) {
-      const body = await res.json();
+    }).catch((e) => ({ ok: false, status: e.name, text: async () => e.message }));
+    const body = res.ok ? await res.json().catch(() => null) : null;
+    if (body?.data) {
       const errs = new Map((body.errors ?? []).map((e) => [e.path?.[0], e]));
       return repos.map((_, i) => ({ data: body.data?.[`r${i}`] ?? null, error: errs.get(`r${i}`) ?? null }));
     }
-    if (attempt >= 3) throw new Error(`GitHub GraphQL HTTP ${res.status}: ${await res.text()}`);
+    // A batch that keeps failing usually has one huge repo in it: ask for smaller halves.
+    if (attempt >= 3 && repos.length > 1) {
+      const mid = repos.length >> 1;
+      return [...await githubBatch(repos.slice(0, mid)), ...await githubBatch(repos.slice(mid))];
+    }
+    if (attempt >= 6) throw new Error(`GitHub GraphQL ${res.status}: ${body ? JSON.stringify(body.errors ?? body).slice(0, 300) : (await res.text()).slice(0, 300)}`);
     await new Promise((r) => setTimeout(r, 5000 * attempt));
   }
+}
+
+// What the README says about the project: see extract.mjs.
+function fromReadme(d) {
+  const text = d.readmeA?.text ?? d.readmeB?.text ?? '', branch = d.defaultBranchRef?.name ?? 'HEAD';
+  const topics = d.repositoryTopics?.nodes?.map((n) => n.topic.name) ?? [];
+  return {
+    intro: readmeIntro(text), readmeNeeds: readmeNeeds(text), ...readmeTech(text, topics), topics,
+    shots: readmeShots(text, `https://raw.githubusercontent.com/${d.nameWithOwner}/${branch}/`),
+    trailer: readmeVideo(text), readmeDocs: readmeDocs(text, d.url, branch),
+  };
 }
 
 function fromGithub(d, error) {
@@ -418,12 +437,14 @@ function fromGithub(d, error) {
     license: d.licenseInfo?.spdxId && d.licenseInfo.spdxId !== 'NOASSERTION' ? d.licenseInfo.spdxId : d.licenseInfo ? 'Other' : null,
     language: d.primaryLanguage?.name ?? null, created: d.createdAt, issues: d.hasIssuesEnabled ? `${d.url}/issues` : null,
     description: d.description ?? null,
+    files: (d.tree?.entries ?? []).map((e) => e.name), releases: d.releases?.totalCount ?? 0, openIssues: d.hasIssuesEnabled ? d.issues?.totalCount ?? null : null,
+    ...fromReadme(d),
     forkOf: d.isFork && d.parent ? `github.com/${d.parent.nameWithOwner}`.toLowerCase() : null,
     avatar: d.owner?.avatarUrl ? `${d.owner.avatarUrl}${d.owner.avatarUrl.includes('?') ? '&' : '?'}s=64` : null,
   };
   const rel = d.latestRelease ?? d.releases.nodes[0];
   if (rel) {
-    return { ...out, version: rel.tagName || rel.name, released: rel.publishedAt, releaseUrl: rel.url, prerelease: !d.latestRelease, versionFrom: 'release', notes: rel.description?.slice(0, 6000) ?? null, assets: rel.releaseAssets?.nodes?.map((a) => a.name) ?? [], downloads: rel.releaseAssets?.nodes?.reduce((n, a) => n + (a.downloadCount ?? 0), 0) || null };
+    return { ...out, version: rel.tagName || rel.name, released: rel.publishedAt, releaseUrl: rel.url, prerelease: !d.latestRelease, versionFrom: 'release', notes: rel.description?.slice(0, 6000) ?? null, assets: rel.releaseAssets?.nodes?.map((a) => a.name) ?? [], build: releaseFiles(rel.releaseAssets?.nodes), downloads: rel.releaseAssets?.nodes?.reduce((n, a) => n + (a.downloadCount ?? 0), 0) || null };
   }
   const tag = d.refs.nodes[0];
   if (tag) {
@@ -508,13 +529,25 @@ const targets = rows.map((r) => parseRepo(r.releaseRepo || r.url));
 const info = new Array(rows.length).fill(null);
 
 const ghIdx = targets.map((t, i) => (t?.kind === 'github' ? i : -1)).filter((i) => i >= 0);
-for (let s = 0; s < ghIdx.length; s += 20) {
-  const chunk = ghIdx.slice(s, s + 20);
+const chunks = [];
+for (let s = 0; s < ghIdx.length; s += 20) chunks.push(ghIdx.slice(s, s + 20));
+let asked = 0, lateReadmes = 0;
+await pool(chunks, 4, async (chunk) => {
   const res = await githubBatch(chunk.map((i) => targets[i]));
+  // READMEs under another name (README.rst, Readme.md, docs/README.md...) need a request of their own.
+  await Promise.all(res.map(async ({ data: d }) => {
+    if (!d || d.readmeA?.text || d.readmeB?.text) return;
+    const names = (d.tree?.entries ?? []).map((e) => e.name);
+    const file = names.find((n) => /^read-?me(?:[-_.](?:en|english))?(?:\.(?:md|markdown|rst|txt|adoc))?$/i.test(n)) ?? (names.includes('.github') ? '.github/README.md' : names.includes('docs') ? 'docs/README.md' : null);
+    if (!file) return;
+    const r = await fetch(`https://raw.githubusercontent.com/${d.nameWithOwner}/HEAD/${file}`, { headers: UA, signal: AbortSignal.timeout(15000) }).catch(() => null);
+    if (r?.ok) { d.readmeA = { text: (await r.text()).slice(0, 200000) }; lateReadmes++; }
+  }));
   chunk.forEach((i, k) => (info[i] = fromGithub(res[k].data, res[k].error)));
-  process.stdout.write(`github ${Math.min(s + 20, ghIdx.length)}/${ghIdx.length}\r`);
-}
-console.log();
+  asked += chunk.length;
+  process.stdout.write(`github ${asked}/${ghIdx.length}\r`);
+});
+console.log(`\n${lateReadmes} READMEs found under another name`);
 for (let i = 0; i < rows.length; i++) {
   const t = targets[i];
   if (t?.kind === 'gitea') info[i] = await fromGitea(t);
@@ -642,10 +675,12 @@ const out = rows.map((r, i) => {
     project: r.project,
     url: r.url,
     homepage: r.homepage ?? x.homepage ?? null, // our own value wins over the repo's
-    docs: r.docs ?? null,
+    docs: r.docs ?? x.readmeDocs ?? null,
     cover, coverFit,
     icon: r.icon ?? site[i]?.icon ?? x.avatar ?? null,
     video: r.video ?? null,
+    trailer: r.video ? null : x.trailer ?? null,
+    shots: (x.shots ?? []).filter((s) => s !== cover),
     mods: modsFor(r),
     kind: r.kind ?? 'port',
     wiki: wiki?.page ?? null,
@@ -665,7 +700,7 @@ const out = rows.map((r, i) => {
     archived: !!x.archived,
     repoState: x.repoState ?? (targets[i] ? 'unknown' : 'none'),
     source: r.source,
-    needs: r.needs ?? null,
+    needs: r.needs ?? ((r.kind ?? 'port') === 'port' ? x.readmeNeeds ?? null : null),
     inLauncher: !!r.inLauncher,
     abandoned: !!r.abandoned,
     _gameKeys: r.gameKeys ?? [],
@@ -674,13 +709,15 @@ const out = rows.map((r, i) => {
     community: x.community ?? [],
     facts: (r.kind ?? 'port') === 'port' ? x.facts ?? [] : [],
     copies: (r.kind ?? 'port') === 'port' ? gameCopies(x.readmeFull, r.console) : [],
-    from: {},
+    from: { ...(!r.needs && x.readmeNeeds && { needs: 'README' }), ...(r.stageWhy && { stage: r.stageWhy }) },
+    gfx: x.gfx ?? [], kits: x.kits ?? [], topics: x.topics ?? [],
+    mb: x.build?.mb ?? {}, files: x.build?.files ?? [], releases: x.releases ?? 0, openIssues: x.openIssues ?? null,
     license: x.license ?? null, language: x.language ?? null, created: x.created ?? null,
     issues: x.issues ?? null, downloads: x.downloads ?? null,
-    note2: !r.note && x.description ? x.description : undefined,
+    note2: !r.note ? x.description || x.intro || undefined : undefined,
     _moved: x.moved ?? null,
     replaces: r.replaces ?? [],
-    _readme: x.readmeHead ?? '', _desc: x.description ?? '',
+    _readme: x.readmeHead ?? '', _readmeFull: x.readmeFull ?? '', _desc: x.description ?? '',
     _forkOf: x.forkOf ?? null,
   };
 });
@@ -732,11 +769,13 @@ const ddCache = existsSync(DD_CACHE) ? readJson(DD_CACHE) : {};
 // ---------- which OSes a project ships for ----------
 // Listed platforms first; otherwise read them off the latest release's file names, then the note.
 const OS_RULES = [
-  ['Windows', /win(dows|64|32|_x64|-x64)?\b|\.exe$|\.msi$|\.msix|x86_64-pc-windows|mingw/i],
+  ['Windows', /win(dows|64|32|_x64|-x64)?\b|[-_.]x(64|86)\.(zip|7z)$|\.exe$|\.msi$|\.msix|x86_64-pc-windows|mingw/i],
   ['Linux', /linux|\.appimage$|\.deb$|\.rpm$|\.flatpak|steam ?deck|steamos|x86_64-unknown-linux/i],
   ['macOS', /mac(os|osx)?\b|darwin|osx|\.dmg$|apple-?silicon|universal2/i],
   ['Android', /android|\.apk$|\.aab$/i],
   ['iOS', /\bios\b|iphone|ipad|\.ipa$|tvos/i],
+  ['Console', /^console$/i], // set by hand in overrides.json
+  ['Web', /^web$/i],
 ];
 function osOf(listed, assets, note) {
   const found = new Set();
@@ -751,15 +790,23 @@ out.forEach((p, i) => {
   // a released PC fix/launcher with no OS hints is almost always a Windows build
   if (!p.os.length && p.kind === 'tool' && p.version) { p.os = ['Windows']; p.from.os = 'assumed: a released tool that names no system'; }
   if (p.kind === 'port') {
-    if (runsOnConsole({ url: p.url, assets: info[i]?.assets, description: p._desc || p.note })) { p.os.push('Console'); p.from.os ??= 'release files or description'; }
+    if (runsOnConsole({ url: p.url, assets: info[i]?.assets, description: p._desc || p.note }) && !p.os.includes('Console')) { p.os.push('Console'); p.from.os ??= 'release files or description'; }
     // a decomp with no release has nothing to run; its README only says what you can build it on
-    if (!p.os.length && (p.version || p.method !== 'Decompilation')) { p.os = osFromReadme(p._readme); if (p.os.length) p.from.os = 'README'; }
+    if (!p.os.length && (p.version || p.method !== 'Decompilation')) { p.os = osFromReadme(p._readmeFull); if (p.os.length) p.from.os = 'README'; }
     if (p.stage === 'Unconfirmed') {
-      const g = guessStage({ ...p, description: p._desc || p.note, readme: p._readme, ageDays: ageDays(p.created) });
+      const g = guessStage({ ...p, assets: info[i]?.assets, homepage: p.homepage && !/github\.com|decomp\.dev/.test(p.homepage) ? p.homepage : null, description: p._desc || p.note, readme: p._readme, ageDays: ageDays(p.created) });
       if (g) [p.stage, p.stageGuess] = g;
     }
   }
-  delete p._readme; delete p._desc;
+  const files = info[i]?.files, released = p.version || p.kind !== 'port';
+  // Web and server software runs in Docker or on a server and is used from a browser, on any system.
+  if (p.kind === 'software' && !osOf(rows[i].platforms, info[i]?.assets).length && runsAsServer({ files, readme: p._readmeFull, description: `${p._desc} ${p.note}` })) { p.os = ['Web']; p.from.os = 'README and Docker files'; }
+  if (!p.os.length && released && p.kind !== 'port') { p.os = osFromReadme(p._readmeFull); if (p.os.length) p.from.os = 'README'; }
+  if (!p.os.length && released) { p.os = osFromFiles({ files, assets: info[i]?.assets, language: p.language }); if (p.os.length) p.from.os = 'build files in the repo'; }
+  if (!p.os.length && released && p.kind !== 'port' && /^(?:Python|JavaScript|TypeScript|PHP|Ruby|Java|Go|HTML|Kotlin)$/.test(p.language ?? '')) { p.os = ['Windows', 'Linux', 'macOS']; p.from.os = `assumed: it is written in ${p.language}, which runs on all three`; }
+  // Nothing to install yet: "unknown system" would be the wrong thing to say.
+  if (!p.os.length && p.repoState === 'ok' && (!p.version || p.stage === 'Source only' || p.method === 'Decompilation')) p.noBuild = true;
+  delete p._readme; delete p._readmeFull; delete p._desc;
 });
 {
   const est = out.filter((p) => p.stageGuess), n = {};
@@ -787,7 +834,7 @@ for (const list of groups.values()) {
     cover: base.cover ?? list.find((p) => p.cover)?.cover ?? null,
     coverFit: base.cover ? base.coverFit : list.find((p) => p.cover)?.coverFit ?? null,
     mods: [...new Map(list.flatMap((p) => p.mods).map((m) => [m.url, m])).values()],
-    os: [...OS_RULES.map(([os]) => os), 'Console'].filter((os) => list.some((p) => p.os.includes(os))),
+    os: OS_RULES.map(([os]) => os).filter((os) => list.some((p) => p.os.includes(os))),
     aliases: list.map((p) => p.id),
   });
 }
@@ -870,7 +917,7 @@ const generated = new Date().toISOString();
   const before = existsSync('data/projects.json') ? new Map(readJson('data/projects.json').projects.map((p) => [p.id, p])) : new Map();
   for (const p of out) {
     const was = before.get(p.id);
-    if (p.stage !== 'Working' || !was) continue;
+    if (p.stage !== 'Working' || p.stageGuess || !was || was.stageGuess) continue; // a changed estimate isn't news
     if (was.stage === 'Beta' || was.stage === 'Early') p.playableSince = generated;
     else if (was.playableSince) p.playableSince = was.playableSince;
   }
@@ -892,6 +939,7 @@ for (const p of out) {
   for (const [k, v] of Object.entries(p)) if (!SLIM.includes(k) && !k.startsWith('_') && !empty(v)) o[k] = v;
   if (p.note && p.note.length > 160) o.note = p.note;
   if (p.mods?.length > 1) o.mods = p.mods;
+  if (p.stageGuess) o.stageGuess = p.stageGuess;
   const t = p._notes?.trim();
   if (t) o.relnotes = t.length > 3000 ? t.slice(0, 3000) + '…' : t;
   detail[shardOf(p.id)][p.id] = o;
@@ -904,7 +952,7 @@ detail.forEach((sh, i) => writeFileSync(`data/detail/${i}.json`, JSON.stringify(
 writeFileSync('data/projects.json', withStamp({ count: out.length, projects: out }));
 
 const n = (f) => out.filter(f).length;
-console.log(`${n((p) => p.mods.length)} projects with mod pages, ${n((p) => p.games)} multi-game projects, ${n((p) => !p.os.length)} with unknown OS`);
+console.log(`${n((p) => p.mods.length)} projects with mod pages, ${n((p) => p.games)} multi-game projects, ${n((p) => !p.os.length && !p.noBuild)} with unknown OS, ${n((p) => p.noBuild)} with nothing to run yet`);
 console.log(`${out.length} projects: ${n((p) => p.version)} with a version, ${n((p) => p.versionFrom === 'tag')} from tags only, ${n((p) => p.repoState === 'blocked')} blocked, ${n((p) => p.repoState === 'missing')} missing, ${n((p) => p.homepage)} with a homepage`);
 
 writePages(ranked);

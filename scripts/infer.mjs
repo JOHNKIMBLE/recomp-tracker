@@ -70,26 +70,35 @@ export function makeNamer(titles) {
 
 // ---------- status ----------
 // Only for projects no list has rated. Returns [stage, why]; the page shows these as estimates.
-const NOT_PLAYABLE = /\b(?:not (?:yet |currently |fully )?(?:playable|bootable|complete|working)|isn'?t (?:yet )?playable|un-?playable|does(?:n'?t| not) (?:yet )?(?:boot|run|work)|proof[- ]of[- ]concept|very early|early (?:stage|development|days|alpha)|pre-?alpha|highly experimental|skeleton|boots? to (?:the )?(?:menu|title|logo))\b/i;
-const PLAYABLE = /\b(?:fully playable|playable (?:from )?(?:start|beginning) to (?:finish|end)|(?:can be|is) (?:completed|beaten|finished)|completable|100% playable|playable to (?:completion|the credits|the end))\b/i;
+const NOT_PLAYABLE = /\b(?:not (?:yet |currently |fully )*(?:playable|bootable)|isn'?t (?:yet |fully )*playable|proof[- ]of[- ]concept|(?:is|at|in) (?:a |an |its )?(?:very |still )*early (?:stages?|development|alpha)|early,? (?:partly playable|pre-?alpha)|very early (?:stages?|alpha|development|wip)|pre-?alpha|highly experimental|skeleton|does(?:n'?t| not) (?:yet )?(?:boot|reach|run the playable)|boots? to (?:the )?(?:menu|title|logo)s?(?: screen)?(?! ?(?:and|;|,)))\b/i;
+const PLAYABLE = /\b(?:fully playable|playable (?:from )?(?:start|beginning|new game) to (?:finish|(?:the )?(?:end|credits))|(?:can be|is) (?:completed|beaten|finished)|completable|played (?:through )?from (?:start|beginning|the first \w+) to (?:finish|(?:the )?(?:end|credits|final \w+))|(?:whole|entire|full) (?:campaign|game|story) (?:has been|was|can be) (?:played|finished|completed|beaten)|100% playable|playable to (?:completion|the credits|the end))\b/i;
 const ROUGH = /\b(?:experimental|work[- ]in[- ]progress|wip|in progress|alpha)\b/i;
 const HEDGED = /\b(?:not|isn'?t|n'?t|goal|aims?|until|once|hope|plan|eventually|roadmap|todo)\b[^.\n]{0,60}$/i;
 function says(re, text) {
   const m = re.exec(text ?? '');
   return !!m && !HEDGED.test(text.slice(Math.max(0, m.index - 80), m.index));
 }
-export function guessStage({ version, prerelease, downloads, method, description, readme, ageDays }) {
+const BUILD_FILE = /win(?:dows|64|32)?(?![a-z])|linux|mac(?:os|osx)?(?![a-z])|android|x64|x86_64|arm64|\.(?:exe|msi|apk|ipa|dmg|appimage|deb|rpm|flatpak|jar|nro|vpk|cia|3dsx|pkg|love|swf|elf)$/i;
+const NOT_THE_GAME = /toolchain|wibo|qemu|gcc|compiler|names|symbols|manifest|results|report|(?:sha\d*sums?|checksums?)|\.(?:txt|json|csv|xml|html|md|sig)$/i;
+const ELSEWHERE = /https?:\/\/[^\s)"']*(?:itch\.io|moddb\.com|nexusmods|gamejolt|gitlab\.com|codeberg\.org|mega\.nz|mediafire|drive\.google|flathub|store\.steampowered|play\.google|sourceforge)/i;
+// The cut-offs come from ~650 projects whose status a list already gives: a stable 1.x build is rated
+// Working about 8 times in 10 whether it has 60 downloads or 6,000, so downloads only rule out empty ones.
+export function guessStage({ version, versionFrom, prerelease, downloads, releases, assets, homepage, method, description, readme, ageDays }) {
   const intro = `${description ?? ''}\n${String(readme ?? '').slice(0, 3000)}`;
   if (!version) return ['Source only', 'It has no release to download, only source code.'];
+  const files = assets ?? [], decomp = method === 'Decompilation';
+  const builds = files.filter((f) => BUILD_FILE.test(f) && !NOT_THE_GAME.test(f));
+  if (!files.length && (decomp || versionFrom === 'tag') && !homepage && !ELSEWHERE.test(readme ?? '')) return ['Source only', `Its ${versionFrom === 'tag' ? 'version is a git tag' : 'release has no files'}, so there is only source code.`];
+  if (decomp && files.length && !builds.length) return ['Source only', 'Its release has tools or data in it, but no game you can run.'];
   if (NOT_PLAYABLE.test(intro)) return ['Early', 'Its own description says it is early or not playable yet.'];
   if (says(PLAYABLE, intro)) return prerelease ? ['Beta', 'It says it is playable, but the latest build is a pre-release.'] : ['Working', 'Its own description says it is playable to the end.'];
-  if (method === 'Decompilation') return null; // a tagged decomp may ship no playable build at all
-  if (/alpha/i.test(version) || ROUGH.test(description ?? '')) return ['Early', 'Its release or description calls it alpha, experimental or in progress.'];
-  if (prerelease || /beta|\brc|preview|nightly|dev/i.test(version)) return ['Beta', 'The latest build is a pre-release.'];
+  if (/alpha/i.test(version) || files.some((f) => /alpha/i.test(f)) || ROUGH.test(description ?? '')) return ['Beta', 'Its release or description calls it alpha, experimental or in progress.'];
+  if (prerelease || /beta|\brc|preview|nightly|dev|test/i.test(version)) return ['Beta', 'The latest build is a pre-release.'];
+  if (decomp) return ['Beta', 'It is a decompilation with a build you can download, but nothing says how far along it is.'];
   const major = Number(/^\D{0,12}(\d{1,2})\.\d/.exec(version)?.[1] ?? NaN);
   if (major === 0) return ['Beta', 'It has a release, but the version is still below 1.0.'];
-  if (major >= 1 && (downloads ?? 0) >= 250 && ageDays >= 7) return ['Working', `It has a stable ${major}.x release with ${downloads.toLocaleString('en-US')} downloads.`];
-  return null;
+  if (major >= 1 && ageDays >= 7 && ((downloads ?? 0) >= 50 || (releases ?? 0) >= 5)) return ['Working', `It has a stable ${major}.x release${downloads ? ` with ${downloads.toLocaleString('en-US')} downloads` : ''}${releases > 1 ? ` and ${releases} releases so far` : ''}.`];
+  return ['Beta', files.length ? 'It has a build to download, but nothing says how complete it is.' : 'It has a release, but nothing says how complete it is.'];
 }
 
 // ---------- what it runs on ----------
@@ -101,16 +110,32 @@ const README_OS = [
   ['Android', /\bAndroid\b|\bAPK\b/],
   ['iOS', /\biPhone\b|\biPad\b|\bIPA\b/],
 ];
-const CONSOLE_FILES = /\.(?:nro|nsp|vpk|cia|3dsx|pkg|rpx|wuhb|dol|cdi|elf|xex|pbp)$|(?:^|[-_.])(?:switch|vita|3ds|ps[345]|wiiu)(?=[-_.])/i;
+const CONSOLE_FILES = /\.(?:nro|nsp|vpk|cia|3dsx|pkg|rpx|wuhb|dol|cdi|elf|xex|pbp)$|(?:^|[-_.])(?:switch|vita|3ds|ps[345]|wiiu|portmaster|knulli|batocera|muos|rocknix|arkos|miyoo|anbernic|rg35xx\w*|r36s?|trimui)(?=[-_.])/i;
+const HANDHELD = /\b(?:PortMaster|Knulli|Batocera|muOS|ROCKNIX|ArkOS|Miyoo\w*|Anbernic|RG ?35XX\w*|R36S|TrimUI)\b|[-_](?:r36s?|miyoo\w*|rg35xx\w*|psvita)$/i;
 const CONSOLE_TEXT = /\b(?:port|ported|native|natively|running|runs|homebrew)\b[^.\n]{0,40}\b(?:on|for|to)\b[^.\n]{0,24}\b(?:Nintendo Switch|Switch|PS ?Vita|(?:New )?(?:Nintendo )?3DS|PS[2345]|PlayStation [2345]|Wii U?|Dreamcast|Xbox 360|PSP)\b|\b(?:Nintendo Switch|Vita|3DS|PS[2345]|Dreamcast|Wii U?) (?:port|homebrew)\b/i;
 export function runsOnConsole({ url, assets, description }) {
-  return (assets ?? []).some((a) => CONSOLE_FILES.test(a)) || CONSOLE_TEXT.test(description ?? '') || /[-_](?:nx|vita|3ds|ps4|ps5|dreamcast)$/i.test(String(url ?? ''));
+  return (assets ?? []).some((a) => CONSOLE_FILES.test(a)) || CONSOLE_TEXT.test(description ?? '') || HANDHELD.test(`${description ?? ''} ${url ?? ''}`) || /[-_](?:nx|vita|3ds|ps4|ps5|dreamcast)$/i.test(String(url ?? ''));
 }
 export function osFromReadme(readme) {
   const text = String(readme ?? '')
     .replace(/\bWindows (?:95|98|ME|XP|2000|3\.\d+|NT)\b/g, ' ') // the original game's system, not the port's
     .replace(/[^.\n]*\b(?:no|not|isn'?t|un)[- ]?(?:\w+ ){0,3}(?:support(?:ed)?|available|tested)\b[^.\n]*/gi, ' ');
   return README_OS.filter(([, re]) => re.test(text)).map(([os]) => os);
+}
+
+// What the repo's own files say, when nothing it wrote does.
+const SERVER_TEXT = /\bself[- ]?host(?:ed|able|ing)?\b|\bdocker(?:-compose| compose| run| pull| image|hub)\b|\bdocker\.io\b|\bhelm (?:chart|install)\b|\bweb[- ](?:app|based|interface|ui|server)\b|\b(?:headless )?CMS\b|\bREST API\b|\bKubernetes\b/i;
+export function runsAsServer({ files, readme, description }) {
+  const has = (re) => (files ?? []).some((f) => re.test(f));
+  return has(/^(?:docker-compose|compose)[\w.-]*\.ya?ml$|^dockerfile|^docker$|^helm$|^charts?$|^captain-definition$/i) || SERVER_TEXT.test(`${description ?? ''}\n${String(readme ?? '').slice(0, 12000)}`);
+}
+export function osFromFiles({ files, assets, language }) {
+  const has = (re) => (files ?? []).some((f) => re.test(f));
+  if ((assets ?? []).some((a) => /\.jar$/i.test(a)) || (language === 'Java' && has(/^(?:build\.gradle|pom\.xml|gradlew)/i))) return ['Windows', 'Linux', 'macOS'];
+  if (has(/\.(?:sln|slnx|vcxproj)$|^vcpkg\.json$/i)) return ['Windows'];
+  if (has(/^androidmanifest\.xml$/i)) return ['Android'];
+  if (has(/\.xcodeproj$/i)) return ['macOS'];
+  return [];
 }
 
 // ---------- facts a README states: features, and the exact copy of the game it needs ----------
