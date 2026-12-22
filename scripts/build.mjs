@@ -15,9 +15,9 @@
 // Needs GITHUB_TOKEN (Actions provides one; locally: GITHUB_TOKEN=$(gh auth token) node scripts/build.mjs).
 // SEED_FILE / ADG_FILE = local copies of the two lists instead of downloading them.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { LISTS, parseAgd, parseRea, parseGta6, parseRuna, parseAdobe, parseDiego } from './lists.mjs';
+import { stamp } from './stamp.mjs';
 import { makeNamer, squash, guessStage, osFromReadme, runsOnConsole } from './infer.mjs';
 import { mkdtempSync, readdirSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -261,6 +261,14 @@ for (const r of extras) {
   const id = hit && hit !== r.id ? hit : r.id;
   byId.set(id, { ...byId.get(id), ...r, id, source: 'extra' });
 }
+// Lists of ports also carry whole emulators. When a project is only named after itself and opens by
+// calling itself an emulator, it belongs under Emulators.
+const NOT_EMU = /\b(no|not an?|without( an?)?|isn[’']t an?|not|instead of( an?)?|non|zero|rather than( an?)?|never|nor|or) (\w+ )?emulat|emulator[- ](independent|fork|free)|on (an )?emulator|used (in|by)|decompilation|game-specific/i;
+for (const [id, r] of byId) {
+  if ((r.kind ?? 'port') !== 'port' || !['adg', 'discover'].includes(r.source) || !r.note || NOT_EMU.test(r.note)) continue;
+  const g = squash(r.game.replace(/\s*\(.*$/, '')), pr = squash(r.project);
+  if (/\bemulator\b/i.test(r.note.slice(0, 110)) && g && (pr.includes(g) || g.includes(pr))) byId.set(id, { ...r, kind: 'emulator' });
+}
 for (const [id, o] of Object.entries(overrides)) if (byId.has(id)) byId.set(id, { ...byId.get(id), ...o });
 const rows = [...byId.values()].filter((r) => !r.hidden && r.game);
 console.log(`catalog: ${seed.length} seed + ${adg.length} awesome-decomp-games + ${rcp.length} recompendium + ${rl.length} recomplauncher + ${listRows.length} from lists + ${extras.length} extras -> ${rows.length} rows`);
@@ -283,9 +291,12 @@ function parseRepo(url) {
 // Badges, sponsor buttons and stat widgets are skipped.
 const JUNK_IMG = /shields\.io|badgen|badge|\/workflows\/|actions\/workflow|travis-ci|codecov|discord(app)?\.com\/api|ko-fi|buymeacoffee|patreon|paypal|liberapay|opencollective|star-history|contrib\.rocks|visitor|hits\.|komarev|readme-stats|vercel\.app\/api|repobeats|forthebadge|\.svg(\?|#|$)/i;
 const LOGO_IMG = /logo|icon|banner-small|emblem/i;
+// A picture of a launcher or settings window, not of the game: only used when there's no box art either.
+const MENU_IMG = /(?:^|[-_.\s])(settings?|options?|config\w*|launcher\w*|install\w*|setup|dashboard|editor|preferences|controls|debug\w*|gui)(?=[-_.\s\d]|$)/i;
+const isMenuShot = (u) => { try { return MENU_IMG.test(decodeURIComponent(new URL(u).pathname.split('/').pop())); } catch { return false; } };
 
 function readmeImages(text, rawBase) {
-  const found = { shot: null, logo: null };
+  const found = { shot: null, logo: null, menu: null };
   if (!text) return found;
   const re = /!\[[^\]]*\]\(\s*<?([^)\s>]+)[^)]*\)|<img\b[^>]*?\bsrc\s*=\s*["']([^"']+)["'][^>]*>/gi;
   for (const m of text.matchAll(re)) {
@@ -297,6 +308,7 @@ function readmeImages(text, rawBase) {
     if (/^https:\/\/github\.com\/[^/]+\/[^/]+\/blob\//.test(src)) src += src.includes('?') ? '&raw=true' : '?raw=true';
     if (!/^https:/.test(src)) continue;
     if (LOGO_IMG.test(src) || LOGO_IMG.test(m[0])) found.logo ??= src;
+    else if (isMenuShot(src) || /\b(settings|options|config\w*|launcher|installer|setup)\b/i.test(m[0].match(/^!\[([^\]]*)\]/)?.[1] ?? m[0].match(/\balt\s*=\s*["']([^"']*)/i)?.[1] ?? '')) found.menu ??= src;
     else found.shot ??= src;
     if (found.shot) break;
   }
@@ -396,7 +408,7 @@ function fromGithub(d, error) {
     homepage: d.homepageUrl && !/github\.com\//i.test(d.homepageUrl) ? d.homepageUrl : null,
     archived: d.isArchived, lastCommit: d.pushedAt, stars: d.stargazerCount, repoState: 'ok',
     ogImage: d.usesCustomOpenGraphImage ? d.openGraphImageUrl : null,
-    readmeShot: readme.shot, readmeLogo: readme.logo,
+    readmeShot: readme.shot, readmeLogo: readme.logo, readmeMenu: readme.menu,
     moved: movedNotice(d.readmeA?.text ?? d.readmeB?.text, d.description),
     readmeHead: String(d.readmeA?.text ?? d.readmeB?.text ?? '').replace(/<[^>]+>|!\[[^\]]*\]\([^)]*\)/g, ' ').slice(0, 8000),
     community: communityLinks(d.readmeA?.text ?? d.readmeB?.text),
@@ -522,10 +534,10 @@ console.log(`scraped ${site.filter(Boolean).length} homepages`);
 function pickCover(r, x, w) {
   if (r.cover) return [r.cover, r.coverFit ?? 'cover'];
   if (x.ogImage) return [x.ogImage, 'cover'];
-  if (w?.ogImage) return [w.ogImage, 'cover'];
+  if (w?.ogImage && !/recomplauncher\.com\/assets/.test(w.ogImage)) return [w.ogImage, 'cover'];
   if (x.readmeShot) return [x.readmeShot, 'cover'];
-  if (r.adgArt) return [r.adgArt, 'cover'];
-  if (w?.pageImg) return [w.pageImg, 'cover'];
+  if (r.adgArt && !isMenuShot(r.adgArt)) return [r.adgArt, 'cover'];
+  if (w?.pageImg && !isMenuShot(w.pageImg) && !/recomplauncher\.com\/assets/.test(w.pageImg)) return [w.pageImg, 'cover'];
   if (x.readmeLogo) return [x.readmeLogo, 'logo'];
   return [null, null];
 }
@@ -619,6 +631,7 @@ const out = rows.map((r, i) => {
   let [cover, coverFit] = pickCover(r, x, site[i]);
   const wiki = bare[i] ? wikiCache[bare[i]] : null;
   if (!cover && wiki?.img) [cover, coverFit] = [wiki.img, 'box'];
+  if (!cover && (x.readmeMenu ?? r.adgArt)) [cover, coverFit] = [x.readmeMenu ?? r.adgArt, 'cover'];
   return {
     id: r.id,
     game: r.game,
@@ -864,6 +877,17 @@ console.log(`superseded: ${out.filter((p) => p.superseded).length} (${['moved', 
 
 out.sort((a, b) => (b.released ?? '').localeCompare(a.released ?? '') || a.game.localeCompare(b.game));
 const generated = new Date().toISOString();
+// Remember when a project moved up to Working, for the "Just became playable" row.
+{
+  const before = existsSync('data/projects.json') ? new Map(readJson('data/projects.json').projects.map((p) => [p.id, p])) : new Map();
+  for (const p of out) {
+    const was = before.get(p.id);
+    if (p.stage !== 'Working' || !was) continue;
+    if (was.stage === 'Beta' || was.stage === 'Early') p.playableSince = generated;
+    else if (was.playableSince) p.playableSince = was.playableSince;
+  }
+  console.log(`became playable since the last build: ${out.filter((p) => p.playableSince === generated).length}`);
+}
 for (const p of out) { if (!p.note && p.note2) p.note = p.note2; delete p.note2; }
 
 // ---------- output ----------
@@ -873,7 +897,7 @@ for (const p of out) { if (!p.note && p.note2) p.note = p.note2; delete p.note2;
 const SHARDS = 32;
 const shardOf = (id) => { let h = 5381; for (const ch of id) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0; return h % SHARDS; };
 const SLIM = ['id', 'game', 'console', 'project', 'url', 'homepage', 'docs', 'cover', 'coverFit', 'icon', 'kind', 'method', 'stage', 'stageGuess', 'os',
-  'version', 'released', 'releaseUrl', 'prerelease', 'lastCommit', 'stars', 'rankStars', 'ai', 'archived', 'superseded', 'games', 'aliases', 'note', 'mods', 'replaces', 'progress'];
+  'version', 'released', 'releaseUrl', 'prerelease', 'lastCommit', 'stars', 'rankStars', 'ai', 'archived', 'superseded', 'playableSince', 'games', 'aliases', 'note', 'mods', 'replaces', 'progress'];
 const empty = (v) => v == null || v === false || v === '' || (Array.isArray(v) && !v.length);
 const short = (t, n) => (t && t.length > n ? t.slice(0, t.lastIndexOf(' ', n) > n * 0.6 ? t.lastIndexOf(' ', n) : n) + '…' : t);
 const slim = out.map((p) => {
@@ -906,10 +930,4 @@ const n = (f) => out.filter(f).length;
 console.log(`${n((p) => p.mods.length)} projects with mod pages, ${n((p) => p.games)} multi-game projects, ${n((p) => !p.os.length)} with unknown OS`);
 console.log(`${out.length} projects: ${n((p) => p.version)} with a version, ${n((p) => p.versionFrom === 'tag')} from tags only, ${n((p) => p.repoState === 'blocked')} blocked, ${n((p) => p.repoState === 'missing')} missing, ${n((p) => p.homepage)} with a homepage`);
 
-// Cache-bust the page's own assets: Pages' CDN can otherwise serve a new index.html with old JS/CSS.
-let html = readFileSync('index.html', 'utf8');
-for (const f of ['assets/style.css', 'assets/app.js']) {
-  const v = createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 10);
-  html = html.replace(new RegExp(`${f.replace('.', '\\.')}(\\?v=[0-9a-f]+)?`, 'g'), `${f}?v=${v}`);
-}
-writeFileSync('index.html', html);
+stamp();

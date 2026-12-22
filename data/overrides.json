@@ -1,4 +1,11 @@
 {
   "_comment": "Per-project fixes keyed by id. Any field here replaces the seed list's value (homepage, docs, releaseRepo, url, stage, note...). Set \"hidden\": true to drop a row.",
-  "example-id": { "homepage": "https://example.com", "docs": "https://example.com/docs" }
+  "example-id": {
+    "homepage": "https://example.com",
+    "docs": "https://example.com/docs"
+  },
+  "adg-chenxiao07-kytyps5": {
+    "kind": "emulator",
+    "game": "KytyPS5"
+  }
 }

@@ -45,7 +45,7 @@ function ago(iso) {
 const stageLabel = (p) => (p.stageGuess && p.stage !== 'Source only' ? '~' : '') + p.stage;
 const isFresh = (p) => p.released && Date.now() - Date.parse(p.released) < 7 * DAY;
 
-const KINDS = [['port', 'Ports & recomps'], ['emulator', 'Emulators'], ['tool', 'Tools, launchers & mods'], ['software', 'Software & rebuilds']];
+const KINDS = [['port', 'Ports'], ['emulator', 'Emulators'], ['tool', 'Tools & mods'], ['software', 'Software']];
 // Followed projects live in this browser only: { id: release date you last saw }.
 const follows = (() => { try { return JSON.parse(localStorage.getItem('follows')) ?? {}; } catch { return {}; } })();
 const saveFollows = () => localStorage.setItem('follows', JSON.stringify(follows));
@@ -81,7 +81,7 @@ const OS_LIST = [
 ];
 const OS_SHORT = { Windows: 'WIN', Linux: 'LNX', macOS: 'MAC', Android: 'AND', iOS: 'iOS', Console: 'CON' };
 const state = { kind: 'port', maker: '', os: localStorage.getItem('os') ?? 'Windows', all: [], console: '', view: localStorage.getItem('view') || 'shelf', boardPage: 0, list: [], shown: 0 };
-const BOARD_ROWS = 7, BOARD_PAGES = 200, PAGE = 120, CHIPS_SHOWN = 14;
+const BOARD_ROWS = 3, BOARD_PAGES = 200, RAIL = 14, PAGE = 120, CHIPS_SHOWN = 14;
 
 /* ---------------- split-flap board ---------------- */
 const FLAP_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-';
@@ -96,14 +96,14 @@ function renderBoard() {
   const latest = all.slice(state.boardPage * BOARD_ROWS, (state.boardPage + 1) * BOARD_ROWS);
   const first = latest[0]?.released, last = latest.at(-1)?.released;
   const md = (iso) => new Date(iso).toLocaleString('en', { month: 'short', day: 'numeric' });
-  $('#b-page').textContent = first ? (md(first) === md(last) ? md(first) : `${md(last)} – ${md(first)}`) + ` · ${state.boardPage + 1}/${pages}` : '';
+  $('#b-page').textContent = first ? (md(first) === md(last) ? md(first) : `${md(last)} – ${md(first)}`) : '';
   $('#b-newer').disabled = state.boardPage === 0;
   $('#b-older').disabled = state.boardPage >= pages - 1;
   $('#board').innerHTML = latest.map((p) => {
     const d = new Date(p.released);
     const date = `${d.toLocaleString('en', { month: 'short' })} ${String(d.getDate()).padStart(2, '0')}`;
     return `<li><a class="board-row" href="#p=${esc(p.id)}" data-id="${esc(p.id)}" title="${esc(p.game)} — ${esc(p.project)}">
-      ${flap(p.games ? `${p.project} · ${p.games.length} games` : p.game.replace(/\s*\(.*$/, ''), 40)}${flap(p.version ?? '', 12, 'v')}${flap(date, 6)}${flap({ Unconfirmed: 'Unrated', 'Source only': 'Source' }[p.stage] ?? p.stage, 7, `s-${p.stage.replace(/\s+/g, '-')}`)}</a></li>`;
+      ${flap(p.games ? `${p.project} · ${p.games.length} games` : p.game.replace(/\s*\(.*$/, '').replace(/^The Legend of (?=Zelda)/, ''), 40)}${flap(p.version ?? '', 12, 'v')}${flap(date, 6)}${flap({ Unconfirmed: 'Unrated', 'Source only': 'Source' }[p.stage] ?? p.stage, 7, `s-${p.stage.replace(/\s+/g, '-')}`)}</a></li>`;
   }).join('');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // Every cell spins through random characters, then lands left-to-right, row by row.
@@ -117,26 +117,84 @@ function renderBoard() {
     });
   });
 }
-function tickClock() {
-  $('#clock').textContent = new Date().toLocaleString('en', { weekday: 'short', month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' }).toUpperCase();
+
+/* ---------------- one-line totals ---------------- */
+function renderCounters() {
+  const live = state.all.filter((p) => !DEAD.has(p.stage) && p.kind === 'port');
+  const n = (f) => `<b>${live.filter(f).length.toLocaleString('en')}</b>`;
+  $('#counters').innerHTML = `${n(() => true)} projects, ${n((p) => p.stage === 'Working' && !p.stageGuess)} rated playable, ${n(isFresh)} released this week.`;
 }
 
-/* ---------------- counters + chips ---------------- */
-function renderCounters() {
-  const live = state.all.filter((p) => !DEAD.has(p.stage));
-  const tiles = [
-    ['Projects', live.filter((p) => p.kind === 'port').length],
-    ['Emulators', live.filter((p) => p.kind === 'emulator').length],
-    ['Playable', live.filter((p) => p.stage === 'Working' && !p.stageGuess).length],
-    ['This week', state.all.filter(isFresh).length, 'hot'],
-  ];
-  $('#counters').innerHTML = tiles.map(([l, n, c]) => `<div><dt>${l}</dt><dd class="${c ?? ''}" data-n="${n}">0</dd></div>`).join('');
-  for (const dd of document.querySelectorAll('#counters dd')) {
-    const n = +dd.dataset.n, t0 = performance.now();
-    const step = (t) => { const k = Math.min(1, (t - t0) / 900); dd.textContent = Math.round(n * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
+/* ---------------- home rows ---------------- */
+const gameOf = (p) => fold(p.game.replace(/\s*\(.*$/, ''));
+// One entry per game, so four forks of the same port can't fill a row.
+function topGames(list, n, skip = new Set()) {
+  const out = [], seen = new Set(skip);
+  for (const p of list) {
+    const g = p.kind === 'port' && !p.games ? gameOf(p) : p.id;
+    if (seen.has(g)) continue;
+    seen.add(g); out.push(p);
+    if (out.length >= n) break;
   }
+  return out;
 }
+const NOT_CONSOLE = new Set(['Other', 'Mobile', ...MAKERS.Computers.consoles, 'Multi']);
+const TITLES = { port: 'Popular and playable', emulator: 'Popular emulators', tool: 'Popular tools', software: 'Popular software' };
+function renderHome() {
+  const home = $('#home');
+  home.hidden = state.kind === 'follow' || !!activeFilters().length || !!$('#q').value.trim();
+  $('#results-title').textContent = state.kind === 'follow' ? 'Following' : home.hidden ? 'Results' : 'Everything';
+  if (home.hidden) return;
+  const pool = state.all.filter((p) => inKindTab(p) && osOk(p) && !DEAD.has(p.stage) && !p.superseded).sort(SORTS.stars);
+  const ready = pool.filter((p) => p.stage === 'Working' && p.version);
+  // Console games first: that's what this site is for. Rebuilt PC games get a row of their own.
+  const popular = topGames(state.kind === 'port' ? ready.filter((p) => !NOT_CONSOLE.has(p.console) || p.games) : pool, RAIL);
+  const classics = state.kind === 'port' ? topGames(ready.filter((p) => groupOf(p) === 'Computers'), RAIL) : [];
+  const shown = new Set([...popular, ...classics].map((p) => (p.kind === 'port' && !p.games ? gameOf(p) : p.id)));
+  const fresh = topGames(pool.filter(isFresh), RAIL, shown);
+  const playable = topGames(pool.filter((p) => p.playableSince && Date.now() - Date.parse(p.playableSince) < 45 * DAY)
+    .sort((a, b) => b.playableSince.localeCompare(a.playableSince)), RAIL);
+  const rail = (id, title, sub, list, go) => {
+    const sec = $(id);
+    sec.hidden = list.length < 3;
+    if (sec.hidden) { sec.replaceChildren(); return; }
+    sec.innerHTML = `<div class="rail-head"><h2>${title}</h2><p>${sub}</p>${go ? `<button type="button" data-go="${go}">See all</button>` : ''}</div><ul class="rail" tabindex="0" aria-label="${title}"></ul>`;
+    $('.rail', sec).append(...list.map(card));
+  };
+  rail('#rail-popular', TITLES[state.kind], state.kind === 'port' ? 'The most-starred console games you can play right now' : 'By GitHub stars', popular, state.kind === 'port' ? 'stage=Working&sort=stars' : 'sort=stars');
+  rail('#rail-new', 'New this week', 'Biggest projects with a release in the last 7 days', fresh, 'age=7&sort=stars');
+  rail('#rail-pc', 'Rebuilt PC classics', 'Older PC games with modern engines', classics, 'maker=Computers&stage=Working&sort=stars');
+  rail('#rail-playable', 'Just became playable', 'Moved up to playable in the last few weeks', playable);
+}
+
+/* ---------------- filters: count, chips, clear ---------------- */
+function activeFilters() {
+  const f = [], sel = (id) => $(id).selectedOptions[0]?.textContent;
+  if (state.maker) f.push(['maker', state.maker]);
+  if (state.console) f.push(['console', state.console]);
+  if ($('#f-stage').value) f.push(['stage', sel('#f-stage')]);
+  if ($('#f-method').value) f.push(['method', sel('#f-method')]);
+  if ($('#f-age').value) f.push(['age', sel('#f-age')]);
+  if (!$('#f-live').checked) f.push(['live', 'Dead links shown']);
+  if ($('#f-old').checked) f.push(['old', 'Superseded shown']);
+  if ($('#f-noos').checked) f.push(['noos', 'Unknown system included']);
+  return f;
+}
+function dropFilter(k) {
+  if (k === 'maker') { state.maker = ''; state.console = ''; }
+  if (k === 'console') state.console = '';
+  if (k === 'stage' || k === 'method' || k === 'age') $(`#f-${k}`).value = '';
+  if (k === 'live') $('#f-live').checked = true;
+  if (k === 'old' || k === 'noos') $(`#f-${k}`).checked = false;
+}
+function renderActive() {
+  const f = activeFilters();
+  $('#filter-n').hidden = !f.length;
+  $('#filter-n').textContent = f.length;
+  $('#active').innerHTML = f.map(([k, label]) => `<button type="button" data-drop="${k}" title="Remove this filter">${esc(label)} <span aria-hidden="true">✕</span></button>`).join('') +
+    (f.length > 1 ? '<button type="button" class="clear" data-drop="*">Clear all</button>' : '');
+}
+
 // Kind tabs, OS buttons, maker tabs and (for the chosen maker) console chips. Counts are for
 // what the other filters already allow, so the numbers match what you'll see.
 const inKindTab = (p) => (state.kind === 'follow' ? isFollowed(p) : p.kind === state.kind);
@@ -152,7 +210,7 @@ function renderNav() {
     `<button type="button" data-kind="follow" class="follow-tab" aria-pressed="${state.kind === 'follow'}">★ Following<small>${followed.length}</small>${updates ? `<em>${updates} updated</em>` : ''}</button>`;
 
   const pool = state.all.filter((p) => inKindTab(p) && live(p));
-  $('#osbar').innerHTML = '<span class="osbar-label">Runs on</span>' + OS_LIST.map(([os, svg]) => {
+  $('#osbar').innerHTML = OS_LIST.map(([os, svg]) => {
     const n = pool.filter((p) => !os || (p.os ?? []).includes(os)).length;
     return `<button type="button" data-os="${os}" aria-pressed="${state.os === os}" title="${os === 'Linux' ? 'Native Linux builds; Windows builds may also run under Proton' : os === 'Console' ? 'Homebrew ports that run on a console, like a modded Switch, Vita or 3DS' : os || 'Any OS'}">${svg}<span>${os || 'Any'}</span><small>${n}</small></button>`;
   }).join('');
@@ -164,6 +222,7 @@ function renderNav() {
   $('#makers').innerHTML = `<button type="button" data-maker="" aria-pressed="${!state.maker}" style="--c:var(--amber)">${state.kind === 'software' ? 'All categories' : 'All systems'}<small>${inKind.length}</small></button>` +
     makers.map((m) => `<button type="button" data-maker="${esc(m)}" aria-pressed="${state.maker === m}" style="--c:${MAKERS[m]?.color ?? SOFT_COLORS[m] ?? '#9a9187'}">${esc(m)}<small>${makerCount.get(m)}</small></button>`).join('');
 
+  $('#makers-h').textContent = state.kind === 'software' ? 'Category' : 'Original system';
   if (!state.maker || state.kind === 'software') { $('#consoles').innerHTML = ''; return; }
   const counts = new Map();
   for (const p of inKind) if (groupOf(p) === state.maker) counts.set(p.console, (counts.get(p.console) ?? 0) + 1);
@@ -225,7 +284,15 @@ function card(p, i) {
   if (safeUrl(p.cover)) {
     if (p.coverFit === 'logo') art.classList.add('logo');
     if (p.coverFit === 'box') { art.classList.add('box'); art.style.setProperty('--bg', `url("${p.cover.replace(/"/g, '%22')}")`); }
-    img.addEventListener('load', () => img.classList.add('in'), { once: true });
+    img.addEventListener('load', () => {
+      const r = img.naturalWidth / img.naturalHeight;
+      if (!art.classList.contains('logo') && !art.classList.contains('box') && (r > 2.15 || r < 1.25)) {
+        art.classList.add('box');
+        art.style.setProperty('--bg', `url("${p.cover.replace(/"/g, '%22')}")`);
+      }
+      if (r > 1.9) art.classList.add('wide');
+      img.classList.add('in');
+    }, { once: true });
     img.addEventListener('error', () => { img.remove(); art.classList.remove('logo'); }, { once: true });
     img.src = p.cover;
   } else img.remove();
@@ -308,8 +375,8 @@ function render() {
   shelf.replaceChildren(...list.slice(0, state.shown).map(card));
   $('#more').hidden = state.shown >= list.length;
   $('#empty').hidden = list.length > 0;
-  $('#count').textContent = `${list.length} of ${state.all.length} on the shelf`;
-  renderNav();
+  $('#count').textContent = list.length.toLocaleString('en');
+  renderNav(); renderActive(); renderHome();
   for (const b of document.querySelectorAll('.view button')) b.setAttribute('aria-pressed', String(b.dataset.view === state.view));
   writeUrl();
 }
@@ -325,7 +392,7 @@ function readUrl() {
   $('#f-method').value = p.get('method') ?? '';
   $('#f-stage').value = p.get('stage') ?? '';
   $('#f-age').value = p.get('age') ?? '';
-  $('#sort').value = SORTS[p.get('sort')] ? p.get('sort') : 'released';
+  $('#sort').value = SORTS[p.get('sort')] ? p.get('sort') : 'stars';
   $('#f-live').checked = p.get('all') !== '1';
   $('#f-old').checked = p.get('old') === '1';
   $('#f-noos').checked = p.get('noos') === '1';
@@ -341,7 +408,7 @@ function writeUrl() {
   set('method', $('#f-method').value);
   set('stage', $('#f-stage').value);
   set('age', $('#f-age').value);
-  if ($('#sort').value !== 'released') p.set('sort', $('#sort').value);
+  if ($('#sort').value !== 'stars') p.set('sort', $('#sort').value);
   if (!$('#f-live').checked) p.set('all', '1');
   if ($('#f-old').checked) p.set('old', '1');
   if ($('#f-noos').checked) p.set('noos', '1');
@@ -360,7 +427,6 @@ async function main() {
   readUrl();
   renderCounters();
   renderBoard();
-  tickClock(); setInterval(tickClock, 30000);
 
   let t;
   $('#q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 140); });
@@ -373,6 +439,33 @@ async function main() {
     state.boardPage = 0;
     renderBoard();
     render();
+  });
+  $('#filter-btn').addEventListener('click', () => {
+    const open = $('#filters').hidden;
+    $('#filters').hidden = !open;
+    $('#filter-btn').setAttribute('aria-expanded', String(open));
+  });
+  $('#active').addEventListener('click', (e) => {
+    const k = e.target.closest('[data-drop]')?.dataset.drop;
+    if (!k) return;
+    for (const [f] of k === '*' ? activeFilters() : [[k]]) dropFilter(f);
+    render();
+  });
+  $('#clear-all').addEventListener('click', () => { $('#q').value = ''; for (const [f] of activeFilters()) dropFilter(f); render(); });
+  $('#home').addEventListener('click', (e) => {
+    const go = e.target.closest('[data-go]')?.dataset.go;
+    if (!go) return;
+    const q = new URLSearchParams(go);
+    if (q.has('maker')) state.maker = q.get('maker');
+    if (q.has('stage')) $('#f-stage').value = q.get('stage');
+    if (q.has('age')) $('#f-age').value = q.get('age');
+    $('#sort').value = q.get('sort') ?? 'stars';
+    render(); scrollTo({ top: 0 });
+  });
+  // "/" jumps to search from anywhere
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName) || $('#detail').open) return;
+    e.preventDefault(); $('#q').focus();
   });
   $('#consoles').addEventListener('click', (e) => {
     const b = e.target.closest('.chip');
@@ -399,15 +492,16 @@ async function main() {
     localStorage.setItem('view', state.view);
     render();
   });
-  $('#shelf').addEventListener('click', (e) => e.target.closest('.note')?.classList.toggle('open'));
+  const cards = $('main');
+  cards.addEventListener('click', (e) => e.target.closest('.note')?.classList.toggle('open'));
   // follow stars (registered first so a star click doesn't also open the details panel)
-  $('#shelf').addEventListener('click', (e) => {
+  cards.addEventListener('click', (e) => {
     const b = e.target.closest('.follow');
     if (!b) return;
     e.preventDefault(); e.stopImmediatePropagation();
     const p = state.all.find((x) => x.id === b.dataset.id);
     toggleFollow(p);
-    b.setAttribute('aria-pressed', String(isFollowed(p)));
+    for (const x of document.querySelectorAll(`.follow[data-id="${CSS.escape(p.id)}"]`)) x.setAttribute('aria-pressed', String(isFollowed(p)));
     b.closest('.case').classList.toggle('updated', hasUpdate(p));
     renderNav();
   });
@@ -423,11 +517,11 @@ async function main() {
     renderNav();
   });
   // details: card art and board rows carry #p=<id>
-  for (const root of [$('#shelf'), $('#board')]) root.addEventListener('click', (e) => {
-    const a = e.target.closest('[data-id]');
+  cards.addEventListener('click', (e) => {
+    const a = e.target.closest('.art[data-id], .title, .board-row, .moved[data-id]');
     if (!a || e.target.closest('.links') || e.ctrlKey || e.metaKey) return;
     e.preventDefault();
-    openDetail(a.dataset.id);
+    openDetail(a.dataset.id ?? a.closest('.case').dataset.id);
   });
   $('#detail-x').addEventListener('click', () => $('#detail').close());
   $('#detail').addEventListener('click', (e) => { if (e.target === $('#detail')) $('#detail').close(); });
