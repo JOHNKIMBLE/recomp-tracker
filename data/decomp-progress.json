@@ -27,6 +27,10 @@
   "pct": null,
   "checked": "2026-12-21T20:50:58.827Z"
  },
+ "github.com/2jet2set/jet2": {
+  "pct": null,
+  "checked": "2026-12-22T14:25:45.722Z"
+ },
  "github.com/2ship2harkinian/2ship2harkinian": {
   "pct": null,
   "checked": "2026-12-21T20:50:57.921Z"
@@ -110,6 +114,10 @@
  "github.com/akratch/n64-decomp-workbench": {
   "pct": null,
   "checked": "2026-12-21T21:18:53.011Z"
+ },
+ "github.com/alaxend0l/hwvx-sdl": {
+  "pct": null,
+  "checked": "2026-12-22T14:25:45.714Z"
  },
  "github.com/alexbatalov/fallout1-ce": {
   "pct": null,
@@ -230,6 +238,10 @@
  "github.com/bodbdearg/psydoom": {
   "pct": null,
   "checked": "2026-12-21T20:51:00.827Z"
+ },
+ "github.com/boraeskicioglu/sonic_advance2_nx": {
+  "pct": null,
+  "checked": "2026-12-22T14:25:45.716Z"
  },
  "github.com/brian-oblivion/lsddecomp": {
   "pct": 100,
@@ -730,6 +742,10 @@
  "github.com/gh0stblade/kain2": {
   "pct": null,
   "checked": "2026-12-21T20:51:00.959Z"
+ },
+ "github.com/ghurone/sonic-r-psp": {
+  "pct": null,
+  "checked": "2026-12-22T14:25:45.718Z"
  },
  "github.com/gibbo101/ra2-decomp": {
   "pct": null,
@@ -1970,6 +1986,10 @@
  "github.com/techprogabe/opencrossing-xbox": {
   "pct": null,
   "checked": "2026-12-21T20:50:59.269Z"
+ },
+ "github.com/telltaleatheist/mechcommander-re": {
+  "pct": null,
+  "checked": "2026-12-22T14:25:45.714Z"
  },
  "github.com/tgsm/pbg": {
   "pct": 29.49,
