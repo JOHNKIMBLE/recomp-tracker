@@ -869,6 +869,11 @@
   "page": "https://en.wikipedia.org/wiki/Breath_of_Fire_IV",
   "checked": "2026-12-21T17:00:50.386Z"
  },
+ "Breathless": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/9/9d/Breathless_game_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Breathless_(video_game)",
+  "checked": "2026-12-22T23:14:07.241Z"
+ },
  "Brute Force": {
   "img": "https://upload.wikimedia.org/wikipedia/en/d/d0/Brute_Force_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Brute_Force_(video_game)",
@@ -908,6 +913,11 @@
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Burnout_Crash%21_logo_official_%28SGDB_14092%29.png/960px-Burnout_Crash%21_logo_official_%28SGDB_14092%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
   "page": "https://en.wikipedia.org/wiki/Burnout_Crash!",
   "checked": "2026-12-21T17:00:52.996Z"
+ },
+ "Burnout Paradise: The Ultimate Box": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/a/ab/Burnout_Paradise_Boxart_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Burnout_Paradise",
+  "checked": "2026-12-22T23:14:07.241Z"
  },
  "Burnout Revenge": {
   "img": "https://upload.wikimedia.org/wikipedia/en/c/cb/Revenge_boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -1559,6 +1569,11 @@
   "page": "https://en.wikipedia.org/wiki/Dead_Island%3A_Riptide",
   "checked": "2026-12-21T17:55:06.721Z"
  },
+ "Dead Nation": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/b/b0/Dead_Nation_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Dead_Nation",
+  "checked": "2026-12-22T23:14:07.241Z"
+ },
  "Dead Rising 2: Case West": {
   "img": "https://upload.wikimedia.org/wikipedia/en/7/77/Dead_Rising_2_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Dead_Rising_2",
@@ -1638,6 +1653,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/4/41/Deadpool_video_game_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Deadpool_(video_game)",
   "checked": "2026-12-21T17:00:45.110Z"
+ },
+ "Deception IV: The Nightmare Princess": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/7/72/Deception_IV_Japanese_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Deception_IV%3A_Blood_Ties",
+  "checked": "2026-12-22T23:14:07.241Z"
  },
  "Deep Fear": {
   "img": "https://upload.wikimedia.org/wikipedia/en/d/db/Deep_Fear_EUR.PNG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -2438,6 +2458,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/8/8d/FamicomDetective_FCD.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Famicom_Detective_Club",
   "checked": "2026-12-22T18:35:48.422Z"
+ },
+ "FantaVision": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/6/65/Fantavisionbox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Fantavision_(video_game)",
+  "checked": "2026-12-22T23:14:07.241Z"
  },
  "Far Cry 2": {
   "img": "https://upload.wikimedia.org/wikipedia/en/9/97/Far_Cry_2_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -3633,6 +3658,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/f/fc/Kessen_II_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Kessen_II",
   "checked": "2026-12-21T17:54:18.469Z"
+ },
+ "Kessen": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/2/23/Kessen_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Kessen",
+  "checked": "2026-12-22T23:14:07.241Z"
  },
  "Kether": {
   "img": "https://upload.wikimedia.org/wikipedia/en/7/71/Kether_%28video_game%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -6009,6 +6039,11 @@
   "page": "https://en.wikipedia.org/wiki/Resistance%3A_Fall_of_Man",
   "checked": "2026-12-21T16:54:01.068Z"
  },
+ "Resogun": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-22T23:14:07.241Z"
+ },
  "Revelations: Persona": {
   "img": "https://upload.wikimedia.org/wikipedia/en/0/04/Revelations_Persona_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Persona_(video_game)",
@@ -7509,6 +7544,11 @@
   "page": "https://en.wikipedia.org/wiki/Super_Stardust_HD",
   "checked": "2026-12-21T17:00:52.996Z"
  },
+ "Super Stardust Ultra VR": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/4/4a/Psn_super_stardust_hd_icon.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Super_Stardust_HD",
+  "checked": "2026-12-22T23:14:07.241Z"
+ },
  "Super Street Fighter II X": {
   "img": "https://upload.wikimedia.org/wikipedia/en/2/29/Super_Street_Fighter_II_Turbo_%28flyer%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Super_Street_Fighter_II_Turbo",
@@ -7759,6 +7799,11 @@
   "page": "https://en.wikipedia.org/wiki/Tenchu%3A_Wrath_of_Heaven",
   "checked": "2026-12-21T17:00:47.777Z"
  },
+ "Tenchu: Shadow Assassins": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/9/94/Tenchu_Shadow_Assassins.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Tenchu%3A_Shadow_Assassins",
+  "checked": "2026-12-22T23:14:07.241Z"
+ },
  "Tenchu: Stealth Assassins": {
   "img": "https://upload.wikimedia.org/wikipedia/en/6/6f/Tenchu_Stealth_Assassins.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Tenchu%3A_Stealth_Assassins",
@@ -7898,6 +7943,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/f/f6/The_House_of_the_Dead_Overkill_USA.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/The_House_of_the_Dead%3A_Overkill",
   "checked": "2026-12-21T17:01:07.719Z"
+ },
+ "The House of the Dead: Scarlet Dawn": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/0/02/House_of_the_Dead_Scarlet_Dawn_cover.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/House_of_the_Dead%3A_Scarlet_Dawn",
+  "checked": "2026-12-22T23:14:07.241Z"
  },
  "The Incredible Crash Dummies": {
   "img": "https://upload.wikimedia.org/wikipedia/en/0/0d/The_Incredible_Crash_Dummies_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
