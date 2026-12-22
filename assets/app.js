@@ -81,7 +81,7 @@ const OS_LIST = [
 ];
 const OS_SHORT = { Windows: 'WIN', Linux: 'LNX', macOS: 'MAC', Android: 'AND', iOS: 'iOS', Console: 'CON' };
 const state = { kind: 'port', maker: '', os: localStorage.getItem('os') ?? 'Windows', all: [], console: '', view: localStorage.getItem('view') || 'shelf', boardPage: 0, list: [], shown: 0 };
-const BOARD_ROWS = 3, BOARD_PAGES = 200, RAIL = 14, PAGE = 120, CHIPS_SHOWN = 14;
+const BOARD_ROWS = matchMedia('(max-width: 760px)').matches ? 5 : 7, BOARD_PAGES = 200, RAIL = 24, PAGE = 120, CHIPS_SHOWN = 14;
 
 /* ---------------- split-flap board ---------------- */
 const FLAP_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-';
@@ -89,7 +89,9 @@ function flap(text, len, cls = '') {
   const t = text.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').padEnd(len).slice(0, len);
   return `<span class="flap ${cls}">${[...t].map((ch) => `<i data-ch="${esc(ch)}">${esc(ch)}</i>`).join('')}</span>`;
 }
-function renderBoard() {
+// `turned`: the visitor pressed a page button, which always plays the flip. Otherwise it's skipped for
+// people whose system asks for less motion (on Windows: Animation effects off).
+function renderBoard(turned = false) {
   const all = state.all.filter((p) => p.released && !DEAD.has(p.stage) && !p.superseded && inKindTab(p) && osOk(p)).sort((a, b) => b.released.localeCompare(a.released)).slice(0, BOARD_ROWS * BOARD_PAGES);
   const pages = Math.ceil(all.length / BOARD_ROWS);
   state.boardPage = Math.max(0, Math.min(state.boardPage, pages - 1));
@@ -105,7 +107,7 @@ function renderBoard() {
     return `<li><a class="board-row" href="#p=${esc(p.id)}" data-id="${esc(p.id)}" title="${esc(p.game)} — ${esc(p.project)}">
       ${flap(p.games ? `${p.project} · ${p.games.length} games` : p.game.replace(/\s*\(.*$/, '').replace(/^The Legend of (?=Zelda)/, ''), 40)}${flap(p.version ?? '', 12, 'v')}${flap(date, 6)}${flap({ Unconfirmed: 'Unrated', 'Source only': 'Source' }[p.stage] ?? p.stage, 7, `s-${p.stage.replace(/\s+/g, '-')}`)}</a></li>`;
   }).join('');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!turned && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // Every cell spins through random characters, then lands left-to-right, row by row.
   [...document.querySelectorAll('#board .board-row')].forEach((row, r) => {
     [...row.querySelectorAll('i')].forEach((cell, c) => {
@@ -126,12 +128,11 @@ function renderCounters() {
 }
 
 /* ---------------- home rows ---------------- */
-const gameOf = (p) => fold(p.game.replace(/\s*\(.*$/, ''));
 // One entry per game, so four forks of the same port can't fill a row.
 function topGames(list, n, skip = new Set()) {
   const out = [], seen = new Set(skip);
   for (const p of list) {
-    const g = p.kind === 'port' && !p.games ? gameOf(p) : p.id;
+    const g = p.g ?? p.id;
     if (seen.has(g)) continue;
     seen.add(g); out.push(p);
     if (out.length >= n) break;
@@ -139,19 +140,23 @@ function topGames(list, n, skip = new Set()) {
   return out;
 }
 const NOT_CONSOLE = new Set(['Other', 'Mobile', ...MAKERS.Computers.consoles, 'Multi']);
-const TITLES = { port: 'Popular and playable', emulator: 'Popular emulators', tool: 'Popular tools', software: 'Popular software' };
+const TITLES = { port: 'Popular and new', emulator: 'Popular emulators', tool: 'Popular tools', software: 'Popular software' };
 function renderHome() {
   const home = $('#home');
   home.hidden = state.kind === 'follow' || !!activeFilters().length || !!$('#q').value.trim();
   $('#results-title').textContent = state.kind === 'follow' ? 'Following' : home.hidden ? 'Results' : 'Everything';
+  $('#board-sec').hidden = state.kind === 'follow' || !!$('#q').value.trim();
   if (home.hidden) return;
   const pool = state.all.filter((p) => inKindTab(p) && osOk(p) && !DEAD.has(p.stage) && !p.superseded).sort(SORTS.stars);
   const ready = pool.filter((p) => p.stage === 'Working' && p.version);
   // Console games first: that's what this site is for. Rebuilt PC games get a row of their own.
   const popular = topGames(state.kind === 'port' ? ready.filter((p) => !NOT_CONSOLE.has(p.console) || p.games) : pool, RAIL);
   const classics = state.kind === 'port' ? topGames(ready.filter((p) => groupOf(p) === 'Computers'), RAIL) : [];
-  const shown = new Set([...popular, ...classics].map((p) => (p.kind === 'port' && !p.games ? gameOf(p) : p.id)));
-  const fresh = topGames(pool.filter(isFresh), RAIL, shown);
+  // One row for both: the big playable games and this week's big releases take turns.
+  const taken = new Set(popular.slice(0, RAIL / 2).map((p) => p.g ?? p.id));
+  const fresh = topGames(pool.filter(isFresh), RAIL / 2, taken);
+  const mixed = popular.slice(0, RAIL / 2).flatMap((p, i) => [p, fresh[i]]).filter(Boolean);
+  mixed.push(...fresh.slice(popular.length));
   const playable = topGames(pool.filter((p) => p.playableSince && Date.now() - Date.parse(p.playableSince) < 45 * DAY)
     .sort((a, b) => b.playableSince.localeCompare(a.playableSince)), RAIL);
   const rail = (id, title, sub, list, go) => {
@@ -161,8 +166,7 @@ function renderHome() {
     sec.innerHTML = `<div class="rail-head"><h2>${title}</h2><p>${sub}</p>${go ? `<button type="button" data-go="${go}">See all</button>` : ''}</div><ul class="rail" tabindex="0" aria-label="${title}"></ul>`;
     $('.rail', sec).append(...list.map(card));
   };
-  rail('#rail-popular', TITLES[state.kind], state.kind === 'port' ? 'The most-starred console games you can play right now' : 'By GitHub stars', popular, state.kind === 'port' ? 'stage=Working&sort=stars' : 'sort=stars');
-  rail('#rail-new', 'New this week', 'Biggest projects with a release in the last 7 days', fresh, 'age=7&sort=stars');
+  rail('#rail-popular', TITLES[state.kind], state.kind === 'port' ? 'The biggest games you can play now, and this week’s biggest releases' : 'The most-starred, and this week’s biggest releases', mixed, 'all');
   rail('#rail-pc', 'Rebuilt PC classics', 'Older PC games with modern engines', classics, 'maker=Computers&stage=Working&sort=stars');
   rail('#rail-playable', 'Just became playable', 'Moved up to playable in the last few weeks', playable);
 }
@@ -328,6 +332,11 @@ function card(p, i) {
     g.innerHTML = `<b>${p.games.length} games:</b> ${esc(p.games.join(', '))}`;
     $('.gen-title', el).textContent = `${p.project} · ${p.games.length} games`;
   }
+  const ways = p.g ? state.games[p.g]?.[1] ?? 0 : 0;
+  if (ways > 1) {
+    $('.links', el).insertAdjacentHTML('beforebegin', `<a class="ways" href="game/${esc(p.g)}/">${p.best ? '<b>Best pick</b> of ' : 'Compare all '}${ways} ways to play</a>`);
+  }
+  if (p.facts?.length) $('.meta', el).insertAdjacentHTML('beforebegin', `<p class="facts">${p.facts.slice(0, 3).map((f) => `<span>${esc(f)}</span>`).join('')}${p.facts.length > 3 ? `<span title="${esc(p.facts.slice(3).join(', '))}">+${p.facts.length - 3}</span>` : ''}</p>`);
   $('.os', el).innerHTML = (p.os ?? []).map((o) => `<i class="${o === state.os ? 'on' : ''}" title="${o}">${OS_SHORT[o]}</i>`).join('');
   const note = $('.note', el);
   if (p.note) { note.textContent = p.note; note.title = 'Click to expand'; } else note.remove();
@@ -366,8 +375,22 @@ const SORTS = {
   stage: (a, b) => STAGE_ORDER.indexOf(a.stage) - STAGE_ORDER.indexOf(b.stage) || (b.released ?? '').localeCompare(a.released ?? ''),
 };
 
+// One card per game: each game sits where its first match lands in the sort, and shows the best project
+// for it among the matches (or the newest one, when sorting by release).
+const grouping = () => $('#f-group').checked && state.kind === 'port';
+function oneEach(list) {
+  const byGame = new Map();
+  for (const p of list) { const k = p.g ?? p.id; if (!byGame.has(k)) byGame.set(k, []); byGame.get(k).push(p); }
+  if ($('#sort').value === 'released') return [...byGame.values()].map((l) => l[0]);
+  return [...byGame.values()].map((l) => l.reduce((a, b) => ((b.score ?? 0) > (a.score ?? 0) ? b : a)));
+}
 function render() {
-  const list = filtered().sort((a, b) => SORTS[$('#sort').value](a, b) || a.game.localeCompare(b.game));
+  // While searching, projects with the words in their own title or name come before passing mentions.
+  const words = fold($('#q').value).split(' ').filter(Boolean);
+  const named = (p) => +words.every((w) => p._name.includes(w));
+  let list = filtered().sort((a, b) => (words.length ? named(b) - named(a) : 0) || SORTS[$('#sort').value](a, b) || a.game.localeCompare(b.game));
+  const matches = list.length;
+  if (grouping()) list = oneEach(list);
   const shelf = $('#shelf');
   shelf.className = `shelf ${state.view === 'list' ? 'list' : ''}`;
   state.list = list;
@@ -375,7 +398,7 @@ function render() {
   shelf.replaceChildren(...list.slice(0, state.shown).map(card));
   $('#more').hidden = state.shown >= list.length;
   $('#empty').hidden = list.length > 0;
-  $('#count').textContent = list.length.toLocaleString('en');
+  $('#count').textContent = grouping() ? `${list.length.toLocaleString('en')} games, ${matches.toLocaleString('en')} projects` : list.length.toLocaleString('en');
   renderNav(); renderActive(); renderHome();
   for (const b of document.querySelectorAll('.view button')) b.setAttribute('aria-pressed', String(b.dataset.view === state.view));
   writeUrl();
@@ -396,6 +419,7 @@ function readUrl() {
   $('#f-live').checked = p.get('all') !== '1';
   $('#f-old').checked = p.get('old') === '1';
   $('#f-noos').checked = p.get('noos') === '1';
+  $('#f-group').checked = p.get('each') !== '1';
 }
 function writeUrl() {
   const p = new URLSearchParams();
@@ -412,12 +436,14 @@ function writeUrl() {
   if (!$('#f-live').checked) p.set('all', '1');
   if ($('#f-old').checked) p.set('old', '1');
   if ($('#f-noos').checked) p.set('noos', '1');
+  if (!$('#f-group').checked) p.set('each', '1');
   history.replaceState(null, '', p.toString() ? `#${p}` : location.pathname + location.search);
 }
 
 async function main() {
   const data = await (await fetch('data/index.json', { cache: 'no-cache' })).json();
-  state.all = data.projects.map((p) => ({ ...p, _search: ` ${fold([p.game, p.project, p.console, p.method, p.note, p.version, sourceOf(p), ...(p.games ?? []), ...(p.replaces ?? [])].join(' '))} ` }));
+  state.games = data.games ?? {};
+  state.all = data.projects.map((p) => ({ ...p, _name: ` ${fold(`${p.game} ${p.project}`)} `, _search: ` ${fold([p.game, p.project, p.console, p.method, p.note, p.version, sourceOf(p), ...(p.games ?? []), ...(p.replaces ?? [])].join(' '))} ` }));
   const uniq = (k) => [...new Set(state.all.map((p) => p[k]))];
   for (const m of uniq('method').sort()) $('#f-method').append(new Option(m, m));
   for (const s of STAGE_ORDER.filter((s) => uniq('stage').includes(s))) $('#f-stage').append(new Option(s, s));
@@ -430,7 +456,7 @@ async function main() {
 
   let t;
   $('#q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 140); });
-  for (const id of ['#f-method', '#f-stage', '#f-age', '#f-live', '#f-old', '#f-noos', '#sort']) $(id).addEventListener('change', render);
+  for (const id of ['#f-method', '#f-stage', '#f-age', '#f-live', '#f-old', '#f-noos', '#f-group', '#sort']) $(id).addEventListener('change', render);
   $('#osbar').addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -455,6 +481,7 @@ async function main() {
   $('#home').addEventListener('click', (e) => {
     const go = e.target.closest('[data-go]')?.dataset.go;
     if (!go) return;
+    if (go === 'all') { $('#sort').value = 'stars'; render(); $('#results').scrollIntoView(); return; }
     const q = new URLSearchParams(go);
     if (q.has('maker')) state.maker = q.get('maker');
     if (q.has('stage')) $('#f-stage').value = q.get('stage');
@@ -519,15 +546,15 @@ async function main() {
   // details: card art and board rows carry #p=<id>
   cards.addEventListener('click', (e) => {
     const a = e.target.closest('.art[data-id], .title, .board-row, .moved[data-id]');
-    if (!a || e.target.closest('.links') || e.ctrlKey || e.metaKey) return;
+    if (!a || e.target.closest('.links, .ways') || e.ctrlKey || e.metaKey) return;
     e.preventDefault();
     openDetail(a.dataset.id ?? a.closest('.case').dataset.id);
   });
   $('#detail-x').addEventListener('click', () => $('#detail').close());
   $('#detail').addEventListener('click', (e) => { if (e.target === $('#detail')) $('#detail').close(); });
   $('#detail').addEventListener('close', () => { if (location.hash.startsWith('#p=')) history.replaceState(null, '', location.pathname + location.search); writeUrl(); });
-  $('#b-newer').addEventListener('click', () => { state.boardPage--; renderBoard(); });
-  $('#b-older').addEventListener('click', () => { state.boardPage++; renderBoard(); });
+  $('#b-newer').addEventListener('click', () => { state.boardPage--; renderBoard(true); });
+  $('#b-older').addEventListener('click', () => { state.boardPage++; renderBoard(true); });
   // load more cards as the sentinel scrolls into view
   new IntersectionObserver((ents) => {
     if (!ents[0].isIntersecting || state.shown >= state.list.length) return;
@@ -672,6 +699,33 @@ function showScrape(fallback) {
     .catch(() => {});
 }
 
+// The game this project is for: whether it's the best way to play it, and the page comparing them all.
+function gameLine(p) {
+  const [title, ways] = (p.g && state.games[p.g]) || [];
+  if (!title) return '';
+  const url = `game/${esc(p.g)}/`;
+  if (ways < 2) return `<p class="d-game"><a href="${url}">${esc(title)} page</a></p>`;
+  return `<p class="d-game">${p.best ? `<b>Best pick for ${esc(title)}.</b> ${esc(p.bestWhy ?? '')} ` : ''}<a href="${url}">Compare all ${ways} ways to play</a></p>`;
+}
+// Where each fact came from, and a way to correct it.
+function sourcesHtml(p) {
+  const via = SOURCE_NAMES[p.source] ?? 'RecompShelf', from = p.from ?? {};
+  const gh = /github\.com/.test(p.url ?? '');
+  const rows = [
+    ['Listed by', via],
+    ['Game name', from.game ?? via],
+    ['Status', p.stageGuess ? `estimated by RecompShelf: ${p.stageGuess}` : DEAD.has(p.stage) ? 'the repo no longer opens' : via],
+    ['Version and date', p.version ? (p.versionFrom === 'tag' ? 'newest git tag, there is no release' : `latest release on ${gh ? 'GitHub' : 'the project’s own site'}`) : 'no release or tag found'],
+    ['Runs on', p.os?.length ? (from.os === 'list' ? via : from.os ?? via) : 'not stated anywhere we looked'],
+    p.facts?.length && ['Feature tags', 'README, picked out automatically'],
+    needsLine(p) && ['What you need', p.needs ? (p.rcpPage ? 'Recompendium' : via) : 'assumed from the original system'],
+    p.coverFit === 'box' && ['Picture', 'box art from Wikipedia'],
+  ].filter(Boolean);
+  const title = `Mistake: ${p.project}`, body = `Project: ${p.project} (${p.game})\nPage: https://johnkimble.github.io/recomp-tracker/#p=${p.id}\nRepo: ${p.url ?? ''}\n\nWhat's wrong, and what should it say?\n\n`;
+  return `<details class="d-from"><summary>Where this information comes from</summary><dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></details>
+      <p class="d-src"><a href="https://github.com/JOHNKIMBLE/recomp-tracker/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}" target="_blank" rel="noopener">Report a mistake</a> <a href="#p=${esc(p.id)}">Link to this project</a></p>`;
+}
+
 async function openDetail(id) {
   const p = state.all.find((x) => x.id === id || x.aliases?.includes(id));
   if (!p) return;
@@ -688,12 +742,14 @@ async function openDetail(id) {
   $('#detail-body').innerHTML = `
     ${hero}
     <div class="d-main" style="--c:${color}">
-      <div class="d-tags"><button type="button" class="d-follow" data-id="${esc(p.id)}" aria-pressed="${isFollowed(p)}">${isFollowed(p) ? '★ Following' : '☆ Follow'}</button><span class="d-console">${esc(sourceOf(p))}</span><span>${esc(p.method)}</span><span class="pill st-${esc(p.stage.replace(/\s+/g, '-'))}"><span class="led"></span>${esc(p.stage)}</span>${p.ai ? '<span class="ai">AI-assisted</span>' : ''}${p.archived ? '<span>archived</span>' : ''}${p.abandoned ? '<span>abandoned</span>' : ''}${p.inLauncher ? '<span class="rl" title="Installable from RecompLauncher">in RecompLauncher</span>' : ''}</div>
+      <div class="d-tags"><button type="button" class="d-follow" data-id="${esc(p.id)}" aria-pressed="${isFollowed(p)}">${isFollowed(p) ? '★ Following' : '☆ Follow'}</button><span class="d-console">${esc(sourceOf(p))}</span><span>${esc(p.method)}</span><span class="pill st-${esc(p.stage.replace(/\s+/g, '-'))}"><span class="led"></span>${esc(stageLabel(p))}</span>${p.ai ? '<span class="ai">AI-assisted</span>' : ''}${p.archived ? '<span>archived</span>' : ''}${p.abandoned ? '<span>abandoned</span>' : ''}${p.inLauncher ? '<span class="rl" title="Installable from RecompLauncher">in RecompLauncher</span>' : ''}</div>
       ${supersededBanner(p)}
       <h2>${esc(p.game)}</h2>
       <p class="d-proj">${safeUrl(p.icon) ? `<img src="${esc(p.icon)}" alt="" referrerpolicy="no-referrer">` : ''}${esc(p.project)}${p.url ? ` <span>· ${esc(host(p.url))}</span>` : ''}</p>
+      ${gameLine(p)}
       ${p.note ? `<p class="d-note">${esc(p.note)}</p>` : ''}
-      ${needsLine(p) ? `<div class="d-needs"><b>What you need</b><p>${esc(needsLine(p))}</p></div>` : ''}
+      ${p.facts?.length ? `<p class="facts" title="Mentioned in the project’s README">${p.facts.map((f) => `<span>${esc(f)}</span>`).join('')}</p>` : ''}
+      ${needsLine(p) ? `<div class="d-needs"><b>What you need</b><p>${esc(needsLine(p))}</p>${p.copies?.length ? `<p class="d-copies">Game versions named in the README: <span class="mono">${p.copies.map(esc).join(', ')}</span></p>` : ''}</div>` : ''}
       ${p.games?.length ? `<h3>${p.games.length} games in this project</h3><ul class="d-games">${p.games.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>` : ''}
       <dl class="d-facts">
         ${row('Latest', p.version ? `<span class="mono">${esc(p.version)}</span>${p.prerelease ? ' <small>(pre-release)</small>' : ''}${p.versionFrom === 'tag' ? ' <small>(git tag)</small>' : ''}` : 'no release yet')}
@@ -732,7 +788,7 @@ async function openDetail(id) {
         ${p.kind === 'port' ? link(`https://www.reddit.com/search/?q=${encodeURIComponent(`"${p.project}"`)}`, 'Reddit threads', 'web') : ''}
         ${/github\.com\/[^/]+/.test(p.url ?? '') ? link(p.url.match(/https:\/\/github\.com\/[^/]+/)[0], `More by ${p.url.split('/')[3]}`, 'github') : ''}
       </div>
-      <p class="d-src">Listed via ${SOURCE_NAMES[p.source] ?? 'RecompShelf'} · <a href="#p=${esc(p.id)}">link to this</a></p>
+      ${sourcesHtml(p)}
     </div>`;
   history.replaceState(null, '', `#p=${encodeURIComponent(p.id)}`);
   $('.more-notes')?.addEventListener('click', (e) => { $('.d-relnotes').classList.add('open'); e.target.remove(); });

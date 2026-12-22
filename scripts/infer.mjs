@@ -112,3 +112,57 @@ export function osFromReadme(readme) {
     .replace(/[^.\n]*\b(?:no|not|isn'?t|un)[- ]?(?:\w+ ){0,3}(?:support(?:ed)?|available|tested)\b[^.\n]*/gi, ' ');
   return README_OS.filter(([, re]) => re.test(text)).map(([os]) => os);
 }
+
+// ---------- facts a README states: features, and the exact copy of the game it needs ----------
+// Line by line, and only when the line isn't saying the opposite ("no controller support yet").
+const NOT_YET = /\b(no|not|non|isn[’']?t|aren[’']?t|doesn[’']?t|don[’']?t|won[’']?t|can[’']?t|cannot|without|lacks?|missing|broken|planned|plan to|todo|to-do|wip|coming soon|roadmap|future|eventually|unsupported|untested|disabled|never|unimplemented|instead of|yet to|not yet)\b|\[ \]|❌|🚧|⏳|✗|✘/i;
+const FEATURES = [
+  ['Controller', /\b(controllers?|gamepads?|dualsense|dualshock|xinput|joystick)\b[^.|]{0,50}\b(support|supported|works?|working|rumble|remap|bind)|\b(supports?|full|native|sdl)\b[^.|]{0,30}\b(controllers?|gamepads?)\b/i],
+  ['Ultrawide', /\bultra-?wide\b|\b(21|32):9\b/i],
+  ['Widescreen', /\bwide-?screen\b|\b16:9\b/i],
+  ['High frame rate', /\b(120|144|165|240)\+? ?fps\b|\b(high|higher|unlocked|uncapped|unlimited|arbitrary|any)[- ](frame ?-?rates?|fps|refresh)\b|\b(frame ?-?rate|fps) (unlock|interpolation)|\bframe interpolation\b/i],
+  ['60 FPS', /\b60 ?(fps|hz|frames)\b/i],
+  ['4K', /\b4k\b(?! ?(b|kb|block|page|align))|\b2160p\b/i],
+  ['Mod support', /\bmod(ding)?[- ](support|loader|loading|menu|manager|api|sdk)\b|\b(supports?|loads?|install(s|ing)?) (\w+ )?mods\b/i],
+  ['HD textures', /\b(hd|custom|replacement|high-?res\w*) textures?\b|\btexture (packs?|replacement)\b/i],
+  ['Online play', /\bnetplay\b|\bonline (multi-?player|co-?op|play|matches|lobb\w+)\b|\brollback\b/i],
+  ['Ray tracing', /\b(ray|path)[- ]?trac(ing|ed)\b/i],
+  ['Steam Deck', /\bsteam ?deck\b/i],
+  ['Touch controls', /\btouch(screen)? controls?\b/i],
+];
+export function readmeFacts(text) {
+  const facts = new Set();
+  let code = false;
+  for (const raw of String(text ?? '').slice(0, 60000).split(/\r?\n/)) {
+    if (/^\s*(```|~~~)/.test(raw)) { code = !code; continue; }
+    if (code) continue;
+    const line = raw.replace(/<[^>]+>|!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/\]\([^)]*\)/g, ']');
+    // judge each sentence or table cell by itself
+    for (const part of line.split(/(?<=[.;!?])\s+|\|/)) {
+      if (part.length < 4 || part.length > 400 || NOT_YET.test(part)) continue;
+      for (const [name, re] of FEATURES) if (!facts.has(name) && re.test(part)) facts.add(name);
+    }
+  }
+  if (facts.has('Ultrawide')) facts.delete('Widescreen');
+  if (facts.has('High frame rate')) facts.delete('60 FPS');
+  return FEATURES.map(([n]) => n).filter((n) => facts.has(n));
+}
+
+// Disc and title ids printed on the game (SLUS-20152, CUSA00900, GALE01), with the region they stand for.
+const REGION = { U: 'US', E: 'Europe', P: 'Japan', J: 'Japan', A: 'Asia', H: 'Asia', K: 'Korea' };
+export function gameCopies(text, consoleName) {
+  const src = String(text ?? '').slice(0, 30000), out = new Map();
+  const add = (id, region) => { if (!out.has(id)) out.set(id, region ? `${id} (${region})` : id); };
+  if (/^(PS1|PS2|PSP|PS3|Vita|PS4|PS5)/.test(consoleName)) {
+    for (const m of src.matchAll(/\b(S[CL])([UEPK])([SMN])[-_ ]?(\d{3})\.?(\d{2})\b/g)) if (/PS1|PS2/.test(consoleName)) add(`${m[1]}${m[2]}${m[3]}-${m[4]}${m[5]}`, REGION[m[2]]);
+    for (const m of src.matchAll(/\b(U)([CL])([UEJA])([SMX])[-_ ]?(\d{5})\b/g)) if (/PSP/.test(consoleName)) add(`${m[1]}${m[2]}${m[3]}${m[4]}-${m[5]}`, REGION[m[3]]);
+    for (const m of src.matchAll(/\b(B[CL]|NP)([UEJAHK])([SMABCDJ])[-_ ]?(\d{5})\b/g)) if (/PS3/.test(consoleName)) add(`${m[1]}${m[2]}${m[3]}-${m[4]}`, REGION[m[2]]);
+    for (const m of src.matchAll(/\b(CUSA|PPSA)[-_ ]?(\d{5})\b/g)) if (/PS4|PS5/.test(consoleName)) add(`${m[1]}${m[2]}`);
+    for (const m of src.matchAll(/\b(PCS)([ABEFGH])[-_ ]?(\d{5})\b/g)) if (/Vita/.test(consoleName)) add(`${m[1]}${m[2]}${m[3]}`);
+  }
+  if (/GameCube|Wii/.test(consoleName)) for (const m of src.matchAll(/\b([GRS][A-Z0-9]{2})([EPJK])(\d{2})\b/g)) if (/[A-Z]/.test(m[1].slice(1))) add(m[0], { E: 'US', P: 'Europe', J: 'Japan', K: 'Korea' }[m[2]]);
+  // Other games' ids turn up too ("tested with GALE01"): GameCube and Wii ids have to agree on the game.
+  if (/GameCube|Wii/.test(consoleName) && new Set([...out.keys()].map((k) => k.slice(1, 3))).size > 1) return [];
+  // A long list means a compatibility table, not "you need this one".
+  return out.size && out.size <= 4 ? [...out.values()] : [];
+}

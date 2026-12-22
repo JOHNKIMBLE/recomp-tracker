@@ -84,6 +84,11 @@
   "page": null,
   "checked": "2026-12-21T17:55:03.987Z"
  },
+ "A Nightmare on Elm Street": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/3/30/A_Nightmare_on_Elm_Street_NES_box_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/A_Nightmare_on_Elm_Street_(video_game)",
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
  "A2 Racer II": {
   "img": null,
   "page": null,
@@ -469,6 +474,11 @@
   "page": "https://en.wikipedia.org/wiki/Ballance_(video_game)",
   "checked": "2026-12-21T17:01:15.468Z"
  },
+ "Band Hero": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/b/b5/Band_Hero.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Band_Hero",
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
  "Banjo-Kazooie": {
   "img": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Banjo_Kazooie_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Banjo-Kazooie",
@@ -503,6 +513,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/0/00/Batman_Arkham_City_Game_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Batman%3A_Arkham_City",
   "checked": "2026-12-21T16:54:01.821Z"
+ },
+ "Batman: Arkham Origins": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/4/4d/Batman-Arkham-Origins-Box-Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Batman%3A_Arkham_Origins",
+  "checked": "2026-12-22T18:35:48.422Z"
  },
  "Battle Arena Toshinden": {
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/BattleArenaToshinden.svg/960px-BattleArenaToshinden.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -548,6 +563,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/6/62/Battlefield_Bad_Company_Game_Cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Battlefield%3A_Bad_Company",
   "checked": "2026-12-21T17:00:45.110Z"
+ },
+ "Battletoads / Double Dragon": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/6/63/BattleToadsDoubleDragon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Battletoads%2FDouble_Dragon",
+  "checked": "2026-12-22T18:35:48.422Z"
  },
  "Battletoads in Battlemaniacs": {
   "img": "https://upload.wikimedia.org/wikipedia/en/d/df/Battletoads_in_Battlemaniacs.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -978,6 +998,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/1/16/Carmageddon_box.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Carmageddon",
   "checked": "2026-12-21T17:52:58.412Z"
+ },
+ "Cars 3: Driven to Win": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/8/88/Cars_3_Driven_to_Win.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Cars_3%3A_Driven_to_Win",
+  "checked": "2026-12-22T18:35:48.422Z"
  },
  "Cars Race-O-Rama": {
   "img": "https://upload.wikimedia.org/wikipedia/en/4/44/Cars_Race-O-Rama.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -1499,6 +1524,11 @@
   "page": "https://en.wikipedia.org/wiki/Dave_Mirra_Freestyle_BMX_(video_game)",
   "checked": "2026-12-21T17:55:03.987Z"
  },
+ "Day of Defeat": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/5/58/Day_of_Defeat_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Day_of_Defeat",
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
  "Daytona USA 2: Power Edition": {
   "img": null,
   "page": null,
@@ -1679,6 +1709,11 @@
   "page": "https://en.wikipedia.org/wiki/Diablo_III",
   "checked": "2026-12-21T17:01:07.719Z"
  },
+ "Diablo III: Eternal Collection": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/8/80/Diablo_III_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Diablo_III",
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
  "Diablo": {
   "img": "https://upload.wikimedia.org/wikipedia/en/3/3a/Diablo_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Diablo_(video_game)",
@@ -1838,6 +1873,11 @@
   "img": null,
   "page": null,
   "checked": "2026-12-21T17:53:06.206Z"
+ },
+ "Donkey Kong Country: Tropical Freeze": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/f/fb/DKC5_box_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Donkey_Kong_Country%3A_Tropical_Freeze",
+  "checked": "2026-12-22T18:35:48.422Z"
  },
  "Doom 64": {
   "img": "https://upload.wikimedia.org/wikipedia/en/2/2b/Doom_64_box.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -2069,6 +2109,11 @@
   "page": "https://en.wikipedia.org/wiki/Dust%3A_A_Tale_of_the_Wired_West",
   "checked": "2026-12-21T17:52:58.412Z"
  },
+ "Dwe": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
  "Dynasty Warriors 5: Empires": {
   "img": "https://upload.wikimedia.org/wikipedia/en/c/c1/Dynasty_Warriors_5.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Dynasty_Warriors_5",
@@ -2244,6 +2289,11 @@
   "page": "https://en.wikipedia.org/wiki/Space_Station_Silicon_Valley",
   "checked": "2026-12-21T17:01:18.065Z"
  },
+ "Excite Truck": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/b/b9/Excite_Truck_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Excite_Truck",
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
  "Excitebike 64": {
   "img": "https://upload.wikimedia.org/wikipedia/en/8/85/Excitebike64cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Excitebike_64",
@@ -2383,6 +2433,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/commons/4/43/Free_depiction_of_the_Fallout_New_Vegas_Xbox_360_box_art_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Fallout%3A_New_Vegas",
   "checked": "2026-12-21T17:00:52.996Z"
+ },
+ "Famicom Detective Club": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/8/8d/FamicomDetective_FCD.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Famicom_Detective_Club",
+  "checked": "2026-12-22T18:35:48.422Z"
  },
  "Far Cry 2": {
   "img": "https://upload.wikimedia.org/wikipedia/en/9/97/Far_Cry_2_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -2969,6 +3024,11 @@
   "page": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
   "checked": "2026-12-21T16:54:01.316Z"
  },
+ "Grand Theft Auto": {
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Grand_Theft_Auto_logo_series.svg/960px-Grand_Theft_Auto_logo_series.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Grand_Theft_Auto",
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
  "Grand Theft Auto: Chinatown Wars": {
   "img": "https://upload.wikimedia.org/wikipedia/en/7/75/ChinatownWars.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Grand_Theft_Auto%3A_Chinatown_Wars",
@@ -3029,6 +3089,11 @@
   "page": "https://en.wikipedia.org/wiki/Guitar_Hero_II",
   "checked": "2026-12-21T17:01:10.295Z"
  },
+ "Guitar Hero 5": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/7/77/Guitar_Hero_5_Game_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Guitar_Hero_5",
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
  "Guitar Hero Encore: Rocks the 80s": {
   "img": "https://upload.wikimedia.org/wikipedia/en/a/a0/Gh-encore-rocks-the-80s-cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Guitar_Hero_Encore%3A_Rocks_the_80s",
@@ -3053,6 +3118,26 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/2/2d/Guitarhero-cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Guitar_Hero_(video_game)",
   "checked": "2026-12-21T17:53:00.991Z"
+ },
+ "Guitar Hero: Aerosmith": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/d/dc/Guitar_hero_aerosmith_cover_neutral.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Guitar_Hero%3A_Aerosmith",
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
+ "Guitar Hero: Metallica": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/1/1f/Guitar_Hero_Metallica.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Guitar_Hero%3A_Metallica",
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
+ "Guitar Hero: Smash Hits": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/d/dc/Guitar_hero_smash_hits.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Guitar_Hero_Smash_Hits",
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
+ "Guitar Hero: Van Halen": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/9/91/Guitar_Hero_Van_Halen.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Guitar_Hero%3A_Van_Halen",
+  "checked": "2026-12-22T18:35:48.422Z"
  },
  "Guitar Hero: Warriors of Rock": {
   "img": "https://upload.wikimedia.org/wikipedia/en/b/bb/Guitar_Hero_Warriors_of_Rock_Game_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -3179,6 +3264,11 @@
   "page": null,
   "checked": "2026-12-21T17:55:09.418Z"
  },
+ "Haze": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/f/f4/Haze_boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Haze_(video_game)",
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
  "Head Hunter": {
   "img": null,
   "page": null,
@@ -3209,10 +3299,20 @@
   "page": "https://en.wikipedia.org/wiki/Heroes_of_Might_and_Magic_III",
   "checked": "2026-12-21T17:01:15.468Z"
  },
+ "Heroes of Might and Magic IV": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/c/cc/Heroes_of_Might_and_Magic_IV_box.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Heroes_of_Might_and_Magic_IV",
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
  "Heroes of Might and Magic V": {
   "img": "https://upload.wikimedia.org/wikipedia/en/9/95/H5boxshot.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Heroes_of_Might_and_Magic_V",
   "checked": "2026-12-21T17:01:12.873Z"
+ },
+ "Hitman: Blood Money": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/b/ba/Hitman_4_artwork.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Hitman%3A_Blood_Money",
+  "checked": "2026-12-22T18:35:48.422Z"
  },
  "Hogs of War": {
   "img": "https://upload.wikimedia.org/wikipedia/en/b/b6/Hogs-of-war.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -3299,6 +3399,11 @@
   "page": "https://en.wikipedia.org/wiki/Ico",
   "checked": "2026-12-21T17:01:15.468Z"
  },
+ "Icarus: Sanctuary of the Gods": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/a/a3/Icarus_Sanctuary_of_the_Gods_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Icarus%3A_Sanctuary_of_the_Gods",
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
  "Icewind Dale II": {
   "img": "https://upload.wikimedia.org/wikipedia/en/c/cd/Icewind_dale_II_box_shot_211.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Icewind_Dale_II",
@@ -3338,6 +3443,11 @@
   "img": null,
   "page": null,
   "checked": "2026-12-21T17:54:10.658Z"
+ },
+ "Indiana Jones and the Emperor's Tomb": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/2/2d/Indiana_Jones_and_the_Emperor%27s_Tomb_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Emperor's_Tomb",
+  "checked": "2026-12-22T18:35:48.422Z"
  },
  "Infamous": {
   "img": "https://upload.wikimedia.org/wikipedia/en/2/2b/Infamous-cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -3684,6 +3794,11 @@
   "page": null,
   "checked": "2026-12-21T17:52:55.770Z"
  },
+ "Koudelka": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/1/1e/Koudelka_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Koudelka",
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
  "Kowloon's Gate": {
   "img": "https://upload.wikimedia.org/wikipedia/en/2/29/Kowloon%27s_Gate_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Kowloon's_Gate",
@@ -3924,6 +4039,11 @@
   "page": "https://en.wikipedia.org/wiki/MLB_15%3A_The_Show",
   "checked": "2026-12-21T17:55:03.987Z"
  },
+ "MLB Power Pros 2008": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/c/c0/MLB_Power_Pros_2008_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/MLB_Power_Pros_2008",
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
  "MLB The Show 16": {
   "img": "https://upload.wikimedia.org/wikipedia/en/b/b8/MLBTheShow16.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/MLB_The_Show_16",
@@ -3989,10 +4109,20 @@
   "page": "https://en.wikipedia.org/wiki/Madden_NFL_10",
   "checked": "2026-12-21T17:55:12.087Z"
  },
+ "Magic Ball 2 / Smash Frenzy 2": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
  "Magic Carpet": {
   "img": "https://upload.wikimedia.org/wikipedia/en/3/33/Magic_Carpet_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Magic_Carpet_(video_game)",
   "checked": "2026-12-21T17:55:01.419Z"
+ },
+ "Magical Tetris Challenge": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/b/bc/Magical_Tetris_Challenge_arcade_flyer.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Magical_Tetris_Challenge",
+  "checked": "2026-12-22T18:35:48.422Z"
  },
  "Magician's Quest: Mysterious Times": {
   "img": "https://upload.wikimedia.org/wikipedia/en/d/d6/Magiciansquestkonamids.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -4228,6 +4358,11 @@
   "img": null,
   "page": null,
   "checked": "2026-12-21T17:53:08.827Z"
+ },
+ "MechWarrior 3": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/1/1c/MechWarrior_3_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/MechWarrior_3",
+  "checked": "2026-12-22T18:35:48.422Z"
  },
  "Medal of Honor: Frontline": {
   "img": "https://upload.wikimedia.org/wikipedia/en/8/8c/Medal_of_Honor_Frontline_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -4644,6 +4779,11 @@
   "page": null,
   "checked": "2026-12-21T17:52:55.770Z"
  },
+ "Mystical Ninja Starring Goemon": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/9/9e/MysticalNinjaStarringGoemon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Mystical_Ninja_Starring_Goemon",
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
  "N2O: Nitrous Oxide": {
   "img": "https://upload.wikimedia.org/wikipedia/en/5/5f/N20nitrousoxide.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/N2O_(video_game)",
@@ -4783,6 +4923,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/f/f2/NarutoStormRevolutionCover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Naruto_Shippuden%3A_Ultimate_Ninja_Storm_Revolution",
   "checked": "2026-12-21T17:54:07.965Z"
+ },
+ "Naruto: Clash of Ninja": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/a/a6/ClashofNinja1Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Naruto%3A_Clash_of_Ninja_(video_game)",
+  "checked": "2026-12-22T18:35:48.422Z"
  },
  "Naruto: Rise of a Ninja": {
   "img": "https://upload.wikimedia.org/wikipedia/en/f/fa/Naruto_ROANfront.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -5244,6 +5389,11 @@
   "page": "https://en.wikipedia.org/wiki/Pitfall!",
   "checked": "2026-12-21T17:54:18.469Z"
  },
+ "Pitfall: The Lost Expedition": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/f/fc/Pitfall_-_The_Lost_Expedition_Coverart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Pitfall%3A_The_Lost_Expedition",
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
  "Pitfall: The Mayan Adventure": {
   "img": "https://upload.wikimedia.org/wikipedia/en/2/26/Sega_Genesis_Pitfall_-_The_Mayan_Adventure_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Pitfall%3A_The_Mayan_Adventure",
@@ -5439,6 +5589,11 @@
   "page": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Stadium",
   "checked": "2026-12-21T17:54:13.234Z"
  },
+ "Pokémon Sword and Shield": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/f/fa/Pok%C3%A9mon_Sword_and_Shield.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Sword_and_Shield",
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
  "Pokémon X and Y": {
   "img": "https://upload.wikimedia.org/wikipedia/en/d/dc/Pokemon_X_and_Y_box_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_X_and_Y",
@@ -5458,6 +5613,16 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/a/af/Pok%C3%A9mon_Red_and_Blue_cover_art.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red%2C_Blue%2C_and_Yellow",
   "checked": "2026-12-21T17:00:42.459Z"
+ },
+ "Pokémon: Let's Go, Eevee! / Pikachu!": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
+ "Pokémon: Let's Go, Eevee!": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/4/47/Pok%C3%A9mon_Let%27s_Go%2C_Pikachu%21_and_Let%27s_Go%2C_Eevee%21.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Pok%C3%A9mon%3A_Let's_Go%2C_Pikachu!_and_Let's_Go%2C_Eevee!",
+  "checked": "2026-12-22T18:35:48.422Z"
  },
  "Poképark Wii: Pikachu's Adventure": {
   "img": null,
@@ -6028,6 +6193,11 @@
   "img": null,
   "page": null,
   "checked": "2026-12-21T18:56:08.494Z"
+ },
+ "SCAR - Squadra Corse Alfa Romeo": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/8/85/AlfaRomeoRacingtaliano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Alfa_Romeo_Racing_Italiano",
+  "checked": "2026-12-22T18:35:48.422Z"
  },
  "SHH-NX-PORT": {
   "img": null,
@@ -6724,6 +6894,11 @@
   "page": "https://en.wikipedia.org/wiki/Spawn%3A_In_the_Demon's_Hand",
   "checked": "2026-12-21T18:13:09.827Z"
  },
+ "Spectral Force 3": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/1/18/Spectral_Force_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Spectral_Force_3",
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
  "Spectral Force Chronicle": {
   "img": null,
   "page": null,
@@ -6853,6 +7028,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/3/31/Star_Fox_Adventures_GCN_Game_Box.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Star_Fox_Adventures",
   "checked": "2026-12-21T17:01:12.873Z"
+ },
+ "Star Fox Command": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/6/64/Sfcboxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Star_Fox_Command",
+  "checked": "2026-12-22T18:35:48.422Z"
  },
  "Star Fox Switch 2": {
   "img": "https://upload.wikimedia.org/wikipedia/en/0/03/StarFox2026Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -7394,6 +7574,11 @@
   "page": null,
   "checked": "2026-12-21T17:54:15.866Z"
  },
+ "Syphon Filter Collection": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
  "Syphon Filter": {
   "img": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Syphon_filter_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Syphon_Filter",
@@ -7413,6 +7598,11 @@
   "img": null,
   "page": null,
   "checked": "2026-12-21T17:54:15.866Z"
+ },
+ "TNA iMPACT!": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/b/b1/TNA_iMPACT%21.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/TNA_Impact!_(video_game)",
+  "checked": "2026-12-22T18:35:48.422Z"
  },
  "TOCA Race Driver 2": {
   "img": "https://upload.wikimedia.org/wikipedia/en/8/8c/TOCA_Race_Driver_2_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -7438,6 +7628,16 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/a/a1/Todbox.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Tales_of_Destiny",
   "checked": "2026-12-21T17:55:09.418Z"
+ },
+ "Tales of Hearts R": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/7/71/Tales_of_Hearts_R_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Tales_of_Hearts",
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
+ "Tales of Innocence R": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/1/1a/Tales_of_Innocence_boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Tales_of_Innocence",
+  "checked": "2026-12-22T18:35:48.422Z"
  },
  "Tales of Symphonia": {
   "img": "https://upload.wikimedia.org/wikipedia/en/6/6d/Tales_of_Symphonia_case_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -7468,6 +7668,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/9/92/Tatsunoko_Vs_Capcom_box_artwork.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Tatsunoko_vs._Capcom",
   "checked": "2026-12-21T16:54:01.821Z"
+ },
+ "Team Fortress Classic": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/c/c2/Team_Fortress_Classic_box.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Team_Fortress_Classic",
+  "checked": "2026-12-22T18:35:48.422Z"
  },
  "Tearaway: Unfolded": {
   "img": null,
@@ -7784,6 +7989,11 @@
   "page": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda%3A_Link's_Awakening",
   "checked": "2026-12-21T20:50:31.997Z"
  },
+ "The Legend of Zelda: Majora's Mask 3D": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/d/d1/Majora%27s_Mask_3D_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda%3A_Majora's_Mask_3D",
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
  "The Legend of Zelda: Majora's Mask": {
   "img": "https://upload.wikimedia.org/wikipedia/en/6/60/The_Legend_of_Zelda_-_Majora%27s_Mask_Box_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda%3A_Majora's_Mask",
@@ -7873,6 +8083,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/0/08/Themawcover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/The_Maw",
   "checked": "2026-12-21T17:55:03.987Z"
+ },
+ "The Need for Speed: Special Edition": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/8/85/The_NFS_Video_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/The_Need_for_Speed",
+  "checked": "2026-12-22T18:35:48.422Z"
  },
  "The New Tetris": {
   "img": "https://upload.wikimedia.org/wikipedia/en/b/b9/The_New_Tetris_for_N64%2C_Front_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -8029,6 +8244,11 @@
   "page": "https://en.wikipedia.org/wiki/Time_Crisis_4",
   "checked": "2026-12-21T17:10:27.504Z"
  },
+ "Time Crisis II": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/8/87/Time_Crisis_II_Flyer.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Time_Crisis_II",
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
  "Time Pilot": {
   "img": "https://upload.wikimedia.org/wikipedia/en/a/ad/Time_Pilot_Flyer.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Time_Pilot",
@@ -8168,6 +8388,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/5/58/TonyHawksProSkaterPlayStation1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Tony_Hawk's_Pro_Skater",
   "checked": "2026-12-21T17:01:12.873Z"
+ },
+ "Tony Hawk's Project 8": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/8/8c/Tony_Hawk%27s_Project_8_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Tony_Hawk's_Project_8",
+  "checked": "2026-12-22T18:35:48.421Z"
  },
  "Tony Hawk's Underground 2": {
   "img": "https://upload.wikimedia.org/wikipedia/en/f/f8/Tony_Hawks_Underground_2_PS2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -8604,6 +8829,11 @@
   "page": "https://en.wikipedia.org/wiki/Wario_Land_II",
   "checked": "2026-12-21T17:55:06.721Z"
  },
+ "Wario Land: Shake It!": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/3/3a/Wario_Land_Shake_It%21_Box_Art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Wario_Land%3A_Shake_It!",
+  "checked": "2026-12-22T18:35:48.422Z"
+ },
  "Wario's Woods": {
   "img": "https://upload.wikimedia.org/wikipedia/en/5/5f/Wario%27s_Woods_NES.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Wario's_Woods",
@@ -8763,6 +8993,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/6/66/UFO_Enemy_Unknown_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/UFO%3A_Enemy_Unknown",
   "checked": "2026-12-21T18:13:09.827Z"
+ },
+ "X-Men Legends II: Rise of Apocalypse": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/3/30/X-Men_Legends_II_-_Rise_of_Apocalypse_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/X-Men_Legends_II%3A_Rise_of_Apocalypse",
+  "checked": "2026-12-22T18:35:48.422Z"
  },
  "X-Men Origins: Wolverine": {
   "img": "https://upload.wikimedia.org/wikipedia/en/a/aa/X-Menoriginsvideo_game.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",

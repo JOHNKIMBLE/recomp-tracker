@@ -5,11 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Recomp Shelf — every game recompilation, latest version and release date</title>
   <meta name="description" content="A self-updating shelf of static recompilation, decompilation and native-port projects: links, latest version and release date.">
+  <link rel="canonical" href="https://johnkimble.github.io/recomp-tracker/">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="RecompShelf">
+  <meta property="og:title" content="RecompShelf: every game recompilation and native port">
+  <meta property="og:description" content="Latest versions, release dates and the best way to play each game without an emulator. Updated every 6 hours.">
+  <meta property="og:url" content="https://johnkimble.github.io/recomp-tracker/"><meta property="og:image" content="https://johnkimble.github.io/recomp-tracker/assets/share.png">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='5' width='26' height='22' rx='3' fill='%23ffb000'/><rect x='7' y='9' width='18' height='6' fill='%23141210'/><rect x='7' y='17' width='18' height='6' fill='%23141210'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=949f3ec06e">
+  <link rel="stylesheet" href="assets/style.css?v=7463a70604">
 </head>
 <body>
   <header class="bar">
@@ -25,6 +32,17 @@
 
   <main class="wrap">
     <div class="intro"><p><span>Games rebuilt to run natively, without an emulator.</span> <span id="counters"></span></p><p class="scraped" id="scraped"></p></div>
+    <section class="board" id="board-sec" aria-label="Latest releases">
+      <div class="board-head">
+        <span class="board-title">Now shipping</span>
+        <span class="board-pager">
+          <button type="button" id="b-newer" aria-label="Newer releases">◀</button>
+          <span id="b-page" class="board-page"></span>
+          <button type="button" id="b-older" aria-label="Older releases">▶</button>
+        </span>
+      </div>
+      <ol class="board-rows" id="board"></ol>
+    </section>
     <nav class="kinds" id="kinds" aria-label="What to show"></nav>
     <div class="controls">
       <div class="osbar" role="group" aria-label="Runs on" id="osbar"></div>
@@ -48,6 +66,7 @@
         </select></label>
       </div>
       <div class="f-group f-toggles">
+        <label class="toggle" title="Show the best project for each game instead of every project"><input type="checkbox" id="f-group" checked><span>One card per game</span></label>
         <label class="toggle"><input type="checkbox" id="f-live" checked><span>Hide dead links</span></label>
         <label class="toggle" title="Projects that moved, were discontinued, or are minor forks of a bigger project"><input type="checkbox" id="f-old"><span>Show superseded <small id="old-n"></small></span></label>
         <label class="toggle" title="Projects that never say what they run on, many of them source code only"><input type="checkbox" id="f-noos"><span>Include unknown system <small id="noos-n"></small></span></label>
@@ -57,18 +76,6 @@
 
     <div id="home">
       <section class="rail-sec" id="rail-popular"></section>
-      <section class="board" aria-label="Latest releases">
-        <div class="board-head">
-          <span class="board-title">Now shipping</span>
-          <span class="board-pager">
-            <button type="button" id="b-newer" aria-label="Newer releases">◀</button>
-            <span id="b-page" class="board-page"></span>
-            <button type="button" id="b-older" aria-label="Older releases">▶</button>
-          </span>
-        </div>
-        <ol class="board-rows" id="board"></ol>
-      </section>
-      <section class="rail-sec" id="rail-new"></section>
       <section class="rail-sec" id="rail-playable"></section>
       <section class="rail-sec" id="rail-pc"></section>
     </div>
@@ -92,6 +99,7 @@
   </main>
 
   <footer class="wrap foot">
+    <p><a href="game/">Browse all games A–Z</a></p>
     <p>Versions come from each project's latest release (or newest tag) and refresh every 6 hours. Covers come from the project's own repo or website. <span id="gen"></span></p>
     <p>Catalog from <a href="https://github.com/wangxiaoxiang5599/recompiled-games-list">recompiled-games-list</a> (CC BY 4.0) and <a href="https://github.com/SubmitGame/awesome-decomp-games">awesome-decomp-games</a> (CC0), <a href="https://recompendium.com/en/">Recompendium</a> (data and "what you need" text under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), and the list of projects in <a href="https://recomplauncher.com">RecompLauncher</a>, plus our own additions. Box art for games without project art comes from Wikipedia; mod hubs from Thunderstore and GameBanana. Made by <a href="https://connoregan.com">connoregan.com</a> (<a href="https://github.com/JOHNKIMBLE/recomp-tracker">source</a>). You need your own legally obtained copy of each game; nothing here hosts game data.</p>
   </footer>
@@ -122,6 +130,6 @@
     </li>
   </template>
 
-  <script src="assets/app.js?v=6bb896cfe0" type="module"></script>
+  <script src="assets/app.js?v=0206259db5" type="module"></script>
 </body>
 </html>

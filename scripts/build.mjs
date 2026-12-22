@@ -18,7 +18,9 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { LISTS, parseAgd, parseRea, parseGta6, parseRuna, parseAdobe, parseDiego } from './lists.mjs';
 import { stamp } from './stamp.mjs';
-import { makeNamer, squash, guessStage, osFromReadme, runsOnConsole } from './infer.mjs';
+import { gameKey, splitCombo, rankGames, writePages } from './games.mjs';
+import { SLIM, writeIndex } from './output.mjs';
+import { makeNamer, squash, guessStage, osFromReadme, runsOnConsole, readmeFacts, gameCopies } from './infer.mjs';
 import { mkdtempSync, readdirSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -412,6 +414,7 @@ function fromGithub(d, error) {
     moved: movedNotice(d.readmeA?.text ?? d.readmeB?.text, d.description),
     readmeHead: String(d.readmeA?.text ?? d.readmeB?.text ?? '').replace(/<[^>]+>|!\[[^\]]*\]\([^)]*\)/g, ' ').slice(0, 8000),
     community: communityLinks(d.readmeA?.text ?? d.readmeB?.text),
+    facts: readmeFacts(d.readmeA?.text ?? d.readmeB?.text), readmeFull: String(d.readmeA?.text ?? d.readmeB?.text ?? '').slice(0, 30000),
     license: d.licenseInfo?.spdxId && d.licenseInfo.spdxId !== 'NOASSERTION' ? d.licenseInfo.spdxId : d.licenseInfo ? 'Other' : null,
     language: d.primaryLanguage?.name ?? null, created: d.createdAt, issues: d.hasIssuesEnabled ? `${d.url}/issues` : null,
     description: d.description ?? null,
@@ -669,6 +672,9 @@ const out = rows.map((r, i) => {
     _notes: x.notes ?? null,
     rcpPage: r.rcpPage ?? null,
     community: x.community ?? [],
+    facts: (r.kind ?? 'port') === 'port' ? x.facts ?? [] : [],
+    copies: (r.kind ?? 'port') === 'port' ? gameCopies(x.readmeFull, r.console) : [],
+    from: {},
     license: x.license ?? null, language: x.language ?? null, created: x.created ?? null,
     issues: x.issues ?? null, downloads: x.downloads ?? null,
     note2: !r.note && x.description ? x.description : undefined,
@@ -698,7 +704,7 @@ const ageDays = (d) => (d ? (Date.now() - Date.parse(d)) / DAY_MS : Infinity);
     const heading = p._readme.match(/^\s*#\s+(.+)$/m)?.[1] ?? '';
     let g = nameFor({ project: p.project, url: p.url, description: p._desc || p.note, heading });
     if (!g) { const s = same.get(squash(String(p.url).split('/').pop())); if (s?.size === 1) g = [...s][0]; }
-    if (g) { p.game = g; fixed++; }
+    if (g) { p.game = g; p.from.game = 'worked out from the project’s own name and description'; fixed++; }
   }
   console.log(`game names found for ${fixed} projects that only had their own name`);
 }
@@ -741,12 +747,13 @@ function osOf(listed, assets, note) {
 }
 out.forEach((p, i) => {
   p.os = osOf(rows[i].platforms, info[i]?.assets, p.note);
+  if (p.os.length) p.from.os = osOf(rows[i].platforms).length ? 'list' : osOf(null, info[i]?.assets).length ? 'names of the release files' : 'project description';
   // a released PC fix/launcher with no OS hints is almost always a Windows build
-  if (!p.os.length && p.kind === 'tool' && p.version) p.os = ['Windows'];
+  if (!p.os.length && p.kind === 'tool' && p.version) { p.os = ['Windows']; p.from.os = 'assumed: a released tool that names no system'; }
   if (p.kind === 'port') {
-    if (runsOnConsole({ url: p.url, assets: info[i]?.assets, description: p._desc || p.note })) p.os.push('Console');
+    if (runsOnConsole({ url: p.url, assets: info[i]?.assets, description: p._desc || p.note })) { p.os.push('Console'); p.from.os ??= 'release files or description'; }
     // a decomp with no release has nothing to run; its README only says what you can build it on
-    if (!p.os.length && (p.version || p.method !== 'Decompilation')) p.os = osFromReadme(p._readme);
+    if (!p.os.length && (p.version || p.method !== 'Decompilation')) { p.os = osFromReadme(p._readme); if (p.os.length) p.from.os = 'README'; }
     if (p.stage === 'Unconfirmed') {
       const g = guessStage({ ...p, description: p._desc || p.note, readme: p._readme, ageDays: ageDays(p.created) });
       if (g) [p.stage, p.stageGuess] = g;
@@ -789,29 +796,10 @@ out.push(...merged);
 
 // ---------- other ways to play the same game ----------
 // Same Recompendium game id, or the same title once "Recompiled", "(SNES)", punctuation etc. are gone.
-// Remakes, remasters and console editions of one game count as the same game ("family").
-const FAMILY = { conkerlivereloaded: 'conkersbadfurday', conkerlive: 'conkersbadfurday' };
-const gameKey = (t) => {
-  let k = cleanTitle(String(t ?? '')
-    .replace(/\s*[:\-–]\s*(recomp(iled)?|pc port|decomp(ilation)?|native port)\b.*$/i, '')
-    .replace(/,\s*(nintendo\s+)?switch\s*2.*$/i, ''))
-    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’'`]/g, '')
-    .replace(/\b(recompiled|recompilation|recomp|pc port|port|decomp|decompilation|the|(nintendo )?switch 2 edition|definitive edition|special edition|anniversary edition|remake|remastered|remaster|deluxe|hd|3d|dx)\b/g, ' ')
-    .replace(/\b(live|&|and) reloaded\b/g, 'live')
-    .replace(/[^a-z0-9]+/g, '');
-  return FAMILY[k] ?? k;
-};
-// "Ocarina of Time / Majora's Mask" belongs to both games.
-const splitCombo = (t) => {
-  const parts = String(t).replace(/\s*\(.*$/, '').split(/\s+\/\s+|\s+\+\s+/);
-  if (parts.length < 2) return [t];
-  const prefix = parts[0].includes(':') ? parts[0].slice(0, parts[0].indexOf(':') + 1) + ' ' : '';
-  return [parts[0], ...parts.slice(1).map((x) => (x.includes(':') ? x : prefix + x))];
-};
 const byGame = new Map();
 for (const p of out) {
   if (p.kind !== 'port') continue;
-  const keys = new Set([...(p._gameKeys ?? []).map((k) => `id:${k}`), ...[p.game, ...(p.games ?? [])].flatMap(splitCombo).map(gameKey).filter((k) => k.length > 2)]);
+  const keys = new Set([...(p._gameKeys ?? []).map((k) => `id:${k}`), ...[p.game, ...(p.games ?? [])].flatMap(splitCombo).map(gameKey).filter((k) => k.length > 2)]); // helpers in games.mjs
   p._keys = keys;
   for (const k of keys) byGame.set(k, [...(byGame.get(k) ?? []), p.id]);
 }
@@ -896,19 +884,8 @@ for (const p of out) { if (!p.note && p.note2) p.note = p.note2; delete p.note2;
 //  data/projects.json  the full combined record, for anyone who wants all of it in one file
 const SHARDS = 32;
 const shardOf = (id) => { let h = 5381; for (const ch of id) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0; return h % SHARDS; };
-const SLIM = ['id', 'game', 'console', 'project', 'url', 'homepage', 'docs', 'cover', 'coverFit', 'icon', 'kind', 'method', 'stage', 'stageGuess', 'os',
-  'version', 'released', 'releaseUrl', 'prerelease', 'lastCommit', 'stars', 'rankStars', 'ai', 'archived', 'superseded', 'playableSince', 'games', 'aliases', 'note', 'mods', 'replaces', 'progress'];
-const empty = (v) => v == null || v === false || v === '' || (Array.isArray(v) && !v.length);
-const short = (t, n) => (t && t.length > n ? t.slice(0, t.lastIndexOf(' ', n) > n * 0.6 ? t.lastIndexOf(' ', n) : n) + '…' : t);
-const slim = out.map((p) => {
-  const o = {};
-  for (const k of SLIM) if (!empty(p[k])) o[k] = p[k];
-  if (o.note) o.note = short(o.note, 160);
-  if (o.mods) o.mods = o.mods.slice(0, 1);
-  if (o.rankStars === o.stars) delete o.rankStars;
-  if (o.lastCommit) o.lastCommit = o.lastCommit.slice(0, 10);
-  return o;
-});
+const empty = (v) => v == null || v === false || v === '' || (Array.isArray(v) && !v.length) || (v?.constructor === Object && !Object.keys(v).length);
+const ranked = rankGames(out);
 const detail = Array.from({ length: SHARDS }, () => ({}));
 for (const p of out) {
   const o = {};
@@ -921,7 +898,7 @@ for (const p of out) {
   delete p._notes;
 }
 const withStamp = (obj) => `{"generated":${JSON.stringify(generated)},\n${JSON.stringify(obj).slice(1)}\n`;
-writeFileSync('data/index.json', withStamp({ count: slim.length, projects: slim }));
+writeIndex(out, generated, ranked);
 mkdirSync('data/detail', { recursive: true });
 detail.forEach((sh, i) => writeFileSync(`data/detail/${i}.json`, JSON.stringify(sh) + '\n'));
 writeFileSync('data/projects.json', withStamp({ count: out.length, projects: out }));
@@ -930,4 +907,5 @@ const n = (f) => out.filter(f).length;
 console.log(`${n((p) => p.mods.length)} projects with mod pages, ${n((p) => p.games)} multi-game projects, ${n((p) => !p.os.length)} with unknown OS`);
 console.log(`${out.length} projects: ${n((p) => p.version)} with a version, ${n((p) => p.versionFrom === 'tag')} from tags only, ${n((p) => p.repoState === 'blocked')} blocked, ${n((p) => p.repoState === 'missing')} missing, ${n((p) => p.homepage)} with a homepage`);
 
+writePages(ranked);
 stamp();

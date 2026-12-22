@@ -94,3 +94,19 @@ again after 30 days. Run `node scripts/discover.mjs --recheck` to re-judge every
   "Source only" means there is no release to download. Estimates are not counted in the "Playable" number.
 - **Systems:** read from the listed platforms, then release file names, then the description, then the README.
   "Console" means a homebrew port that runs on a console. The rest show up with "Include unknown system".
+
+## Game pages and best picks (`scripts/games.mjs`)
+
+Every game gets a page at `game/<name>/`, with a best pick, the pick per system and per copy you own, and
+a table of all its projects. `game/` lists them A to Z and `sitemap.xml` covers them for search engines.
+
+- **Grouping** goes by title once "(Switch 2)", "Recompiled", accents and II/2 are evened out. Remakes that
+  share a title are kept apart by year (`REBOOTS`). `FAMILY` joins titles that are really the same game.
+- **The pick** scores status first, then stars, downloads of the latest release and recent activity. A
+  Windows build leads when there is one.
+- `node scripts/games.mjs` redoes the pages and `data/index.json` from `data/projects.json` in a few seconds.
+- Star and download counts are rounded on these pages, so small changes don't rewrite thousands of files.
+
+`readmeFacts` in `scripts/infer.mjs` reads the feature tags (controller, widescreen, 60 FPS, mods...) out of
+READMEs, skipping any sentence that says "not yet", "planned" and the like. `playableSince` marks projects
+that moved up to Working, for the "Just became playable" row.
