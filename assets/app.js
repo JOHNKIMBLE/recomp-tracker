@@ -1,5 +1,5 @@
 const $ = (s, el = document) => el.querySelector(s);
-const STAGE_ORDER = ['Working', 'Beta', 'Early', 'Unconfirmed', 'Offline', 'Taken down'];
+const STAGE_ORDER = ['Working', 'Beta', 'Early', 'Unconfirmed', 'Source only', 'Offline', 'Taken down'];
 const DEAD = new Set(['Offline', 'Taken down']);
 const DAY = 86400000;
 
@@ -41,6 +41,8 @@ function ago(iso) {
   if (d < 365) return `${Math.round(d / 30)}mo ago`;
   return `${(d / 365).toFixed(1)}y ago`;
 }
+// "~Working" is our estimate from the release and README; no mark means a list rated it.
+const stageLabel = (p) => (p.stageGuess && p.stage !== 'Source only' ? '~' : '') + p.stage;
 const isFresh = (p) => p.released && Date.now() - Date.parse(p.released) < 7 * DAY;
 
 const KINDS = [['port', 'Ports & recomps'], ['emulator', 'Emulators'], ['tool', 'Tools, launchers & mods'], ['software', 'Software & rebuilds']];
@@ -64,7 +66,8 @@ const MAKERS = {
 };
 const makerOf = (c) => Object.keys(MAKERS).find((m) => MAKERS[m].consoles.includes(c)) ?? 'Other';
 // Software has categories instead of consoles; there the category is the group and there's no sub-row.
-const osOk = (p) => !state.os || (p.os ?? []).includes(state.os) || (p.kind === 'software' && !p.os?.length);
+const noOs = (p) => !p.os?.length && p.kind !== 'software';
+const osOk = (p) => !state.os || (p.os ?? []).includes(state.os) || (p.kind === 'software' && !p.os?.length) || ($('#f-noos').checked && noOs(p));
 const groupOf = (p) => (p.kind === 'software' ? p.console : makerOf(p.console));
 const SOFT_COLORS = { 'Security & privacy': '#ff5d5d', 'Design & photo': '#ff6b9a', 'Video & animation': '#b07cff', 'Audio & music': '#2ed3b7', 'Office & docs': '#4f9dff', Communication: '#5ad16b', 'AI & coding': '#ffb000', 'Hardware & firmware': '#ff7a45', 'Protocols & formats': '#9bc53d', 'Compatibility layers': '#7fd1ff', 'Business & analytics': '#e4c06b', 'Other software': '#a89f94' };
 const OS_LIST = [
@@ -73,9 +76,10 @@ const OS_LIST = [
   ['macOS', '<svg viewBox="0 0 16 16"><path d="M3 3h10a1 1 0 0 1 1 1v7H2V4a1 1 0 0 1 1-1Zm0 1v6h10V4H3ZM0 12h16l-1 1.5H1L0 12Z"/></svg>'],
   ['Android', '<svg viewBox="0 0 16 16"><path d="M4.6 1.4l.8 1.4A5.6 5.6 0 0 1 8 2.2c.9 0 1.8.2 2.6.6l.8-1.4.6.3-.8 1.4A5 5 0 0 1 13.5 7h-11a5 5 0 0 1 2.3-2.9L4 2.7l.6-.3ZM6 4.6a.6.6 0 1 0 0 1.2.6.6 0 0 0 0-1.2Zm4 0a.6.6 0 1 0 0 1.2.6.6 0 0 0 0-1.2ZM2.5 8h11v5a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V8Z"/></svg>'],
   ['iOS', '<svg viewBox="0 0 16 16"><path d="M5 1h6a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 11 15H5a1.5 1.5 0 0 1-1.5-1.5v-11A1.5 1.5 0 0 1 5 1Zm0 1.5v10h6v-10H5Zm3 10.7a.6.6 0 1 0 0 1.2.6.6 0 0 0 0-1.2Z"/></svg>'],
+  ['Console', '<svg viewBox="0 0 16 16"><path d="M4.5 4h7A3.5 3.5 0 0 1 15 7.5v3a1.8 1.8 0 0 1-3.2 1.1L10.6 10H5.4l-1.2 1.6A1.8 1.8 0 0 1 1 10.5v-3A3.5 3.5 0 0 1 4.5 4Zm.3 1.8v1H3.7v1h1.1v1h1v-1h1.1v-1H5.8v-1h-1Zm5.9.2a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6Zm1.4 1.6a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6Z"/></svg>'],
   ['', '<svg viewBox="0 0 16 16"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 2a5 5 0 0 1 4.6 3H3.4A5 5 0 0 1 8 3ZM3 8l.1-1h9.8l.1 1-.1 1H3.1L3 8Zm.4 2h9.2A5 5 0 0 1 8 13a5 5 0 0 1-4.6-3Z"/></svg>'],
 ];
-const OS_SHORT = { Windows: 'WIN', Linux: 'LNX', macOS: 'MAC', Android: 'AND', iOS: 'iOS' };
+const OS_SHORT = { Windows: 'WIN', Linux: 'LNX', macOS: 'MAC', Android: 'AND', iOS: 'iOS', Console: 'CON' };
 const state = { kind: 'port', maker: '', os: localStorage.getItem('os') ?? 'Windows', all: [], console: '', view: localStorage.getItem('view') || 'shelf', boardPage: 0, list: [], shown: 0 };
 const BOARD_ROWS = 7, BOARD_PAGES = 200, PAGE = 120, CHIPS_SHOWN = 14;
 
@@ -99,7 +103,7 @@ function renderBoard() {
     const d = new Date(p.released);
     const date = `${d.toLocaleString('en', { month: 'short' })} ${String(d.getDate()).padStart(2, '0')}`;
     return `<li><a class="board-row" href="#p=${esc(p.id)}" data-id="${esc(p.id)}" title="${esc(p.game)} — ${esc(p.project)}">
-      ${flap(p.games ? `${p.project} · ${p.games.length} games` : p.game.replace(/\s*\(.*$/, ''), 40)}${flap(p.version ?? '', 12, 'v')}${flap(date, 6)}${flap(p.stage, 7, `s-${p.stage.replace(/\s+/g, '-')}`)}</a></li>`;
+      ${flap(p.games ? `${p.project} · ${p.games.length} games` : p.game.replace(/\s*\(.*$/, ''), 40)}${flap(p.version ?? '', 12, 'v')}${flap(date, 6)}${flap({ Unconfirmed: 'Unrated', 'Source only': 'Source' }[p.stage] ?? p.stage, 7, `s-${p.stage.replace(/\s+/g, '-')}`)}</a></li>`;
   }).join('');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // Every cell spins through random characters, then lands left-to-right, row by row.
@@ -123,7 +127,7 @@ function renderCounters() {
   const tiles = [
     ['Projects', live.filter((p) => p.kind === 'port').length],
     ['Emulators', live.filter((p) => p.kind === 'emulator').length],
-    ['Playable', live.filter((p) => p.stage === 'Working').length],
+    ['Playable', live.filter((p) => p.stage === 'Working' && !p.stageGuess).length],
     ['This week', state.all.filter(isFresh).length, 'hot'],
   ];
   $('#counters').innerHTML = tiles.map(([l, n, c]) => `<div><dt>${l}</dt><dd class="${c ?? ''}" data-n="${n}">0</dd></div>`).join('');
@@ -139,6 +143,7 @@ const inKindTab = (p) => (state.kind === 'follow' ? isFollowed(p) : p.kind === s
 function renderNav() {
   const inOs = osOk;
   const live = (p) => !($('#f-live').checked && DEAD.has(p.stage)) && (!p.superseded || $('#f-old').checked || state.kind === 'follow');
+  $('#noos-n').textContent = `(${state.all.filter((p) => noOs(p) && inKindTab(p) && live(p)).length})`;
   $('#old-n').textContent = `(${state.all.filter((p) => p.superseded && inKindTab(p)).length})`;
   const kindCount = (k) => state.all.filter((p) => p.kind === k && inOs(p) && live(p)).length;
   const followed = state.all.filter(isFollowed);
@@ -149,7 +154,7 @@ function renderNav() {
   const pool = state.all.filter((p) => inKindTab(p) && live(p));
   $('#osbar').innerHTML = '<span class="osbar-label">Runs on</span>' + OS_LIST.map(([os, svg]) => {
     const n = pool.filter((p) => !os || (p.os ?? []).includes(os)).length;
-    return `<button type="button" data-os="${os}" aria-pressed="${state.os === os}" title="${os === 'Linux' ? 'Native Linux builds; Windows builds may also run under Proton' : os || 'Any OS'}">${svg}<span>${os || 'Any'}</span><small>${n}</small></button>`;
+    return `<button type="button" data-os="${os}" aria-pressed="${state.os === os}" title="${os === 'Linux' ? 'Native Linux builds; Windows builds may also run under Proton' : os === 'Console' ? 'Homebrew ports that run on a console, like a modded Switch, Vita or 3DS' : os || 'Any OS'}">${svg}<span>${os || 'Any'}</span><small>${n}</small></button>`;
   }).join('');
 
   const inKind = pool.filter(inOs);
@@ -259,7 +264,8 @@ function card(p, i) {
   $('.os', el).innerHTML = (p.os ?? []).map((o) => `<i class="${o === state.os ? 'on' : ''}" title="${o}">${OS_SHORT[o]}</i>`).join('');
   const note = $('.note', el);
   if (p.note) { note.textContent = p.note; note.title = 'Click to expand'; } else note.remove();
-  $('.stage', el).textContent = p.stage + (p.archived ? ' · archived' : '');
+  $('.stage', el).textContent = stageLabel(p) + (p.archived ? ' · archived' : '');
+  if (p.stageGuess) $('.stage', el).title = `Estimated: ${p.stageGuess}`;
   const when = $('.when', el);
   if (p.released) { when.textContent = `${fmtDate(p.released)} · ${ago(p.released)}`; when.title = p.released; }
   else if (p.lastCommit) when.textContent = `updated ${ago(p.lastCommit)}`;
@@ -322,6 +328,7 @@ function readUrl() {
   $('#sort').value = SORTS[p.get('sort')] ? p.get('sort') : 'released';
   $('#f-live').checked = p.get('all') !== '1';
   $('#f-old').checked = p.get('old') === '1';
+  $('#f-noos').checked = p.get('noos') === '1';
 }
 function writeUrl() {
   const p = new URLSearchParams();
@@ -337,6 +344,7 @@ function writeUrl() {
   if ($('#sort').value !== 'released') p.set('sort', $('#sort').value);
   if (!$('#f-live').checked) p.set('all', '1');
   if ($('#f-old').checked) p.set('old', '1');
+  if ($('#f-noos').checked) p.set('noos', '1');
   history.replaceState(null, '', p.toString() ? `#${p}` : location.pathname + location.search);
 }
 
@@ -356,7 +364,7 @@ async function main() {
 
   let t;
   $('#q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 140); });
-  for (const id of ['#f-method', '#f-stage', '#f-age', '#f-live', '#f-old', '#sort']) $(id).addEventListener('change', render);
+  for (const id of ['#f-method', '#f-stage', '#f-age', '#f-live', '#f-old', '#f-noos', '#sort']) $(id).addEventListener('change', render);
   $('#osbar').addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -598,6 +606,7 @@ async function openDetail(id) {
         ${row('Released', p.released ? `${fmtDate(p.released)} <small>${ago(p.released)}</small>` : '')}
         ${row('Last commit', p.lastCommit ? `${fmtDate(p.lastCommit)} <small>${ago(p.lastCommit)}</small>` : '')}
         ${row('Stars', p.stars != null ? `★ ${p.stars.toLocaleString()}` : '')}
+        ${row('Status', `${esc(stageLabel(p))}${p.stageGuess ? ` <small>estimated: ${esc(p.stageGuess)}</small>` : ''}`)}
         ${row('Runs on', (p.os ?? []).join(', ') || 'unknown')}
         ${row('Replaces', p.replaces?.length ? esc(p.replaces.join(', ')) : '')}
         ${row('Decompiled', p.progress != null ? `${p.progress.toFixed(1)}% <small><a href="${esc(p.progressUrl ?? 'https://decomp.dev')}" target="_blank" rel="noopener">decomp.dev</a></small>` : '')}

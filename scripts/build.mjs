@@ -18,6 +18,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { LISTS, parseAgd, parseRea, parseGta6, parseRuna, parseAdobe, parseDiego } from './lists.mjs';
+import { makeNamer, squash, guessStage, osFromReadme, runsOnConsole } from './infer.mjs';
 import { mkdtempSync, readdirSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -397,7 +398,7 @@ function fromGithub(d, error) {
     ogImage: d.usesCustomOpenGraphImage ? d.openGraphImageUrl : null,
     readmeShot: readme.shot, readmeLogo: readme.logo,
     moved: movedNotice(d.readmeA?.text ?? d.readmeB?.text, d.description),
-    readmeHead: String(d.readmeA?.text ?? d.readmeB?.text ?? '').replace(/<[^>]+>|!\[[^\]]*\]\([^)]*\)/g, ' ').slice(0, 3000),
+    readmeHead: String(d.readmeA?.text ?? d.readmeB?.text ?? '').replace(/<[^>]+>|!\[[^\]]*\]\([^)]*\)/g, ' ').slice(0, 8000),
     community: communityLinks(d.readmeA?.text ?? d.readmeB?.text),
     license: d.licenseInfo?.spdxId && d.licenseInfo.spdxId !== 'NOASSERTION' ? d.licenseInfo.spdxId : d.licenseInfo ? 'Other' : null,
     language: d.primaryLanguage?.name ?? null, created: d.createdAt, issues: d.hasIssuesEnabled ? `${d.url}/issues` : null,
@@ -458,7 +459,7 @@ async function fromGitea({ host, owner, name }) {
     const text = await fetch(`${base}/raw/README.md`, { headers: UA, signal: AbortSignal.timeout(15000) }).then((r) => (r.ok ? r.text() : '')).catch(() => '');
     Object.assign(out, (({ shot, logo }) => ({ readmeShot: shot, readmeLogo: logo }))(readmeImages(text, `${repo.html_url}/raw/branch/${repo.default_branch}/`)));
     out.moved = movedNotice(text, repo.description);
-    out.readmeHead = text.replace(/<[^>]+>|!\[[^\]]*\]\([^)]*\)/g, ' ').slice(0, 3000);
+    out.readmeHead = text.replace(/<[^>]+>|!\[[^\]]*\]\([^)]*\)/g, ' ').slice(0, 8000);
     out.community = communityLinks(text);
     out.created = repo.created_at; out.language = repo.language || null; out.description = repo.description || null;
     if (repo.has_issues) out.issues = `${repo.html_url}/issues`;
@@ -669,27 +670,23 @@ const DAY_MS = 86400000;
 const ageDays = (d) => (d ? (Date.now() - Date.parse(d)) / DAY_MS : Infinity);
 
 // ---------- a game name for projects that only give their own ("FaceShip" -> Super Mario Galaxy 2) ----------
+// The project's own words first (see infer.mjs), then the name RecompLauncher uses for a same-named repo.
 {
-  const squash = (t) => String(t ?? '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
-  const byRepoName = new Map(); // same repo name in RecompLauncher's catalog (forks/mirrors keep the name)
-  for (const r of rl) if (r.game && squash(r.game) !== squash(r.project)) byRepoName.set(squash(r.url.split('/').pop()), r.game);
-  const titles = new Set(RCP_GAME_NAMES);
-  for (const r of rows) if ((r.kind ?? 'port') === 'port' && r.game && squash(cleanTitle(r.game)) !== squash(r.project)) titles.add(cleanTitle(r.game));
-  for (const r of rl) if (r.game) titles.add(cleanTitle(r.game));
-  const known = [...titles].filter((t) => t.length >= 6 && !/^(the |a )?\w+$/i.test(t) || t.length >= 9)
-    .map((t) => [t, new RegExp(`(^|[^\\p{L}\\p{N}])${t.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/[:\-–]\s*/g, '[:\\-–]?\\s*')}([^\\p{L}\\p{N}]|$)`, 'u')])
-    .sort((a, b) => b[0].length - a[0].length);
+  const same = new Map();
+  for (const r of rl) {
+    const k = squash(r.url.split('/').pop());
+    if (r.game && k.length >= 6 && squash(r.game) !== squash(r.project)) same.set(k, new Set([...(same.get(k) ?? []), cleanTitle(r.game)]));
+  }
+  const listed = rows.filter((r) => (r.kind ?? 'port') === 'port' && r.game && squash(cleanTitle(r.game)) !== squash(r.project)).map((r) => cleanTitle(r.game));
+  const nameFor = makeNamer([...RCP_GAME_NAMES, ...listed, ...rl.filter((r) => r.game && squash(r.game) !== squash(r.project)).map((r) => cleanTitle(r.game))]);
   let fixed = 0;
   for (const p of out) {
     if (p.kind !== 'port' || squash(cleanTitle(p.game)) !== squash(p.project)) continue;
-    let g = byRepoName.get(squash(String(p.url).split('/').pop()));
-    if (!g) {
-      const text = `${p._desc} ${p.note} ${p._readme}`.toLowerCase();
-      g = known.find(([t, re]) => squash(t) !== squash(p.project) && re.test(text))?.[0];
-    }
+    const heading = p._readme.match(/^\s*#\s+(.+)$/m)?.[1] ?? '';
+    let g = nameFor({ project: p.project, url: p.url, description: p._desc || p.note, heading });
+    if (!g) { const s = same.get(squash(String(p.url).split('/').pop())); if (s?.size === 1) g = [...s][0]; }
     if (g) { p.game = g; fixed++; }
   }
-  for (const p of out) { delete p._readme; delete p._desc; }
   console.log(`game names found for ${fixed} projects that only had their own name`);
 }
 
@@ -733,10 +730,25 @@ out.forEach((p, i) => {
   p.os = osOf(rows[i].platforms, info[i]?.assets, p.note);
   // a released PC fix/launcher with no OS hints is almost always a Windows build
   if (!p.os.length && p.kind === 'tool' && p.version) p.os = ['Windows'];
+  if (p.kind === 'port') {
+    if (runsOnConsole({ url: p.url, assets: info[i]?.assets, description: p._desc || p.note })) p.os.push('Console');
+    // a decomp with no release has nothing to run; its README only says what you can build it on
+    if (!p.os.length && (p.version || p.method !== 'Decompilation')) p.os = osFromReadme(p._readme);
+    if (p.stage === 'Unconfirmed') {
+      const g = guessStage({ ...p, description: p._desc || p.note, readme: p._readme, ageDays: ageDays(p.created) });
+      if (g) [p.stage, p.stageGuess] = g;
+    }
+  }
+  delete p._readme; delete p._desc;
 });
+{
+  const est = out.filter((p) => p.stageGuess), n = {};
+  for (const p of est) n[p.stage] = (n[p.stage] ?? 0) + 1;
+  console.log(`status estimated for ${est.length}: ${JSON.stringify(n)}; still unconfirmed ${out.filter((p) => p.stage === 'Unconfirmed' && p.kind === 'port').length}`);
+}
 
 // ---------- one card per repo: projects like nxnative cover many games ----------
-const STAGE_RANK = { Working: 0, Beta: 1, Early: 2, Unconfirmed: 3, Offline: 4, 'Taken down': 5 };
+const STAGE_RANK = { Working: 0, Beta: 1, Early: 2, Unconfirmed: 3, 'Source only': 4, Offline: 5, 'Taken down': 6 };
 const groups = new Map();
 for (const p of out) { const k = repoKey(p.url) ?? p.id; groups.set(k, [...(groups.get(k) ?? []), p]); }
 const merged = [];
@@ -755,7 +767,7 @@ for (const list of groups.values()) {
     cover: base.cover ?? list.find((p) => p.cover)?.cover ?? null,
     coverFit: base.cover ? base.coverFit : list.find((p) => p.cover)?.coverFit ?? null,
     mods: [...new Map(list.flatMap((p) => p.mods).map((m) => [m.url, m])).values()],
-    os: OS_RULES.map(([os]) => os).filter((os) => list.some((p) => p.os.includes(os))),
+    os: [...OS_RULES.map(([os]) => os), 'Console'].filter((os) => list.some((p) => p.os.includes(os))),
     aliases: list.map((p) => p.id),
   });
 }
@@ -860,7 +872,7 @@ for (const p of out) { if (!p.note && p.note2) p.note = p.note2; delete p.note2;
 //  data/projects.json  the full combined record, for anyone who wants all of it in one file
 const SHARDS = 32;
 const shardOf = (id) => { let h = 5381; for (const ch of id) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0; return h % SHARDS; };
-const SLIM = ['id', 'game', 'console', 'project', 'url', 'homepage', 'docs', 'cover', 'coverFit', 'icon', 'kind', 'method', 'stage', 'os',
+const SLIM = ['id', 'game', 'console', 'project', 'url', 'homepage', 'docs', 'cover', 'coverFit', 'icon', 'kind', 'method', 'stage', 'stageGuess', 'os',
   'version', 'released', 'releaseUrl', 'prerelease', 'lastCommit', 'stars', 'rankStars', 'ai', 'archived', 'superseded', 'games', 'aliases', 'note', 'mods', 'replaces', 'progress'];
 const empty = (v) => v == null || v === false || v === '' || (Array.isArray(v) && !v.length);
 const short = (t, n) => (t && t.length > n ? t.slice(0, t.lastIndexOf(' ', n) > n * 0.6 ? t.lastIndexOf(' ', n) : n) + '…' : t);

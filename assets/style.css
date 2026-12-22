@@ -158,12 +158,13 @@ input[type=search]:focus, select:focus, button:focus-visible, .chip:focus-visibl
 .ico { width: 18px; height: 18px; border-radius: 4px; flex: none; background: #2a2622; object-fit: cover; opacity: 0; transition: opacity .3s; }
 .note { margin: 2px 0 0; color: #b8afa4; font-size: 12.5px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
 .note.open { -webkit-line-clamp: unset; }
-.meta { display: flex; align-items: center; gap: 7px; font: 500 11.5px var(--mono); color: var(--muted); margin-top: auto; padding-top: 6px; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 7px; font: 500 11.5px var(--mono); color: var(--muted); margin-top: auto; padding-top: 6px; }
 .led { width: 8px; height: 8px; border-radius: 50%; background: var(--off); flex: none; }
 .st-Working .led { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
 .st-Beta .led { background: var(--beta); box-shadow: 0 0 10px var(--beta); }
 .st-Early .led { background: var(--early); box-shadow: 0 0 10px var(--early); }
 .st-Taken-down .led { background: var(--down); }
+.st-Source-only .led { background: none; box-shadow: inset 0 0 0 2px var(--off); }
 .stage { color: var(--text); }
 .when { margin-left: auto; white-space: nowrap; }
 .links { display: flex; flex-wrap: wrap; gap: 6px; }

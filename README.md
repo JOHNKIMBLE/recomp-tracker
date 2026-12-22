@@ -84,3 +84,13 @@ A repo is added only if it passes every check: not archived or a template, pushe
 like a malware lure (bare-executable releases without source, password-protected downloads, download-bait wording,
 GTA VI repos from new or small accounts). Rejected repos are kept in `data/discovered.json` with the reason and checked
 again after 30 days. Run `node scripts/discover.mjs --recheck` to re-judge everything now.
+
+## Filling the gaps (scripts/infer.mjs)
+
+- **Game names:** a project that only gives its own name gets the game its repo name, description or README heading
+  names. If two games are named, or the title looks like part of a longer one ("Metal Gear Solid" in "Metal Gear Solid 2"),
+  it keeps its own name. `node scripts/test-infer.mjs -v` scores this against projects whose game a list already gives.
+- **Status:** projects no list has rated get an estimate, shown with a `~` and the reason in the details panel.
+  "Source only" means there is no release to download. Estimates are not counted in the "Playable" number.
+- **Systems:** read from the listed platforms, then release file names, then the description, then the README.
+  "Console" means a homebrew port that runs on a console. The rest show up with "Include unknown system".
