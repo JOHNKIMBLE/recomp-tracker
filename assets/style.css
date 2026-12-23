@@ -315,6 +315,10 @@ h1 span { color: var(--amber); }
 .search input:focus + kbd { display: none; }
 input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible, .rail:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 
+.by { margin: 0 0 0 auto; flex: none; white-space: nowrap; font-size: 14px; color: var(--muted); }
+.by a { color: var(--text); font-weight: 600; } .by a:hover { color: var(--amber); }
+.by-small { display: none; }
+
 .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 24px; margin: 18px 0 0; color: var(--muted); font-size: 15px; }
 .intro p { margin: 0; }
 .intro p > span:first-child { color: var(--text); }
@@ -397,6 +401,7 @@ input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible
   .brand h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .search kbd { display: none; } .search input { padding-right: 12px; }
   .intro { margin-top: 12px; font-size: 14px; }
+  .bar .by { display: none; } .intro .by-small { display: block; margin-left: 0; font-size: 13px; }
   .kinds { overflow-x: auto; scrollbar-width: none; margin: 8px -14px 0; padding: 0 8px; } .kinds button { padding: 9px 10px; }
   .kinds .follow-tab { margin-left: 0; }
   .controls { margin-top: 10px; }
