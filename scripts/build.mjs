@@ -379,10 +379,14 @@ const GH_FIELDS = `
   tree: object(expression: "HEAD:") { ... on Tree { entries { name } } }
   issues(states: OPEN) { totalCount } repositoryTopics(first: 12) { nodes { topic { name } } }
   latestRelease { tagName name publishedAt url description releaseAssets(first: 50) { nodes { name size downloadCount } } }
+  firstRel: releases(first: 1, orderBy: {field: CREATED_AT, direction: ASC}) { nodes { createdAt publishedAt } }
   releases(first: 1, orderBy: {field: CREATED_AT, direction: DESC}) { totalCount nodes { tagName name publishedAt url isPrerelease description releaseAssets(first: 50) { nodes { name size downloadCount } } } }
   refs(refPrefix: "refs/tags/", first: 1, orderBy: {field: TAG_COMMIT_DATE, direction: DESC}) {
     nodes { name target { ... on Commit { committedDate } ... on Tag { tagger { date } target { ... on Commit { committedDate } } } } }
   }`;
+
+// Old releases are sometimes republished later, so use the creation date unless it is older than the repo itself.
+const firstReleaseOf = (d) => { const r = d.firstRel?.nodes?.[0]; return !r ? null : r.createdAt >= d.createdAt ? r.createdAt : r.publishedAt; };
 
 async function githubBatch(repos) {
   const q = 'query {' + repos.map((r, i) => `r${i}: repository(owner: ${JSON.stringify(r.owner)}, name: ${JSON.stringify(r.name)}) {${GH_FIELDS}}`).join('\n') + '}';
@@ -435,7 +439,7 @@ function fromGithub(d, error) {
     community: communityLinks(d.readmeA?.text ?? d.readmeB?.text),
     facts: readmeFacts(d.readmeA?.text ?? d.readmeB?.text), readmeFull: String(d.readmeA?.text ?? d.readmeB?.text ?? '').slice(0, 30000),
     license: d.licenseInfo?.spdxId && d.licenseInfo.spdxId !== 'NOASSERTION' ? d.licenseInfo.spdxId : d.licenseInfo ? 'Other' : null,
-    language: d.primaryLanguage?.name ?? null, created: d.createdAt, issues: d.hasIssuesEnabled ? `${d.url}/issues` : null,
+    language: d.primaryLanguage?.name ?? null, created: d.createdAt, firstRelease: firstReleaseOf(d), issues: d.hasIssuesEnabled ? `${d.url}/issues` : null,
     description: d.description ?? null,
     files: (d.tree?.entries ?? []).map((e) => e.name), releases: d.releases?.totalCount ?? 0, openIssues: d.hasIssuesEnabled ? d.issues?.totalCount ?? null : null,
     ...fromReadme(d),
@@ -712,7 +716,7 @@ const out = rows.map((r, i) => {
     from: { ...(!r.needs && x.readmeNeeds && { needs: 'README' }), ...(r.stageWhy && { stage: r.stageWhy }) },
     gfx: x.gfx ?? [], kits: x.kits ?? [], topics: x.topics ?? [],
     mb: x.build?.mb ?? {}, files: x.build?.files ?? [], releases: x.releases ?? 0, openIssues: x.openIssues ?? null,
-    license: x.license ?? null, language: x.language ?? null, created: x.created ?? null,
+    license: x.license ?? null, language: x.language ?? null, created: x.created ?? null, firstRelease: x.firstRelease < x.released ? x.firstRelease : null, // some projects delete and recreate one rolling release
     issues: x.issues ?? null, downloads: x.downloads ?? null,
     note2: !r.note ? x.description || x.intro || undefined : undefined,
     _moved: x.moved ?? null,

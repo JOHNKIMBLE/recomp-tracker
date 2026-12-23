@@ -772,6 +772,7 @@ async function openDetail(id) {
         ${row('Downloads', p.downloads ? `${p.downloads.toLocaleString()} <small>this release</small>` : '')}
         ${row('Releases', p.releases > 1 ? p.releases.toLocaleString() : '')}
         ${row('Open issues', p.openIssues ? p.openIssues.toLocaleString() : '')}
+        ${row('First release', p.firstRelease ? `${fmtDate(p.firstRelease)} <small>on GitHub</small>` : '')}
         ${row('Started', p.created ? `${fmtDate(p.created)} <small>${ago(p.created)}</small>` : '')}
         ${row('Language', p.language ? esc(p.language) : '')}
         ${row('License', p.license ? esc(p.license) : '')}
