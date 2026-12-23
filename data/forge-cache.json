@@ -87,7 +87,76 @@
   "readmeDocs": "https://forgejo.org/docs/latest/",
   "created": "2022-11-06T07:24:57+01:00",
   "language": "Go",
-  "files": [],
+  "files": [
+   ".air.toml",
+   ".deadcode-out",
+   ".devcontainer",
+   ".dockerignore",
+   ".editorconfig",
+   ".envrc.example",
+   ".forgejo",
+   ".gitattributes",
+   ".gitignore",
+   ".gitmodules",
+   ".gitpod.yml",
+   ".golangci.yml",
+   ".ignore",
+   ".mailmap",
+   ".markdownlint.yaml",
+   ".mockery.yml",
+   ".node-version",
+   ".npmrc",
+   ".release-notes-assistant.yaml",
+   ".semgrep",
+   ".spectral.yaml",
+   ".yamllint.yaml",
+   "BSDmakefile",
+   "CODEOWNERS",
+   "CONTRIBUTING.md",
+   "DCO",
+   "Dockerfile",
+   "Dockerfile.rootless",
+   "LICENSE",
+   "Makefile",
+   "README.md",
+   "RELEASE-NOTES.md",
+   "assets",
+   "build",
+   "cmd",
+   "contrib",
+   "custom",
+   "docker",
+   "eslint.config.ts",
+   "flake.lock",
+   "flake.nix",
+   "go.mod",
+   "go.sum",
+   "main.go",
+   "manifest.scm",
+   "models",
+   "modules",
+   "options",
+   "package-lock.json",
+   "package.json",
+   "playwright.config.ts",
+   "public",
+   "release-notes-assistant.sh",
+   "release-notes-published",
+   "release-notes",
+   "releases",
+   "routers",
+   "services",
+   "shell.nix",
+   "stylelint.config.ts",
+   "tailwind.config.ts",
+   "templates",
+   "tests",
+   "tools",
+   "tsconfig.json",
+   "vitest.config.ts",
+   "web_src",
+   "webpack.config.ts"
+  ],
   "releases": 133,
   "issues": "https://codeberg.org/forgejo/forgejo/issues",
   "openIssues": 1739,
@@ -159,7 +228,7 @@
     "Linux": 117
    }
   },
-  "downloads": 62
+  "downloads": 149
  },
  "codeberg.org/heathercat123/paws-decomp": {
   "homepage": null,
@@ -509,7 +578,7 @@
     "Windows": 68
    }
   },
-  "downloads": 5848
+  "downloads": 5849
  },
  "git.deuxfleurs.fr/deuxfleurs/garage": {
   "homepage": "https://garagehq.deuxfleurs.fr/",
@@ -938,7 +1007,7 @@
     "Windows": 284
    }
   },
-  "downloads": 353
+  "downloads": 393
  },
  "git.onerag90.de/recomps/fe3h-recomp": {
   "homepage": null,
@@ -1016,7 +1085,7 @@
     "Windows": 85
    }
   },
-  "downloads": 2152
+  "downloads": 2163
  },
  "git.ryujinx.app/projects/libhac": {
   "homepage": null,
@@ -1230,7 +1299,7 @@
     "Windows": 36
    }
   },
-  "downloads": 1215512
+  "downloads": 1215895
  },
  "git.triforceproject.com/triforce/downloads": {
   "homepage": "https://triforceproject.com",
@@ -2155,7 +2224,7 @@
   "lastCommit": "2026-12-23T21:07:55Z",
   "stars": 6243,
   "repoState": "ok",
-  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/278964/project_avatar.png?v=1798061201",
+  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/278964/project_avatar.png?v=1798062340",
   "readmeShot": null,
   "readmeLogo": null,
   "readmeMenu": null,
@@ -2323,12 +2392,16 @@
   "releases": 0,
   "issues": "https://gitlab.com/gitlab-org/gitlab/-/issues",
   "openIssues": 49292,
-  "firstRelease": null
+  "firstRelease": null,
+  "version": "v19.7.0-ee",
+  "released": "2026-12-16T05:25:13.000+00:00",
+  "releaseUrl": "https://gitlab.com/gitlab-org/gitlab/-/tags/v19.7.0-ee",
+  "versionFrom": "tag"
  },
  "gitlab.com/glitchtip/glitchtip-backend": {
   "archived": false,
   "lastCommit": "2026-12-23T19:07:36Z",
-  "stars": 372,
+  "stars": 373,
   "repoState": "ok",
   "avatar": "https://gitlab.com/uploads/-/system/project/avatar/15450933/emailBackend_G.png?v=1798052858",
   "readmeShot": null,
