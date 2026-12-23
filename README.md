@@ -85,6 +85,24 @@ like a malware lure (bare-executable releases without source, password-protected
 GTA VI repos from new or small accounts). Rejected repos are kept in `data/discovered.json` with the reason and checked
 again after 30 days. Run `node scripts/discover.mjs --recheck` to re-judge everything now.
 
+## Projects outside GitHub (scripts/forges.mjs)
+
+Also once a week:
+
+- **GitLab** and **Codeberg** are searched for recomps, decomps and ports. Codeberg turns its search off when it's busy;
+  last week's finds from it stay until it answers again.
+- **Self-hosted servers** (Forgejo, Gitea, GitLab) have no search engine, so it starts from links in the READMEs the build
+  already reads (`data/forge-links.json`) and then looks at what else is on those servers.
+- **Projects that left GitHub** are followed to their new address when the owner moved them under a matching name, or when
+  the project's own website links to it. A stranger's re-upload is never followed.
+
+Stars mean less outside GitHub, so a repo needs 3+ of them, or a release (three or more if it has no stars at all), or a link from a project we list, plus
+15+ commits, real code and activity in the last 12 months. Mirrors and copies of listed projects are skipped, and so is anything that
+looks like a store, a cracked download or a GTA VI lure, or that hands out the original game's files. Results and reasons are in `data/forges.json`.
+
+Requests are paced per site and stop for the run when a site says "too many" (`scripts/polite.mjs`). The build keeps the last
+good answer for each of these projects in `data/forge-cache.json`, so a server being down doesn't blank its card.
+
 ## Filling the gaps (scripts/infer.mjs)
 
 - **Game names:** a project that only gives its own name gets the game its repo name, description or README heading

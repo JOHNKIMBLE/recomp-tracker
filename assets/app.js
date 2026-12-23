@@ -233,10 +233,18 @@ function renderNav() {
 }
 
 /* ---------------- shelf ---------------- */
+const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+// Where the code lives, for buttons and notes.
+const forgeOf = (url) => {
+  const h = host(url ?? '');
+  if (h === 'github.com') return { name: 'GitHub', icon: 'github' };
+  if (/^gitlab\./.test(h)) return { name: h === 'gitlab.com' ? 'GitLab' : `Source (${h})`, icon: 'code' };
+  return { name: h === 'codeberg.org' ? 'Codeberg' : `Source (${h})`, icon: 'code' };
+};
 function linksFor(p) {
   const out = [];
   const repo = safeUrl(p.url);
-  if (repo) out.push(`<a href="${esc(repo)}" target="_blank" rel="noopener">${/github\.com/.test(repo) ? ICONS.github + 'GitHub' : ICONS.code + 'Source'}</a>`);
+  if (repo) out.push(`<a href="${esc(repo)}" target="_blank" rel="noopener">${ICONS[forgeOf(repo).icon]}${forgeOf(repo).name.replace(/ \(.*/, '')}</a>`);
   const home = safeUrl(p.homepage);
   if (home && home !== repo) out.push(`<a href="${esc(home)}" target="_blank" rel="noopener">${ICONS.web}Website</a>`);
   if (safeUrl(p.docs)) out.push(`<a href="${esc(p.docs)}" target="_blank" rel="noopener">${ICONS.docs}Docs</a>`);
@@ -590,7 +598,7 @@ async function loadDetail(p) {
   return p;
 }
 
-const SOURCE_NAMES = { discover: 'RecompShelf discovery (toolchain / topic search)', seed: 'recompiled-games-list', adg: 'awesome-decomp-games', recompendium: 'Recompendium', recomplauncher: 'RecompLauncher’s catalog', extra: 'RecompShelf', agd: 'awesome-game-decompilations', rea: 'awesome-reverse-engineer-anything', gta6: 'awesome-gta6-reverse-engineering', runa: 'awesome-oss-alternatives', adobe: 'Adobe-Alternatives', oss: 'awesome-open-source-alternatives' };
+const SOURCE_NAMES = { discover: 'RecompShelf discovery (toolchain / topic search)', forge: 'RecompShelf discovery (GitLab, Codeberg and self-hosted servers)', seed: 'recompiled-games-list', adg: 'awesome-decomp-games', recompendium: 'Recompendium', recomplauncher: 'RecompLauncher’s catalog', extra: 'RecompShelf', agd: 'awesome-game-decompilations', rea: 'awesome-reverse-engineer-anything', gta6: 'awesome-gta6-reverse-engineering', runa: 'awesome-oss-alternatives', adobe: 'Adobe-Alternatives', oss: 'awesome-open-source-alternatives' };
 
 // Other projects for the same game: Ship of Harkinian, Longshot and Triforce for Ocarina of Time, etc.
 // Which copy of the game a project is built from: "N64", "Switch 2", "3DS"... Switch 2 editions are
@@ -715,12 +723,12 @@ function filesHtml(p) {
 // Where each fact came from, and a way to correct it.
 function sourcesHtml(p) {
   const via = SOURCE_NAMES[p.source] ?? 'RecompShelf', from = p.from ?? {};
-  const gh = /github\.com/.test(p.url ?? '');
+  const at = forgeOf(p.url).name;
   const rows = [
     ['Listed by', via],
     ['Game name', from.game ?? via],
     ['Status', from.stage ? from.stage : p.stageGuess ? `estimated by RecompShelf: ${p.stageGuess}` : DEAD.has(p.stage) ? 'the repo no longer opens' : via],
-    ['Version and date', p.version ? (p.versionFrom === 'tag' ? 'newest git tag, there is no release' : `latest release on ${gh ? 'GitHub' : 'the project’s own site'}`) : 'no release or tag found'],
+    ['Version and date', p.version ? (p.versionFrom === 'tag' ? 'newest git tag, there is no release' : `latest release on ${/^Source/.test(at) ? 'the project’s own site' : at}`) : 'no release or tag found'],
     ['Runs on', p.os?.length ? (from.os === 'list' ? via : from.os ?? via) : p.noBuild ? 'there is no build to run yet' : 'not stated anywhere we looked'],
     (p.gfx?.length || p.kits?.length) && ['Graphics and tools', 'README, picked out automatically'],
     p.shots?.length && ['Screenshots', 'README'],
@@ -745,7 +753,6 @@ async function openDetail(id) {
     : `<div class="d-hero gen-hero"><span>${esc(p.game)}</span></div>`;
   const row = (k, v) => (v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : '');
   const link = (u, label, icon) => (safeUrl(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${ICONS[icon] ?? ''}${esc(label)}</a>` : '');
-  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
   $('#detail-body').innerHTML = `
     ${hero}
     <div class="d-main" style="--c:${color}">
@@ -772,7 +779,7 @@ async function openDetail(id) {
         ${row('Downloads', p.downloads ? `${p.downloads.toLocaleString()} <small>this release</small>` : '')}
         ${row('Releases', p.releases > 1 ? p.releases.toLocaleString() : '')}
         ${row('Open issues', p.openIssues ? p.openIssues.toLocaleString() : '')}
-        ${row('First release', p.firstRelease ? `${fmtDate(p.firstRelease)} <small>on GitHub</small>` : '')}
+        ${row('First release', p.firstRelease ? `${fmtDate(p.firstRelease)} <small>on ${forgeOf(p.url).name.replace(/^Source.*/, 'their own site')}</small>` : '')}
         ${row('Started', p.created ? `${fmtDate(p.created)} <small>${ago(p.created)}</small>` : '')}
         ${row('Language', p.language ? esc(p.language) : '')}
         ${row('License', p.license ? esc(p.license) : '')}
@@ -781,14 +788,14 @@ async function openDetail(id) {
       <h3>Links</h3>
       <div class="links big">
         ${link(p.releaseUrl, p.stage === 'Source only' ? `Release page (${p.version ?? ''})` : `Download ${p.version ?? ''}`, 'dl').replace('<a ', '<a class="dl" ')}
-        ${link(p.url, /github\.com/.test(p.url ?? '') ? 'GitHub' : `Source (${host(p.url)})`, /github\.com/.test(p.url ?? '') ? 'github' : 'code')}
+        ${link(p.url, forgeOf(p.url).name, forgeOf(p.url).icon)}
         ${p.homepage && p.homepage !== p.url ? link(p.homepage, host(p.homepage) || 'Website', 'web') : ''}
         ${link(p.docs, 'Docs', 'docs')}
         ${link(p.video ?? p.trailer, 'Video', 'play')}
         ${link(p.wiki, 'Wikipedia', 'wiki')}
         ${link(p.rcpPage, 'Recompendium', 'docs')}
         ${link(p.issues, 'Issues', 'code')}
-        ${/github\.com/.test(p.url ?? '') ? link(`${p.url.replace(/\/$/, '')}/releases`, 'All releases', 'dl') : ''}
+        ${p.releases > 1 ? link(p.releaseUrl?.match(/^(.*?\/releases)\//)?.[1], 'All releases', 'dl') : ''}
       </div>
       ${p.community?.length ? `<h3>Community</h3><div class="links big">${p.community.map((c) => link(c.url, c.label, 'web')).join('')}</div>` : ''}
       ${filesHtml(p)}
@@ -813,3 +820,10 @@ async function openDetail(id) {
 }
 
 main().catch((e) => { $('#count').textContent = `Could not load data/index.json: ${e.message}`; });
+
+// A picture that won't load is taken out rather than left as a broken icon (cards handle their own covers).
+document.addEventListener('error', (e) => {
+  const img = e.target;
+  if (img?.tagName !== 'IMG' || !img.closest('dialog')) return;
+  (img.closest('.d-shots a') ?? img).remove();
+}, true);

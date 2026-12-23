@@ -292,5 +292,47 @@
   "rl-k2xpc": {
     "stage": "Working",
     "stageWhy": "checked by hand on Dec 22, 2026: its README says the whole campaign has been played through"
+  },
+  "forge-gitlab-com-claitt-reinborn": {
+    "game": "NieR Re[in]carnation",
+    "project": "Reinborn",
+    "console": "Mobile"
+  },
+  "forge-gitlab-com-johninnld-eowrecomp-ps5": {
+    "game": "The Legend of Zelda: Echoes of Wisdom",
+    "project": "EoWRecomp-PS5",
+    "console": "Switch",
+    "platforms": [
+      "Console"
+    ],
+    "note": "Native PlayStation 5 build of the Echoes of Wisdom recompilation, made on your PC from your own game files."
+  },
+  "forge-gitlab-com-johnny-d-cat-group-sakura-wars-v-pc-port": {
+    "game": "Sakura Wars V",
+    "project": "Sakura Wars V PC Port",
+    "platforms": [
+      "Windows",
+      "Linux"
+    ]
+  },
+  "forge-gitlab-com-johnny-d-cat-group-sakura-wars-1-pc-port": {
+    "game": "Sakura Wars",
+    "project": "Sakura Wars 1 PC Port",
+    "console": "PC"
+  },
+  "forge-gitlab-com-rolandhazoto-fod": {
+    "game": "Dragon Force",
+    "project": "Forces Of Dragons"
+  },
+  "forge-gitlab-com-samuelitodavila-group-fifa-street-pc": {
+    "game": "FIFA Street",
+    "project": "FIFA Street PC",
+    "kind": "port",
+    "platforms": [
+      "Windows"
+    ]
+  },
+  "agd-banjo-kazooie": {
+    "note": "The original decompilation of Banjo-Kazooie for the N64."
   }
 }

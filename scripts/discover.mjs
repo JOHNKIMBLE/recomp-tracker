@@ -107,7 +107,8 @@ function judge(d, via) {
   const why = [];
   const stars = d.stargazerCount, commits = d.defaultBranchRef?.target?.history?.totalCount ?? 0, rel = d.releases?.totalCount ?? 0;
   const assets = d.releases?.nodes?.[0]?.releaseAssets?.nodes ?? [];
-  const text = `${d.nameWithOwner} ${d.description ?? ''} ${(d.repositoryTopics?.nodes ?? []).map((t) => t.topic.name).join(' ')}`;
+  const text = `${d.nameWithOwner} ${d.description ?? ''} ${(d.repositoryTopics?.nodes ?? []).map((t) => t?.topic?.name).join(' ')}`;
+  if (/^nostalgia_?realm\//i.test(d.nameWithOwner)) why.push("includes the original game's files"); // hands out whole games, no copy needed
   if (d.isArchived) why.push('archived');
   if (d.isTemplate) why.push('template');
   if (days(d.pushedAt) > 365) why.push('no push in 12 months');
@@ -135,7 +136,7 @@ for (const f of todo) {
   const why = judge(d, f.via);
   if (why.length) { rejected[k] = { why: why.join('; '), checked: new Date().toISOString() }; kept.delete(k); continue; }
   delete rejected[k];
-  const topics = (d.repositoryTopics?.nodes ?? []).map((t) => t.topic.name);
+  const topics = (d.repositoryTopics?.nodes ?? []).map((t) => t?.topic?.name).filter(Boolean);
   const via = [...f.via];
   const toolchain = via.find((v) => !v.startsWith('topic:'));
   const desc = d.description ?? '';

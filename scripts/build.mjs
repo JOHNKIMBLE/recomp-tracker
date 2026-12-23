@@ -21,6 +21,7 @@ import { stamp } from './stamp.mjs';
 import { gameKey, splitCombo, rankGames, writePages } from './games.mjs';
 import { SLIM, writeIndex } from './output.mjs';
 import { makeNamer, squash, guessStage, osFromReadme, runsOnConsole, readmeFacts, gameCopies, runsAsServer, osFromFiles } from './infer.mjs';
+import { politeGet, gitlabProjects } from './polite.mjs';
 import { readmeIntro, readmeNeeds, readmeTech, readmeShots, readmeVideo, readmeDocs, releaseFiles } from './extract.mjs';
 import { mkdtempSync, readdirSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -35,6 +36,8 @@ const UA = { 'user-agent': 'recomp-tracker-build' };
 const safeHttps = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : null; } catch { return null; } };
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 
+const isGitlab = (host) => /^gitlab\.|^(invent\.kde\.org|salsa\.debian\.org|framagit\.org|gitgud\.io)$/i.test(host);
+const looksLikeForge = (host) => isGitlab(host) || /^(git|gitea|forgejo|forge|code|src)\.|^(codeberg\.org|gitea\.com|notabug\.org)$/i.test(host);
 async function getJson(url, headers = {}) {
   const res = await fetch(url, { headers: { ...UA, ...headers }, signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw Object.assign(new Error(`${url}: HTTP ${res.status}`), { status: res.status });
@@ -168,15 +171,16 @@ function loadRecompendium() {
 const rcp = loadRecompendium();
 
 // ---------- RecompLauncher's catalog: which repos it ships, nothing more ----------
+const RL_HOST = { github: 'github.com', gitlab: 'gitlab.com', codeberg: 'codeberg.org' };
 async function loadRecompLauncher() {
   try {
     const body = process.env.RL_FILE ? readJson(process.env.RL_FILE) : await getJson('https://recomplauncher.com/pc-catalog.json');
-    return body.apps.filter((a) => a.repo && /^[\w.-]+\/[\w.-]+$/.test(a.repo)).map((a) => ({
+    return body.apps.filter((a) => a.repo && /^[\w.-]+(\/[\w.-]+)+$/.test(a.repo) && (!a.host || RL_HOST[a.host])).map((a) => ({
       id: `rl-${a.id}`,
       game: a.game || a.name,
       project: a.name,
       console: consoleOf(a.origin),
-      url: `https://github.com/${a.repo}`,
+      url: `https://${RL_HOST[a.host] ?? 'github.com'}/${a.repo}`,
       method: /recomp/i.test(`${a.name} ${a.repo}`) ? 'Static recompilation' : 'Native port',
       stage: 'Unconfirmed',
       platforms: (a.systems ?? []).map((x) => ({ windows: 'Windows', linux: 'Linux', macos: 'macOS', android: 'Android', ios: 'iOS' })[x] ?? x),
@@ -229,8 +233,18 @@ for (const d of discovered) {
 }
 console.log(`lists: ${Object.keys(LISTS).map((k) => `${k} ${listRows.filter((r) => r.id.startsWith({ agd: 'agd', rea: 'rea', gta6: 'gta6', runa: 'runa', adobe: 'adobe', diego: 'oss' }[k] + '-')).length}`).join(', ')}, discovered ${discovered.length}`);
 
+// Same thing for GitLab, Codeberg and self-hosted servers: see forges.mjs.
+const forges = existsSync('data/forges.json') ? readJson('data/forges.json') : { accepted: [], moved: {} };
+for (const d of forges.accepted ?? []) {
+  listRows.push({
+    id: `forge-${d.url.replace(/^https:\/\//, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')}`, game: d.name, project: d.name, url: d.url,
+    homepage: d.homepage ?? undefined, console: d.console ?? 'Other', method: d.method, stage: 'Unconfirmed', platforms: [], note: d.description,
+    kind: discKind(d), source: 'forge',
+  });
+}
+
 // One row per repo: the curated seed wins, awesome-decomp-games fills gaps (art, video, AI flag).
-const repoKey = (u) => { try { const x = new URL(u); return (x.hostname + '/' + x.pathname.split('/').filter(Boolean).slice(0, 2).join('/')).toLowerCase().replace(/\.git$/, ''); } catch { return null; } };
+const repoKey = (u) => { try { const x = new URL(u); return (x.hostname + '/' + (isGitlab(x.hostname) ? x.pathname.split('/-/')[0].split('/').filter(Boolean) : x.pathname.split('/').filter(Boolean).slice(0, 2)).join('/')).toLowerCase().replace(/\.git$/, ''); } catch { return null; } };
 const byId = new Map();
 const byRepo = new Map();
 const put = (r) => { byId.set(r.id, r); const k = repoKey(r.url); if (k) byRepo.set(k, r.id); };
@@ -258,11 +272,13 @@ for (const r of listRows) {
   const o = byId.get(hit);
   if (r.replaces?.length) byId.set(hit, { ...o, replaces: [...new Set([...(o.replaces ?? []), ...r.replaces])], kind: o.kind ?? r.kind, console: o.kind === 'software' || !o.kind ? o.console : o.console });
   else if (r.ai && !o.ai) byId.set(hit, { ...o, ai: true });
+  // Already checked by forges.mjs, so a list's "needs a release" or "needs 25 stars" rule no longer applies.
+  if (r.source === 'forge') byId.set(hit, { ...byId.get(hit), requireRelease: false, minStars: 0 });
 }
 for (const r of extras) {
   const hit = byRepo.get(repoKey(r.url));
   const id = hit && hit !== r.id ? hit : r.id;
-  byId.set(id, { ...byId.get(id), ...r, id, source: 'extra' });
+  byId.set(id, { ...byId.get(id), requireRelease: false, minStars: 0, ...r, id, source: 'extra' });
 }
 // Lists of ports also carry whole emulators. When a project is only named after itself and opens by
 // calling itself an emulator, it belongs under Emulators.
@@ -273,6 +289,16 @@ for (const [id, r] of byId) {
   if (/\bemulator\b/i.test(r.note.slice(0, 110)) && g && (pr.includes(g) || g.includes(pr))) byId.set(id, { ...r, kind: 'emulator' });
 }
 for (const [id, o] of Object.entries(overrides)) if (byId.has(id)) byId.set(id, { ...byId.get(id), ...o });
+// Projects that left GitHub for somewhere else follow their new address; if that one is listed already, the old row goes.
+let followed = 0;
+for (const [id, r] of byId) {
+  const to = forges.moved?.[repoKey(r.url)];
+  if (!to || overrides[id]?.url) continue;
+  const other = byRepo.get(repoKey(to.url));
+  if (other && other !== id) byId.delete(id); else byId.set(id, { ...r, url: to.url, releaseRepo: undefined });
+  followed++;
+}
+console.log(`${forges.accepted?.length ?? 0} projects from other code hosts, ${followed} followed to a new address`);
 const rows = [...byId.values()].filter((r) => !r.hidden && r.game);
 console.log(`catalog: ${seed.length} seed + ${adg.length} awesome-decomp-games + ${rcp.length} recompendium + ${rl.length} recomplauncher + ${listRows.length} from lists + ${extras.length} extras -> ${rows.length} rows`);
 
@@ -285,14 +311,14 @@ function parseRepo(url) {
   if (!owner || !name) return null;
   const host = u.hostname.toLowerCase();
   if (host === 'github.com') return { kind: 'github', owner, name };
-  if (host === 'gitlab.com') return { kind: 'gitlab', host, path: u.pathname.replace(/^\/+|\/+$|\.git$/g, '').split('/-/')[0] };
+  if (isGitlab(host)) return { kind: 'gitlab', host, path: u.pathname.replace(/^\/+|\/+$|\.git$/g, '').split('/-/')[0] };
   return { kind: 'gitea', host, owner, name }; // Gitea/Forgejo/Codeberg; probed, ignored if it isn't one
 }
 
 // ---------- images ----------
 // First real picture in a README: screenshots/GIFs become the cover, logos get shown on a backdrop.
 // Badges, sponsor buttons and stat widgets are skipped.
-const JUNK_IMG = /shields\.io|badgen|badge|\/workflows\/|actions\/workflow|travis-ci|codecov|discord(app)?\.com\/api|ko-fi|buymeacoffee|patreon|paypal|liberapay|opencollective|star-history|contrib\.rocks|visitor|hits\.|komarev|readme-stats|vercel\.app\/api|repobeats|forthebadge|\.svg(\?|#|$)/i;
+const JUNK_IMG = /shields\.io|\/shield\b|abacus\.|badgen|badge|\/workflows\/|actions\/workflow|travis-ci|codecov|discord(app)?\.com\/api|ko-fi|buymeacoffee|patreon|paypal|liberapay|opencollective|star-history|contrib\.rocks|visitor|hits\.|komarev|readme-stats|vercel\.app\/api|repobeats|forthebadge|\.svg(\?|#|$)/i;
 const LOGO_IMG = /logo|icon|banner-small|emblem/i;
 // A picture of a launcher or settings window, not of the game: only used when there's no box art either.
 const MENU_IMG = /(?:^|[-_.\s])(settings?|options?|config\w*|launcher\w*|install\w*|setup|dashboard|editor|preferences|controls|debug\w*|gui)(?=[-_.\s\d]|$)/i;
@@ -388,7 +414,16 @@ const GH_FIELDS = `
 // Old releases are sometimes republished later, so use the creation date unless it is older than the repo itself.
 const firstReleaseOf = (d) => { const r = d.firstRel?.nodes?.[0]; return !r ? null : r.createdAt >= d.createdAt ? r.createdAt : r.publishedAt; };
 
-async function githubBatch(repos) {
+// GitHub sometimes answers only part of a question: a repo, a file list or a tag comes back as null plus an error.
+// Only "not found" and "blocked" are real answers; anything else is asked again before it's believed.
+const realAnswer = (e) => e.type === 'NOT_FOUND' || /\bblocked\b|dmca|could not resolve/i.test(e.message ?? '');
+const partial = new Map(); // error type -> how often, for the log
+const withoutBlanks = (x) => {
+  if (Array.isArray(x)) return x.filter((v) => v !== null).map(withoutBlanks);
+  if (x && typeof x === 'object') for (const k in x) x[k] = withoutBlanks(x[k]);
+  return x;
+};
+async function githubBatch(repos, round = 1) {
   const q = 'query {' + repos.map((r, i) => `r${i}: repository(owner: ${JSON.stringify(r.owner)}, name: ${JSON.stringify(r.name)}) {${GH_FIELDS}}`).join('\n') + '}';
   for (let attempt = 1; ; attempt++) {
     const res = await fetch('https://api.github.com/graphql', {
@@ -398,23 +433,39 @@ async function githubBatch(repos) {
     }).catch((e) => ({ ok: false, status: e.name, text: async () => e.message }));
     const body = res.ok ? await res.json().catch(() => null) : null;
     if (body?.data) {
-      const errs = new Map((body.errors ?? []).map((e) => [e.path?.[0], e]));
-      return repos.map((_, i) => ({ data: body.data?.[`r${i}`] ?? null, error: errs.get(`r${i}`) ?? null }));
+      const errs = new Map(), again = [];
+      for (const e of body.errors ?? []) {
+        const k = e.path?.[0];
+        if (!errs.has(k) || !realAnswer(e)) errs.set(k, e);
+        if (!realAnswer(e)) partial.set(e.type ?? e.message?.slice(0, 60), (partial.get(e.type ?? e.message?.slice(0, 60)) ?? 0) + 1);
+      }
+      const out = repos.map((_, i) => ({ data: withoutBlanks(body.data[`r${i}`] ?? null), error: errs.get(`r${i}`) ?? null }));
+      out.forEach((o, i) => { if ((o.error && !realAnswer(o.error)) || (!o.data && !o.error)) again.push(i); });
+      if (again.length && round < 4) {
+        await new Promise((r) => setTimeout(r, 3000 * round));
+        for (let i = 0; i < again.length; i += 5) { // smaller questions are more likely to get a full answer
+          const ids = again.slice(i, i + 5), res2 = await githubBatch(ids.map((n) => repos[n]), round + 1);
+          ids.forEach((n, k) => { if (res2[k].data || !out[n].data) out[n] = res2[k]; });
+        }
+      }
+      return out;
     }
     // A batch that keeps failing usually has one huge repo in it: ask for smaller halves.
-    if (attempt >= 3 && repos.length > 1) {
+    if (attempt >= 3 && repos.length > 1 && ![403, 429].includes(res.status)) {
       const mid = repos.length >> 1;
       return [...await githubBatch(repos.slice(0, mid)), ...await githubBatch(repos.slice(mid))];
     }
     if (attempt >= 6) throw new Error(`GitHub GraphQL ${res.status}: ${body ? JSON.stringify(body.errors ?? body).slice(0, 300) : (await res.text()).slice(0, 300)}`);
-    await new Promise((r) => setTimeout(r, 5000 * attempt));
+    // "Too fast" comes as 403 or 429, usually with the seconds to wait.
+    const wait = [403, 429].includes(res.status) ? Math.min(Number(res.headers?.get('retry-after')) || 60, 180) * 1000 : 5000 * attempt;
+    await new Promise((r) => setTimeout(r, wait));
   }
 }
 
 // What the README says about the project: see extract.mjs.
 function fromReadme(d) {
   const text = d.readmeA?.text ?? d.readmeB?.text ?? '', branch = d.defaultBranchRef?.name ?? 'HEAD';
-  const topics = d.repositoryTopics?.nodes?.map((n) => n.topic.name) ?? [];
+  const topics = d.repositoryTopics?.nodes?.map((n) => n?.topic?.name).filter(Boolean) ?? [];
   return {
     intro: readmeIntro(text), readmeNeeds: readmeNeeds(text), ...readmeTech(text, topics), topics,
     shots: readmeShots(text, `https://raw.githubusercontent.com/${d.nameWithOwner}/${branch}/`),
@@ -425,6 +476,7 @@ function fromReadme(d) {
 function fromGithub(d, error) {
   if (!d) {
     const msg = String(error?.message ?? '');
+    if (!error || !realAnswer(error)) return { repoState: 'unknown', repoError: msg.slice(0, 160) }; // GitHub never gave a straight answer
     return { repoState: /block|dmca|unavailable/i.test(msg) ? 'blocked' : 'missing', repoError: msg.slice(0, 160) };
   }
   const [owner, name] = d.nameWithOwner.split('/');
@@ -491,41 +543,74 @@ function movedNotice(readme, description) {
   return null;
 }
 
+// Everything the README tells us, for hosts other than GitHub. `raw` is where its relative pictures live.
+function forgeReadme(text, { raw, web, branch, description, topics = [] }) {
+  const pic = readmeImages(text, raw);
+  return {
+    readmeShot: pic.shot, readmeLogo: pic.logo, readmeMenu: pic.menu, moved: movedNotice(text, description),
+    readmeHead: text.replace(/<[^>]+>|!\[[^\]]*\]\([^)]*\)/g, ' ').slice(0, 8000), readmeFull: text.slice(0, 30000),
+    community: communityLinks(text), facts: readmeFacts(text), description: description || null,
+    intro: readmeIntro(text), readmeNeeds: readmeNeeds(text), ...readmeTech(text, topics), topics,
+    shots: readmeShots(text, raw), trailer: readmeVideo(text), readmeDocs: readmeDocs(text, web, branch),
+  };
+}
+const politeText = (url) => politeGet(url, { text: true }).catch(() => '');
+const README_FILE = /^read-?me(?:[-_.](?:en|english))?(?:\.(?:md|markdown|rst|txt|adoc))?$/i;
+// A 404 only means "gone" on a site that hosts code; a product page such as ableton.com/live isn't one.
+const gone = (e, host) => ({ repoState: e.status === 404 && looksLikeForge(host) ? 'missing' : looksLikeForge(host) ? 'unknown' : 'none' });
+
 async function fromGitea({ host, owner, name }) {
   const base = `https://${host}/api/v1/repos/${owner}/${name}`;
   try {
-    const repo = await getJson(base);
-    const out = { homepage: repo.website || null, archived: repo.archived, lastCommit: repo.updated_at, stars: repo.stars_count, repoState: 'ok', avatar: repo.owner?.avatar_url ?? null };
-    const text = await fetch(`${base}/raw/README.md`, { headers: UA, signal: AbortSignal.timeout(15000) }).then((r) => (r.ok ? r.text() : '')).catch(() => '');
-    Object.assign(out, (({ shot, logo }) => ({ readmeShot: shot, readmeLogo: logo }))(readmeImages(text, `${repo.html_url}/raw/branch/${repo.default_branch}/`)));
-    out.moved = movedNotice(text, repo.description);
-    out.readmeHead = text.replace(/<[^>]+>|!\[[^\]]*\]\([^)]*\)/g, ' ').slice(0, 8000);
-    out.community = communityLinks(text);
-    out.created = repo.created_at; out.language = repo.language || null; out.description = repo.description || null;
-    if (repo.has_issues) out.issues = `${repo.html_url}/issues`;
-    const rels = await getJson(`${base}/releases?limit=1`).catch(() => []);
+    const repo = await politeGet(base);
+    if (!repo?.html_url) return { repoState: 'none' };
+    const branch = repo.default_branch, raw = `${repo.html_url}/raw/branch/${branch}/`;
+    const [tree, langs, rels] = await Promise.all([politeGet(`${base}/contents`).catch(() => []), politeGet(`${base}/languages`).catch(() => ({})), politeGet(`${base}/releases?limit=50`).catch(() => [])]);
+    const files = Array.isArray(tree) ? tree.map((f) => f.name) : [];
+    const text = await politeText(`${base}/raw/${files.find((f) => README_FILE.test(f)) ?? 'README.md'}`);
+    const out = {
+      homepage: repo.website || null, archived: repo.archived, lastCommit: repo.updated_at, stars: repo.stars_count, repoState: 'ok', avatar: repo.owner?.avatar_url ?? null,
+      ...forgeReadme(text, { raw, web: repo.html_url, branch, description: repo.description, topics: repo.topics ?? [] }),
+      created: repo.created_at, language: repo.language || Object.keys(langs)[0] || null, files, releases: repo.release_counter ?? rels.length,
+      issues: repo.has_issues ? `${repo.html_url}/issues` : null, openIssues: repo.has_issues ? repo.open_issues_count ?? null : null,
+      firstRelease: rels.length && rels.length < 50 ? rels.at(-1).published_at : null, forkOf: repo.fork ? repoKey(repo.parent?.html_url) : null,
+    };
+    if (out.readmeDocs?.startsWith(`${repo.html_url}/blob/`)) out.readmeDocs = out.readmeDocs.replace('/blob/', '/src/branch/');
     const rel = rels[0];
-    if (rel) return { ...out, version: rel.tag_name || rel.name, released: rel.published_at, releaseUrl: rel.html_url, prerelease: rel.prerelease, versionFrom: 'release', notes: rel.body?.slice(0, 6000) ?? null, assets: (rel.assets ?? []).map((a) => a.name) };
+    if (rel) {
+      const assets = (rel.assets ?? []).map((a) => ({ name: a.name, size: a.size, downloadCount: a.download_count }));
+      return { ...out, version: rel.tag_name || rel.name, released: rel.published_at, releaseUrl: rel.html_url, prerelease: rel.prerelease, versionFrom: 'release', notes: rel.body?.slice(0, 6000) ?? null, assets: assets.map((a) => a.name), build: releaseFiles(assets), downloads: assets.reduce((n, a) => n + (a.downloadCount ?? 0), 0) || null };
+    }
     return out;
-  } catch (e) {
-    return { repoState: e.status === 404 ? 'missing' : 'unknown' };
-  }
+  } catch (e) { return gone(e, host); }
 }
 
 // ---------- GitLab ----------
-async function fromGitlab({ host, path }) {
-  const base = `https://${host}/api/v4/projects/${encodeURIComponent(path)}`;
-  try {
-    const repo = await getJson(base);
-    const out = { archived: repo.archived, lastCommit: repo.last_activity_at, stars: repo.star_count, repoState: 'ok' };
-    const rels = await getJson(`${base}/releases?per_page=1`).catch(() => []);
-    if (rels[0]) return { ...out, version: rels[0].tag_name, released: rels[0].released_at, releaseUrl: rels[0]._links?.self ?? `${repo.web_url}/-/releases`, versionFrom: 'release' };
-    const tags = await getJson(`${base}/repository/tags?per_page=1`).catch(() => []);
-    if (tags[0]) return { ...out, version: tags[0].name, released: tags[0].commit?.committed_date, releaseUrl: `${repo.web_url}/-/tags/${tags[0].name}`, versionFrom: 'tag' };
+async function fromGitlab(list) { // same host; answers for up to 20 at a time
+  const host = list[0].host;
+  let nodes;
+  try { nodes = (await gitlabProjects(host, `fullPaths: ${JSON.stringify(list.map((t) => t.path))}, first: 20`, { full: true })).nodes; } catch (e) { return list.map(() => gone(e, host)); }
+  return Promise.all(list.map(async ({ path }) => {
+    const repo = nodes.find((n) => n.fullPath.toLowerCase() === path.toLowerCase());
+    if (!repo) return { repoState: 'missing' };
+    const web = repo.webUrl, branch = repo.repository?.rootRef ?? 'main', tree = repo.repository?.tree;
+    const text = repo.repository?.blobs?.nodes?.[0]?.rawTextBlob ?? '';
+    const out = {
+      archived: !!repo.archived, lastCommit: repo.lastActivityAt, stars: repo.starCount, repoState: 'ok', avatar: repo.avatarUrl ?? null,
+      ...forgeReadme(text, { raw: `${web}/-/raw/${branch}/`, web: `${web}/-`, branch, description: repo.description, topics: repo.topics ?? [] }),
+      created: repo.createdAt, language: repo.languages?.[0]?.name ?? null, files: [...(tree?.trees?.nodes ?? []), ...(tree?.blobs?.nodes ?? [])].map((f) => f.name),
+      releases: repo.releases?.count ?? 0, issues: repo.issuesEnabled ? `${web}/-/issues` : null, openIssues: repo.issuesEnabled ? repo.openIssuesCount ?? null : null,
+      firstRelease: repo.oldest?.nodes?.[0]?.releasedAt ?? null,
+    };
+    const rel = repo.releases?.nodes?.[0];
+    if (rel) {
+      const assets = (rel.assets?.links?.nodes ?? []).map((a) => ({ name: a.name, size: 0 }));
+      return { ...out, version: rel.tagName, released: rel.releasedAt, releaseUrl: rel.links?.selfUrl ?? `${web}/-/releases`, versionFrom: 'release', notes: rel.description?.slice(0, 6000) ?? null, assets: assets.map((a) => a.name), build: releaseFiles(assets) };
+    }
+    const tags = await politeGet(`https://${host}/api/v4/projects/${encodeURIComponent(path)}/repository/tags?per_page=1`).catch(() => []);
+    if (tags[0]) return { ...out, version: tags[0].name, released: tags[0].commit?.committed_date, releaseUrl: `${web}/-/tags/${tags[0].name}`, versionFrom: 'tag' };
     return out;
-  } catch (e) {
-    return { repoState: e.status === 404 ? 'missing' : 'unknown' };
-  }
+  }));
 }
 
 // ---------- resolve ----------
@@ -551,11 +636,45 @@ await pool(chunks, 4, async (chunk) => {
   asked += chunk.length;
   process.stdout.write(`github ${asked}/${ghIdx.length}\r`);
 });
-console.log(`\n${lateReadmes} READMEs found under another name`);
-for (let i = 0; i < rows.length; i++) {
-  const t = targets[i];
-  if (t?.kind === 'gitea') info[i] = await fromGitea(t);
-  else if (t?.kind === 'gitlab') info[i] = await fromGitlab(t);
+console.log(`\n${lateReadmes} READMEs found under another name; partial answers from GitHub: ${[...partial].map(([k, n]) => `${k} ${n}`).join(', ') || 'none'}, ${info.filter((x) => x?.repoState === 'unknown').length} never answered`);
+{
+  const jobs = targets.flatMap((t, i) => (t?.kind === 'gitea' ? [[i]] : [])), byHost = new Map();
+  targets.forEach((t, i) => { if (t?.kind === 'gitlab') byHost.set(t.host, [...(byHost.get(t.host) ?? []), i]); });
+  for (const list of byHost.values()) for (let i = 0; i < list.length; i += 20) jobs.push(list.slice(i, i + 20));
+  await pool(jobs, 6, async (ids) => {
+    const got = targets[ids[0]].kind === 'gitlab' ? await fromGitlab(ids.map((i) => targets[i])) : [await fromGitea(targets[ids[0]])];
+    ids.forEach((i, k) => (info[i] = got[k]));
+  });
+}
+// A site that's down or busy says nothing about the project, so what we knew last time stays.
+{
+  const CACHE = 'data/forge-cache.json', was = existsSync(CACHE) ? readJson(CACHE) : {}, now = {};
+  let reused = 0;
+  targets.forEach((t, i) => {
+    if (!['gitea', 'gitlab'].includes(t?.kind)) return;
+    const k = repoKey(rows[i].releaseRepo || rows[i].url);
+    if (info[i]?.repoState === 'unknown' && was[k]) { info[i] = was[k]; reused++; }
+    if (info[i]?.repoState === 'ok') now[k] = info[i];
+  });
+  writeFileSync(CACHE, JSON.stringify(Object.fromEntries(Object.entries(now).sort(([a], [b]) => (a < b ? -1 : 1))), null, 1) + '\n');
+  console.log(`${Object.keys(now).length} projects read from other code hosts, ${reused} from last time`);
+}
+
+// Links to other code hosts inside everything we just read. No search engine covers small self-hosted
+// servers, so forges.mjs starts from these.
+{
+  const links = new Map();
+  rows.forEach((r, i) => {
+    const text = `${info[i]?.readmeFull ?? ''}\n${info[i]?.notes ?? ''}\n${r.homepage ?? ''}\n${info[i]?.homepage ?? ''}`;
+    for (const m of text.matchAll(/https?:\/\/([a-z0-9.-]+\.[a-z]{2,})\/([\w.-]+(?:\/[\w.-]+)+)/gi)) {
+      const host = m[1].toLowerCase();
+      if (!looksLikeForge(host) || /^(code\.(google|visualstudio|claude|jquery)\.|git\.(kernel|io|savannah|gnome|ffmpeg)|src\.)/.test(host)) continue;
+      const key = repoKey(`https://${host}/${m[2].split('/-/')[0].replace(/\.git$|[.]+$/, '')}`);
+      if (key && key !== repoKey(r.url)) links.set(key, r.id);
+    }
+  });
+  writeFileSync('data/forge-links.json', JSON.stringify(Object.fromEntries([...links].sort()), null, 0).replace(/","/g, '",\n"') + '\n');
+  console.log(`${links.size} links to other code hosts found in READMEs`);
 }
 
 // The project's own website: its og:image and favicon.

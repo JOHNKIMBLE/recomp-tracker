@@ -161,5 +161,82 @@
         "url": "https://bryanthaboi.github.io/gen1recomp-mod-index/"
       }
     ]
+  },
+  {
+    "id": "fe3h-recomp-onerag90",
+    "game": "Fire Emblem: Three Houses",
+    "console": "Switch",
+    "project": "FE3H Recomp",
+    "url": "https://git.onerag90.de/recomps/fe3h-recomp",
+    "method": "Static recompilation",
+    "stage": "Working",
+    "stageWhy": "the README calls it playable",
+    "platforms": [
+      "Windows",
+      "Linux"
+    ],
+    "note": "Native PC build of Three Houses based on LAS Recomp, with a Vulkan renderer and 60 fps. Hosted on the developer's own server. Needs your own copy, version 1.2.0."
+  },
+  {
+    "id": "perfect-dark-decomp",
+    "game": "Perfect Dark",
+    "console": "N64",
+    "project": "perfect-dark",
+    "url": "https://gitlab.com/ryandwyer/perfect-dark",
+    "method": "Decompilation",
+    "stage": "Unconfirmed",
+    "platforms": [],
+    "note": "The original decompilation of Perfect Dark for the N64, which the PC ports are built on."
+  },
+  {
+    "id": "goldeneye-src-decomp",
+    "game": "GoldenEye 007",
+    "console": "N64",
+    "project": "goldeneye_src",
+    "url": "https://gitlab.com/kholdfuzion/goldeneye_src",
+    "method": "Decompilation",
+    "stage": "Unconfirmed",
+    "platforms": [],
+    "note": "Decompilation of GoldenEye 007 for the N64."
+  },
+  {
+    "id": "gardens-of-kadesh",
+    "game": "Homeworld",
+    "console": "PC",
+    "project": "Gardens of Kadesh",
+    "url": "https://gitlab.com/gardens-of-kadesh/gardens-of-kadesh",
+    "method": "Native port",
+    "stage": "Unconfirmed",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux",
+      "Web"
+    ],
+    "note": "Port of the original 1999 Homeworld to modern Windows, macOS, Linux and web browsers."
+  },
+  {
+    "id": "asphalt8-vita",
+    "game": "Asphalt 8: Airborne",
+    "console": "Mobile",
+    "project": "asphalt8-vita",
+    "url": "https://gitlab.com/sexcurrybeats/asphalt8-vita",
+    "method": "Native port",
+    "stage": "Unconfirmed",
+    "platforms": [
+      "Console"
+    ],
+    "note": "Port of the Android version of Asphalt 8 to the PlayStation Vita."
+  },
+  {
+    "id": "pso-gc-decomp",
+    "game": "Phantasy Star Online Episode I & II",
+    "console": "GameCube",
+    "project": "pso-gc",
+    "url": "https://gitlab.com/mrb0nk500/pso-gc",
+    "method": "Decompilation",
+    "stage": "Unconfirmed",
+    "platforms": [],
+    "note": "Decompilation of the GameCube version of Phantasy Star Online."
   }
 ]
