@@ -2,13 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://johnkimble.github.io/recomp-tracker/</loc></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/</loc></url>
-<url><loc>https://johnkimble.github.io/recomp-tracker/game/syphon-filter/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://johnkimble.github.io/recomp-tracker/game/mario-bros/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://johnkimble.github.io/recomp-tracker/game/ssx/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://johnkimble.github.io/recomp-tracker/game/batman-arkham-city/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://johnkimble.github.io/recomp-tracker/game/midnight-club-los-angeles-complete-edition/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://johnkimble.github.io/recomp-tracker/game/orbitals/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://johnkimble.github.io/recomp-tracker/game/silent-hill-3/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://johnkimble.github.io/recomp-tracker/game/littlebigplanet/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://johnkimble.github.io/recomp-tracker/game/finalburn-neo/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://johnkimble.github.io/recomp-tracker/game/bloodborne/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://johnkimble.github.io/recomp-tracker/game/geometry-wars-retro-evolved-2/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/animal-crossing-new-horizons/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/hollow-knight-silksong/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/pokemon-legends-z-a/</loc><lastmod>2026-12-23</lastmod></url>
@@ -16,6 +13,26 @@
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/super-mario-odyssey/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/the-legend-of-zelda-breath-of-the-wild/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/the-legend-of-zelda-tears-of-the-kingdom/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://johnkimble.github.io/recomp-tracker/game/splinter-cell-blacklist/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://johnkimble.github.io/recomp-tracker/game/gunvalkyrie/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://johnkimble.github.io/recomp-tracker/game/capcom-vs-snk-2/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://johnkimble.github.io/recomp-tracker/game/breath-of-fire/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://johnkimble.github.io/recomp-tracker/game/the-sims-2/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://johnkimble.github.io/recomp-tracker/game/xenoblade-chronicles-3/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://johnkimble.github.io/recomp-tracker/game/rayman-3-hd/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://johnkimble.github.io/recomp-tracker/game/shaolin/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://johnkimble.github.io/recomp-tracker/game/halo-3/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://johnkimble.github.io/recomp-tracker/game/halo-3-odst/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://johnkimble.github.io/recomp-tracker/game/rock-band-4/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://johnkimble.github.io/recomp-tracker/game/syphon-filter/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://johnkimble.github.io/recomp-tracker/game/mario-party-2/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://johnkimble.github.io/recomp-tracker/game/mario-party-1/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://johnkimble.github.io/recomp-tracker/game/mario-bros/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://johnkimble.github.io/recomp-tracker/game/ssx/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://johnkimble.github.io/recomp-tracker/game/batman-arkham-city/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://johnkimble.github.io/recomp-tracker/game/midnight-club-los-angeles-complete-edition/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://johnkimble.github.io/recomp-tracker/game/orbitals/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://johnkimble.github.io/recomp-tracker/game/silent-hill-3/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/star-fox-assault/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/ssx-3/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/motocross-madness-2/</loc><lastmod>2026-12-23</lastmod></url>
@@ -41,20 +58,16 @@
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/luigis-mansion-3/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/bayonetta-2/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/bayonetta-3/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://johnkimble.github.io/recomp-tracker/game/finalburn-neo/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/grand-theft-auto-liberty-city-stories/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://johnkimble.github.io/recomp-tracker/game/breath-of-fire/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/toca-race-driver-3/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/fire-emblem-fortunes-weave/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/harry-potter-and-the-goblet-of-fire/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/sega-gt-online/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/virtua-striker-4/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/tokyo-xtreme-racer-drift-2/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://johnkimble.github.io/recomp-tracker/game/halo-3/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/mario-party-3/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/tenchu-stealth-assassins/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/toca-race-driver-2/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://johnkimble.github.io/recomp-tracker/game/xenoblade-chronicles-3/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/theme-park-world/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/black/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/import-tuner-challenge/</loc><lastmod>2026-12-23</lastmod></url>
@@ -83,11 +96,8 @@
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/bakugan-battle-brawlers/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/spectral-force-3/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/mlb-the-show-20-mlb-the-show-21-mlb-the-show-22-mlb-the-show-23-mlb-th/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://johnkimble.github.io/recomp-tracker/game/mario-party-1/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://johnkimble.github.io/recomp-tracker/game/mario-party-2/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/spartan-total-warrior/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/gran-turismo-5/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://johnkimble.github.io/recomp-tracker/game/gunvalkyrie/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/sonic-free-riders/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/betrayal-at-krondor/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/the-house-of-the-dead-4/</loc><lastmod>2026-12-23</lastmod></url>
@@ -135,7 +145,6 @@
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/castlevania-64/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/toy-story-2-buzz-lightyear-to-the-rescue/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/the-legend-of-zelda-a-link-between-worlds/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://johnkimble.github.io/recomp-tracker/game/splinter-cell-blacklist/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/wrc-rally-evolved/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/sega-rally-2006/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/tokyo-xtreme-racer-drift/</loc><lastmod>2026-12-23</lastmod></url>
@@ -161,7 +170,6 @@
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/jet-set-radio-future/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/chuchu-rocket/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/despiria/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://johnkimble.github.io/recomp-tracker/game/geometry-wars-retro-evolved-2/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/nhl-19/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/nhl-20/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/mechassault/</loc><lastmod>2026-12-23</lastmod></url>
@@ -195,7 +203,6 @@
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/final-fantasy-xi-online/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/armored-core-3/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/disneys-extreme-skate-adventure/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://johnkimble.github.io/recomp-tracker/game/littlebigplanet/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/marvel-vs-capcom-2/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/new-super-mario-bros-u/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/mario-and-luigi-dream-team/</loc><lastmod>2026-12-23</lastmod></url>
@@ -238,7 +245,6 @@
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/pokemon-pokopia/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/snipperclips/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/bayonetta/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://johnkimble.github.io/recomp-tracker/game/bloodborne/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/pokemon-black/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/k-on-houkago-live/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/gran-turismo-3-a-spec/</loc><lastmod>2026-12-23</lastmod></url>
@@ -298,7 +304,6 @@
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/killer-is-dead/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/mario-kart-wii/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/the-legend-of-zelda-majoras-mask/</loc><lastmod>2026-12-22</lastmod></url>
-<url><loc>https://johnkimble.github.io/recomp-tracker/game/rock-band-4/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/spikeout-final-edition/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/onechanbara-bikini-samurai-squad/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/ninja-gaiden-ii/</loc><lastmod>2026-12-22</lastmod></url>
@@ -464,7 +469,6 @@
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/breath-of-fire-dragon-quarter/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/donkey-kong-country-tropical-freeze/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/pokemon-stadium-2/</loc><lastmod>2026-12-22</lastmod></url>
-<url><loc>https://johnkimble.github.io/recomp-tracker/game/halo-3-odst/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/secret-of-evermore/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/gravity-rush-remastered/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/disgaea-d2-a-brighter-darkness/</loc><lastmod>2026-12-22</lastmod></url>
@@ -513,7 +517,6 @@
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/guitar-hero/</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/kofxi-port/</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/tekken-tag-tournament-2/</loc><lastmod>2026-12-21</lastmod></url>
-<url><loc>https://johnkimble.github.io/recomp-tracker/game/the-sims-2/</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/the-elder-scrolls-v-skyrim/</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/grand-theft-auto-vi/</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/lagoon/</loc><lastmod>2026-12-21</lastmod></url>
@@ -809,7 +812,6 @@
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/arms/</loc><lastmod>2026-12-19</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/crimson-sea/</loc><lastmod>2026-12-19</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/dwe/</loc><lastmod>2026-12-19</lastmod></url>
-<url><loc>https://johnkimble.github.io/recomp-tracker/game/capcom-vs-snk-2/</loc><lastmod>2026-12-19</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/mother/</loc><lastmod>2026-12-19</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/stunt-race-fx/</loc><lastmod>2026-12-19</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/drakengard-3/</loc><lastmod>2026-12-19</lastmod></url>
@@ -1060,7 +1062,6 @@
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/mortal-kombat-komplete-edition/</loc><lastmod>2026-12-16</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/final-fantasy-iii/</loc><lastmod>2026-12-16</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/sonic-shuffle/</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://johnkimble.github.io/recomp-tracker/game/rayman-3-hd/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/tokyo-ghoul-jail/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/tales-of-destiny/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/teenage-mutant-ninja-turtles/</loc><lastmod>2026-12-15</lastmod></url>
@@ -1552,7 +1553,6 @@
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/eyetoy-play/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/wwe-13/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/far-cry-instincts-predator/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://johnkimble.github.io/recomp-tracker/game/shaolin/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/dead-or-alive-xtreme-3-fortune/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/jikkyou-oshaberi-parodius/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://johnkimble.github.io/recomp-tracker/game/outpost-kaloki-x/</loc><lastmod>2026-12-03</lastmod></url>
