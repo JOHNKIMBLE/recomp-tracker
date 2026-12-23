@@ -54,25 +54,20 @@
  "codeberg.org/forgejo/forgejo": {
   "homepage": "https://forgejo.org",
   "archived": false,
-  "lastCommit": "2026-12-23T21:29:15+01:00",
-  "stars": 5973,
+  "lastCommit": "2026-12-23T23:27:42+01:00",
+  "stars": 5972,
   "repoState": "ok",
   "avatar": "https://codeberg.org/avatars/dae8ab126a96f6fbd6942cf08ab92382",
   "readmeShot": null,
   "readmeLogo": null,
   "readmeMenu": null,
   "moved": null,
-  "readmeHead": " \n     \n     Welcome to Forgejo \n \n\nHi there! Tired of big platforms playing monopoly?\nProviding Git hosting for your project, friends, company or community?\n**Forgejo** (/for'd&#865;ʒe.jo/ inspired by forĝejo – the Esperanto word for *forge*) has you covered with its intuitive interface,\nlight and easy hosting and a lot of built-in functionality.\n\nForgejo was [created in 2022](https://forgejo.org/2022-12-15-hello-forgejo/)\nbecause we think that the project should be owned by an independent community.\nIf you second that, then Forgejo is for you!\nOur promise: **Independent Free/Libre Software forever!**\n\n## What does Forgejo offer?\n\nIf you like any of the following, Forgejo is literally meant for you:\n\n- Lightweight: Forgejo can easily be hosted on nearly **every machine**.\n  Running on a Raspberry? Small cloud instance? No problem!\n- Project management: Besides Git hosting, Forgejo offers issues,\n  pull requests, wikis, kanban boards and much more to **coordinate with your team**.\n- Publishing: Have something to share? Use **releases** to host your software for download,\n  or use the **package registry** to publish it for docker, npm and many other package managers.\n- Customizable: Want to change your look? Change some settings?\n  There are many **config switches** to make Forgejo work exactly like you want.\n- Powerful: Organizations & team permissions, CI integration, Code Search, LDAP, OAuth and much more.\n  If you have **advanced needs**, Forgejo has you covered.\n- Privacy: From update checker to default settings: Forgejo is built to be **privacy first** for you and your crew.\n- Federation: (WIP) We are actively working to connect software forges with each other through **ActivityPub**,\n  and create a collaborative network of personal instances.\n\n## Learn more\n\nDive into the [documentation](https://forgejo.org/docs/latest/), subscribe to releases and blog post on [our website](https://forgejo.org),  find us on the Fediverse  or hop into [our Matrix room](https://matrix.to/#/#forgejo-chat:matrix.org) if you have any questions or want to get involved.\n\n## License\n\nForgejo is distributed under the terms of the [GPL version 3.0](LICENSE) or any later version.\n\nThe agreement for this license [was documented in June 2023](https://codeberg.org/forgejo/governance/pulls/24) and implemented during the development of Forgejo v9.0. All Forgejo versions before v9.0 are distributed under the MIT license.\n\n## Get involved\n\nIf you are interested in making Forgejo better, either by reporting a bug or by changing the governance, please [take a look at the contribution guide](CONTRIBUTING.md).\n",
-  "readmeFull": "<div align=\"center\">\n    <img src=\"./assets/logo.svg\" alt=\"\" width=\"192\" align=\"center\" />\n    <h1 align=\"center\">Welcome to Forgejo</h1>\n</div>\n\nHi there! Tired of big platforms playing monopoly?\nProviding Git hosting for your project, friends, company or community?\n**Forgejo** (/for'd&#865;ʒe.jo/ inspired by forĝejo – the Esperanto word for *forge*) has you covered with its intuitive interface,\nlight and easy hosting and a lot of built-in functionality.\n\nForgejo was [created in 2022](https://forgejo.org/2022-12-15-hello-forgejo/)\nbecause we think that the project should be owned by an independent community.\nIf you second that, then Forgejo is for you!\nOur promise: **Independent Free/Libre Software forever!**\n\n## What does Forgejo offer?\n\nIf you like any of the following, Forgejo is literally meant for you:\n\n- Lightweight: Forgejo can easily be hosted on nearly **every machine**.\n  Running on a Raspberry? Small cloud instance? No problem!\n- Project management: Besides Git hosting, Forgejo offers issues,\n  pull requests, wikis, kanban boards and much more to **coordinate with your team**.\n- Publishing: Have something to share? Use **releases** to host your software for download,\n  or use the **package registry** to publish it for docker, npm and many other package managers.\n- Customizable: Want to change your look? Change some settings?\n  There are many **config switches** to make Forgejo work exactly like you want.\n- Powerful: Organizations & team permissions, CI integration, Code Search, LDAP, OAuth and much more.\n  If you have **advanced needs**, Forgejo has you covered.\n- Privacy: From update checker to default settings: Forgejo is built to be **privacy first** for you and your crew.\n- Federation: (WIP) We are actively working to connect software forges with each other through **ActivityPub**,\n  and create a collaborative network of personal instances.\n\n## Learn more\n\nDive into the [documentation](https://forgejo.org/docs/latest/), subscribe to releases and blog post on [our website](https://forgejo.org), <a href=\"https://floss.social/@forgejo\" rel=\"me\">find us on the Fediverse</a> or hop into [our Matrix room](https://matrix.to/#/#forgejo-chat:matrix.org) if you have any questions or want to get involved.\n\n## License\n\nForgejo is distributed under the terms of the [GPL version 3.0](LICENSE) or any later version.\n\nThe agreement for this license [was documented in June 2023](https://codeberg.org/forgejo/governance/pulls/24) and implemented during the development of Forgejo v9.0. All Forgejo versions before v9.0 are distributed under the MIT license.\n\n## Get involved\n\nIf you are interested in making Forgejo better, either by reporting a bug or by changing the governance, please [take a look at the contribution guide](CONTRIBUTING.md).\n",
-  "community": [
-   {
-    "url": "https://matrix.to/#/#forgejo-chat:matrix.org",
-    "label": "Matrix"
-   }
-  ],
+  "readmeHead": "",
+  "readmeFull": "",
+  "community": [],
   "facts": [],
   "description": "Beyond coding. We forge.",
-  "intro": "Hi there! Tired of big platforms playing monopoly? Providing Git hosting for your project, friends, company or community?",
+  "intro": null,
   "readmeNeeds": null,
   "gfx": [],
   "kits": [],
@@ -84,151 +79,15 @@
   ],
   "shots": [],
   "trailer": null,
-  "readmeDocs": "https://forgejo.org/docs/latest/",
+  "readmeDocs": null,
   "created": "2022-11-06T07:24:57+01:00",
   "language": "Go",
-  "files": [
-   ".air.toml",
-   ".deadcode-out",
-   ".devcontainer",
-   ".dockerignore",
-   ".editorconfig",
-   ".envrc.example",
-   ".forgejo",
-   ".gitattributes",
-   ".gitignore",
-   ".gitmodules",
-   ".gitpod.yml",
-   ".golangci.yml",
-   ".ignore",
-   ".mailmap",
-   ".markdownlint.yaml",
-   ".mockery.yml",
-   ".node-version",
-   ".npmrc",
-   ".release-notes-assistant.yaml",
-   ".semgrep",
-   ".spectral.yaml",
-   ".yamllint.yaml",
-   "BSDmakefile",
-   "CODEOWNERS",
-   "CONTRIBUTING.md",
-   "DCO",
-   "Dockerfile",
-   "Dockerfile.rootless",
-   "LICENSE",
-   "Makefile",
-   "README.md",
-   "RELEASE-NOTES.md",
-   "assets",
-   "build",
-   "cmd",
-   "contrib",
-   "custom",
-   "docker",
-   "eslint.config.ts",
-   "flake.lock",
-   "flake.nix",
-   "go.mod",
-   "go.sum",
-   "main.go",
-   "manifest.scm",
-   "models",
-   "modules",
-   "options",
-   "package-lock.json",
-   "package.json",
-   "playwright.config.ts",
-   "public",
-   "release-notes-assistant.sh",
-   "release-notes-published",
-   "release-notes",
-   "releases",
-   "routers",
-   "services",
-   "shell.nix",
-   "stylelint.config.ts",
-   "tailwind.config.ts",
-   "templates",
-   "tests",
-   "tools",
-   "tsconfig.json",
-   "vitest.config.ts",
-   "web_src",
-   "webpack.config.ts"
-  ],
+  "files": [],
   "releases": 133,
   "issues": "https://codeberg.org/forgejo/forgejo/issues",
-  "openIssues": 1739,
+  "openIssues": 1738,
   "firstRelease": null,
-  "forkOf": null,
-  "version": "v17.0.5",
-  "released": "2026-12-23T22:22:30+01:00",
-  "releaseUrl": "https://codeberg.org/forgejo/forgejo/releases/tag/v17.0.5",
-  "prerelease": false,
-  "versionFrom": "release",
-  "notes": "See https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md",
-  "assets": [
-   "forgejo-17.0.5-linux-amd64",
-   "forgejo-17.0.5-linux-amd64.asc",
-   "forgejo-17.0.5-linux-amd64.sha256",
-   "forgejo-17.0.5-linux-amd64.xz",
-   "forgejo-17.0.5-linux-amd64.xz.asc",
-   "forgejo-17.0.5-linux-amd64.xz.sha256",
-   "forgejo-17.0.5-linux-arm-6",
-   "forgejo-17.0.5-linux-arm-6.asc",
-   "forgejo-17.0.5-linux-arm-6.sha256",
-   "forgejo-17.0.5-linux-arm-6.xz",
-   "forgejo-17.0.5-linux-arm-6.xz.asc",
-   "forgejo-17.0.5-linux-arm-6.xz.sha256",
-   "forgejo-17.0.5-linux-arm64",
-   "forgejo-17.0.5-linux-arm64.asc",
-   "forgejo-17.0.5-linux-arm64.sha256",
-   "forgejo-17.0.5-linux-arm64.xz",
-   "forgejo-17.0.5-linux-arm64.xz.asc",
-   "forgejo-17.0.5-linux-arm64.xz.sha256",
-   "forgejo-src-17.0.5.tar.gz",
-   "forgejo-src-17.0.5.tar.gz.asc",
-   "forgejo-src-17.0.5.tar.gz.sha256"
-  ],
-  "build": {
-   "files": [
-    {
-     "name": "forgejo-17.0.5-linux-amd64",
-     "size": 122862152,
-     "os": "Linux"
-    },
-    {
-     "name": "forgejo-17.0.5-linux-amd64.xz",
-     "size": 36432736,
-     "os": "Linux"
-    },
-    {
-     "name": "forgejo-17.0.5-linux-arm-6",
-     "size": 113836944,
-     "os": "Linux"
-    },
-    {
-     "name": "forgejo-17.0.5-linux-arm-6.xz",
-     "size": 33150516,
-     "os": "Linux"
-    },
-    {
-     "name": "forgejo-17.0.5-linux-arm64",
-     "size": 114443040,
-     "os": "Linux"
-    },
-    {
-     "name": "forgejo-17.0.5-linux-arm64.xz",
-     "size": 32624024,
-     "os": "Linux"
-    }
-   ],
-   "mb": {
-    "Linux": 117
-   }
-  },
-  "downloads": 149
+  "forkOf": null
  },
  "codeberg.org/heathercat123/paws-decomp": {
   "homepage": null,
@@ -286,17 +145,12 @@
   "readmeLogo": null,
   "readmeMenu": null,
   "moved": null,
-  "readmeHead": "# Jet Set Radio Future North American Standalone Decompilation\nA matching decompilation of the Xbox game Jet Set Radio Future.\n\n## Progress\n- Delinking progress: 2.39% (61640 out of 2574172 bytes in XBE address space)\n- Decompilation progress: 62.59% fuzzy match of bytes delinked so far,\n  **1.50%** of whole XBE\n\n## Roadmap\nThe approach of this decompilation is to:\n1. Delink the JSRF executable (`default.xbe`) into object files, each\n   representing a single C++ source file\n2. Decompile the object files into C++ code that produces matching object files\n3. Link the object files into a Windows executable (n.b. this would not be\n   runnable on Windows)\n4. Repackage the Windows executable into a working Xbox executable\n\nWe are currently engaging in the first two steps simultaneously, decompiling\ncode as it's delinked.  Further details on these steps can be found in the\n[contribution guide](documentation/gettingstarted.md).  Step 3 uses the linker\nfrom the same Visual C++ 7.0 already used to compile object files.  Step 4 uses\nthe `cxbe` tool found in e.g. [nxdk](https://github.com/XboxDev/nxdk).\n\n## Contributing\nAnybody interested in joining the effort is welcome to read the\n[contribution guide](documentation/gettingstarted.md).  Those looking to get in\ncontact with other contributors can post to\n[the repository's issue tracker](https://codeberg.org/KeybadeBlox/JSRF-Decompilation/issues)\nor join the [JSRF Reverse Engineering Discord](https://discord.gg/kYEm5jz).\n\n### Use of Language Models\nPlease be aware that the use of large language models (\"LLMs,\" or \"generative\nAI\" more generally) is disallowed from this repository.  This policy aims to\nfavour developing long-term expertise and trust in contributors (see the\nconcept of\n[\"Contributor Poker\"](https://kristoff.it/blog/contributor-poker-and-ai/))\nwhile maintaining good will with those among potential contributors and the\npublic that have come to associate \"vibecoded\" with poor quality or object to\nits use on ethical grounds.\n\nForking this repository is of course allowed for any reason, but if you do so\nto unleash an agent upon it, please do not attempt to merge the results\nupstream, as the merge request will not be accepted.\n",
-  "readmeFull": "# Jet Set Radio Future North American Standalone Decompilation\nA matching decompilation of the Xbox game Jet Set Radio Future.\n\n## Progress\n- Delinking progress: 2.39% (61640 out of 2574172 bytes in XBE address space)\n- Decompilation progress: 62.59% fuzzy match of bytes delinked so far,\n  **1.50%** of whole XBE\n\n## Roadmap\nThe approach of this decompilation is to:\n1. Delink the JSRF executable (`default.xbe`) into object files, each\n   representing a single C++ source file\n2. Decompile the object files into C++ code that produces matching object files\n3. Link the object files into a Windows executable (n.b. this would not be\n   runnable on Windows)\n4. Repackage the Windows executable into a working Xbox executable\n\nWe are currently engaging in the first two steps simultaneously, decompiling\ncode as it's delinked.  Further details on these steps can be found in the\n[contribution guide](documentation/gettingstarted.md).  Step 3 uses the linker\nfrom the same Visual C++ 7.0 already used to compile object files.  Step 4 uses\nthe `cxbe` tool found in e.g. [nxdk](https://github.com/XboxDev/nxdk).\n\n## Contributing\nAnybody interested in joining the effort is welcome to read the\n[contribution guide](documentation/gettingstarted.md).  Those looking to get in\ncontact with other contributors can post to\n[the repository's issue tracker](https://codeberg.org/KeybadeBlox/JSRF-Decompilation/issues)\nor join the [JSRF Reverse Engineering Discord](https://discord.gg/kYEm5jz).\n\n### Use of Language Models\nPlease be aware that the use of large language models (\"LLMs,\" or \"generative\nAI\" more generally) is disallowed from this repository.  This policy aims to\nfavour developing long-term expertise and trust in contributors (see the\nconcept of\n[\"Contributor Poker\"](https://kristoff.it/blog/contributor-poker-and-ai/))\nwhile maintaining good will with those among potential contributors and the\npublic that have come to associate \"vibecoded\" with poor quality or object to\nits use on ethical grounds.\n\nForking this repository is of course allowed for any reason, but if you do so\nto unleash an agent upon it, please do not attempt to merge the results\nupstream, as the merge request will not be accepted.\n",
-  "community": [
-   {
-    "url": "https://discord.gg/kYEm5jz",
-    "label": "Discord"
-   }
-  ],
+  "readmeHead": "",
+  "readmeFull": "",
+  "community": [],
   "facts": [],
   "description": "Decompilation project for North American standalone release of Jet Set Radio Future",
-  "intro": "We are currently engaging in the first two steps simultaneously, decompiling code as it's delinked.",
+  "intro": null,
   "readmeNeeds": null,
   "gfx": [],
   "kits": [],
@@ -306,14 +160,7 @@
   "readmeDocs": null,
   "created": "2025-12-11T04:38:43+01:00",
   "language": "C++",
-  "files": [
-   ".gitignore",
-   "LICENSE",
-   "decompile",
-   "documentation",
-   "ghidra",
-   "readme.md"
-  ],
+  "files": [],
   "releases": 0,
   "issues": "https://codeberg.org/KeybadeBlox/JSRF-Decompilation/issues",
   "openIssues": 0,
@@ -393,46 +240,8 @@
   "releases": 17,
   "issues": "https://codeberg.org/Librelancer/Librelancer/issues",
   "openIssues": 89,
-  "firstRelease": "2017-03-17T11:08:23+01:00",
-  "forkOf": null,
-  "version": "2025.11",
-  "released": "2025-11-07T12:18:55+01:00",
-  "releaseUrl": "https://codeberg.org/Librelancer/Librelancer/releases/tag/2025.11",
-  "prerelease": false,
-  "versionFrom": "release",
-  "notes": "Librelancer 2025.11 is here, with a big set of fixes and features since 2024.06.3!\r\n\r\n**NOTE: Ubuntu builds are compiled on 24.04, distributions older than this need to compile from source.**\r\n\r\n## LancerEdit\r\n\r\nGeneral:\r\n\r\n- 3D viewports now take up more of the screen\r\n- Status bar can be disabled for more screen real-estate\r\n- VMeshData nodes can have their material names edited directly.\r\n- LancerEdit interface rendering is optimised somewhat, improving performance on low-power platforms e.g. Pi 5\r\n- Text rendering of the interface is improved\r\n- LancerEdit is now aware of DPI over multiple monitors, with dynamic scaling.\r\n- Configurable style for vertical tabs (icon+text vs icon only).\r\n\r\nUtf Tab:\r\n\r\n- Add functionality to sort children by name in node.\r\n\r\nModel Viewer:\r\n\r\n- Workaround added for MS3D exported models with 0 bounding box/radius. If your model has these issues, please export to .lgb and re-import with LancerEdit to create a fixed model. \r\n- Depth range tuned based on model size, fixes display issues with very large models.\r\n- Normals view no longer crashes on models with no normals.\r\n- Basic authoring of pris/rev animations within the model viewer.\r\n\r\n\r\nModel Import/Export:\r\n\r\n- Blender 5.x is now supported\r\n- .blend exports sort objects into collections, and hide them respectively (thanks @IrateRedKite)\r\n- Animation import/export slightly more reliable. Feature is disabled by default due to poor mapping between FL, GLTF and Blender\r\n- Vertex colours supported correctly\r\n- Model importer is less likely to hang on invalid input or options.\r\n- Exporting .tga textures no longer flips incorrectly\r\n- VMeshWire input no longer snaps vertices incorrectly on very small models.\r\n- Scale more reliably applied on import.\r\n\r\nTextures:\r\n\r\n- Correctly limit .tga import to MIP9 max\r\n\r\nSystem Editor (beta!):\r\n\r\n- Dropdowns with searchable contents implemented for most selections.\r\n- Compressed thumbnail cache for archetype selection\r\n- Basic asteroid field editing for existing fields\r\n- Patrol path and zone creation on the 2D map (thanks @josbyte)\r\n- Add new infocards/strings when editing object properties (thanks @josbyte)\r\n- Convenience feature when selecting two objects to parent the child, and move it to a hardpoint on the parent.\r\n- Many bug fixes since 2024.06\r\n\r\nAudio Importer (new!):\r\n\r\n- Import audio files to Freelancer-compatible .wav files with MP3 compression\r\n- Fix existing mp3->.wav files by adding trimming info if present from the LAME encoder\r\n\r\n\r\nMission Script Editor (beta!):\r\n\r\n- New node-based editor for mission .ini files (thanks @Lazrius)\r\n\r\n\r\nMisc:\r\n\r\n- .frc resource files can be compiled, find the compiler in the Scripts menu.\r\n- vignetteparams.ini can be edited using an easier to read simple DSL, find the compiler in the Scripts menu.\r\n- State Graph tab can now edit.\r\n- Hash calculator tool added.\r\n\r\n\r\n## Game Engine\r\n\r\nGameplay:\r\n\r\n- More mission conditions implemented, the game is now playable from M01A, through to M01B then the pueblo section of M02 (bugs allowing).\r\n- Debris spawned by fuses has correct damage caps\r\n- Basic player statistics implemented (total play time, kills, sys/base/holes visited).\r\n- Basic undocking camera implemented\r\n- Tractor beams implemented\r\n- Cargo scanning implemented\r\n\r\n\r\nVideo:\r\n\r\n- Intro Movie playback is removed, pending a better implementation.\r\n\r\nAudio:\r\n\r\n- Attached effects on solars play sounds (thanks @Lazrius)\r\n- Sound engine now implements culling of sounds by distance and priority, with a new limit of up to 128 sounds playing concurrently.\r\n- Sounds now correctly mute at max distance.\r\n\r\nGeneral:\r\n\r\n- Transform3D introduced for position/rotation instead of full matrices.\r\n- Move to SDL3 by default. SDL2 still supported on Linux as a fallback.\r\n- Empty model nodes in .cmp no longer crash.\r\n- Sphere constructs in .cmp fixed\r\n\r\nRendering:\r\n\r\n- Move to [blurgtext](https://github.com/CallumDev/blurgtext) text rendering library on both Linux+Windows for consistency.\r\n- Shaders are rewritten in HLSL, paving the way for a future SDL_GPU backend.\r\n- Letterboxing in cutscenes is improved\r\n- Fix crash on drawing sun with no spines\r\n\r\nMultiplayer:\r\n\r\n- Implement partial world updates, allowing more NPCs than can fit in a packet to be alive at one time.\r\n\r\nDebug:\r\n\r\n- Objects list debug window (thanks @mrmbernardi)\r\n\r\n\r\n**Full Changelog**: https://github.com/Librelancer/Librelancer/compare/hotfix-2024.06.3...2025.11",
-  "assets": [
-   "librelancer-2025.11-ubuntu-amd64.tar.gz",
-   "librelancer-2025.11-win64.zip",
-   "librelancer-sdk-2025.11-ubuntu-amd64.tar.gz",
-   "librelancer-sdk-2025.11-win64.zip"
-  ],
-  "build": {
-   "files": [
-    {
-     "name": "librelancer-2025.11-ubuntu-amd64.tar.gz",
-     "size": 0,
-     "os": null
-    },
-    {
-     "name": "librelancer-2025.11-win64.zip",
-     "size": 0,
-     "os": "Windows"
-    },
-    {
-     "name": "librelancer-sdk-2025.11-ubuntu-amd64.tar.gz",
-     "size": 0,
-     "os": null
-    },
-    {
-     "name": "librelancer-sdk-2025.11-win64.zip",
-     "size": 0,
-     "os": "Windows"
-    }
-   ],
-   "mb": {}
-  },
-  "downloads": null
+  "firstRelease": null,
+  "forkOf": null
  },
  "codeberg.org/readeck/readeck": {
   "homepage": "https://readeck.org/",
@@ -441,16 +250,16 @@
   "stars": 1232,
   "repoState": "ok",
   "avatar": "https://codeberg.org/avatars/2d52edae96d1caaee38b81e76579cf1fed92ad5fd253fed2733d4f4851dce79e",
-  "readmeShot": "https://codeberg.org/readeck/readeck/raw/branch/main/screenshots/bookmark-list.webp",
+  "readmeShot": null,
   "readmeLogo": null,
   "readmeMenu": null,
   "moved": null,
-  "readmeHead": "# Readeck\n\n[ ](https://www.gnu.org/licenses/agpl-3.0)\n   \n\nReadeck is a simple web application that lets you save the\nprecious readable content of web pages you like and want to keep\nforever. \\\nSee it as a bookmark manager and a read later tool.\n\n \n\n## Contents\n\n- [AI Policy](#ai-policy)\n- [Features](#features)\n- [Installation](#how-to-test-or-install)\n- [FAQ](#faq)\n- [Under the hood](#under-the-hood)\n- [License](#license)\n\n## AI Policy\n\nAI is not welcome on this project. AI-made contributions will be ignored. Low effort security reports *will* be reviewed and, should they be valid, result in a fix without attribution.\n\n## Features\n\n### 🔖 Bookmarks\n\nLike a page you're reading? Paste the link in Readeck and you're done!\n\n### 📸 Articles, pictures and videos\n\nReadeck saves the readable content of web pages for you to read later. It also detects when a page is an image or a video and adapts its process accordingly.\n\n### ⭐ Labels, favorites, archives\n\nMove bookmarks to archives or favorites and add as many labels as you want.\n\n### 🖍️ Highlights\n\nHighlight and annotate the important content of your bookmarks to easily find it later.\n\n### 🗃️ Collections\n\nIf you need a dedicated section with all your bookmarks from the past 2 weeks labeled with \"cat\", Readeck lets you save this search query into a collection so you can access it later.\n\n### 📱 Smartphone applications\n\nSynchronize your bookmark collection on your phone with the [dedicated applications](https://readeck.org/en/apps).\n\n### 🧩 Browser Extension\n\nWant to keep something for later while browsing? No need to copy and paste a link. Install the browser extension and save bookmarks in one click!\n\n- [For Mozilla Firefox](https://addons.mozilla.org/en-US/firefox/addon/readeck/)\n- [For Google Chrome](https://chromewebstore.google.com/detail/readeck/jnmcpmfimecibicbojhopfkcbmkafhee)\n- [More Information and Source Code](https://codeberg.org/readeck/browser-extension)\n\n### 📖 E-Book export\n\nWhat's better than reading your collected articles on your e-reader? You can export any article to an e-book file (EPUB). You can even export a collection to a single book!\n\nOn top of that, you can directly access Readeck's catalog and collections from your e-reader if it supports OPDS.\n\n### 🔎 Full text search\n\nWhether you need to find a vague piece of text from an article, or all the articles with a specific label or from a specific website, we've got you covered!\n\n### 🚀 Fast!\n\nReadeck is a modern take on so-called boring, but proven, technology pieces. It guarantees very quick response times and a smooth user experience.\n\n### 🔒 Built for your privacy and long term archival\n\nWill this article you like be online next year? In 10 year? Maybe not; maybe it's all gone, text and images. For this reason, and for your privacy, text and images are all stored in your Readeck instance the moment you save a link.\n\nWith the exception of videos, not a single request is made from your browser to an external website.\n\n## How to test or install\n\nDone reading this promotional content? Good! Want to try Readeck on your laptop or a server? Even better!\n\n### Container\n\nTo install or test Readeck with Docker or Podman, simply run the image:\n\n```shell\ndocker run --rm -ti -p 8000:8000 -v readeck-data:/readeck codeberg.org/readeck/readeck:latest\n```\n\nYou'll find all the container images there: \\\n[https://codeberg.org/readeck/-/packages/container/readeck/latest](https://codeberg.org/readeck/-/packages/container/readeck/latest)\n\n### Binary file installation\n\nReadeck is distributed as a single binary file. Using it is almost as easy as a container.\n\n- Create a new directory\n  ```shell\n  mkdir -p readeck-install\n  cd readeck-install\n  ```\n- Download the file matching your system from the [last release](https://codeberg.org/readeck/readeck/releases)\n\n- Make this file executable\n- Launch Readeck with the `serve` argument, for example:\n  ```shell\n  ./readeck-0.9.1-linux-amd64 serve\n  ```\n\n### First time launch\n\nOnce Readeck has started, it is accessible at: \\\n**[http://localhost:8000/](http://localhost:8000/)**\n\n### Installation from source code\n\nInstalling from source can be useful to try out unreleased Readeck versions, or to set up a development environment for contributing code. For more information, see the [development documentation](https://readeck.org/en/docs/dev).\n\n### Build your own container image\n\nIf you'd like to build your own container image so you can get the most recent changes and/or help with testing, we provide a simple procedure.\n\nClone this repository and run the following command:\n\n```shell\ndocker build -t readeck -f tools/Containerfile .\n```\n\n### Installation for production\n\nIf you already know how to deploy containers on a server, installing Readeck for production should be quite straightforward. As for deploying to Linux servers with systemd and a reverse proxy, see the [deployment guide](https://readeck.org/en/docs/deploy).\n\n## FAQ\n\nPlease refer to the [FAQ on readeck.org](https://readeck.org/en/docs/faq).\n\n## Under the hood\n\nReadeck was born out of frustration (and COVID lock-downs) from the tools that don't save everything related to the saved content, primarily images.\nThis key principle guided every step of Readeck development.\n\n### The ZIP file\n\nEvery bookmark is stored in a single, immutable, ZIP file. Parts of this file (HTML content, images, etc.) are directly served by the application or converted to a web page or an e-book when needed.\n\n### A simple database\n\nReadeck has a very simple database schema with a few tables (and a bit of clever JSON fields here and there). The recommended database engine is SQLite for most installations.\n\n### A simple stack\n\nUnlike many modern web applications, Readeck is not a single page application built on top of an API with impossible to install dependencies and a mess of background processes.\n\nReadeck is written in [Go](https://go.dev/) and all its content is rendered server side with some interactivity brought by [Stimulus](https://stimulus.hotwired.dev/) and [Turbo](https://turbo.hotwired.dev/).\n\nThis has proven to be a great combination when performance really matters.\n\n### Contributing\n\nReadeck's simple stack means that the barrier to entry is relatively low when it comes to contributing to the Readeck project. Contributions are welcome by filing issues, participating in community discussions, submitting translations, and proposing changes to the source code. For more information, see the [documentation on contributing](https://readeck.org/en/contribute).\n\n## License\n\nReadeck is distributed under the terms of the [GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html). Here's a short summary of the license conditions:\n\n- Permissions\n  - **Commercial use** \\\n     The licensed material and derivatives may be used for commercial purposes.\n  - **Distribution** \\\n     The licensed material may be distributed.\n  - **Modification** \\\n     The licensed material may be modified.\n  - **Patent use** \\\n     This license provides an express grant of patent rights from contributors.\n  - **Private use** \\\n     The licensed material may be used and modified in private.\n- Conditions\n  - **Disclose source** \\\n    Source code must be made available when the licensed material is distributed.\n  - **License and copyright notice** \\\n    A copy of the license and copyright notice must be included with the licensed material.\n  - **Network use is distribution** \\\n    Users who interact with the licensed material via network are given the right to receive a copy of the source code.\n  - **Same license** \\\n    Modifications must be released under the same license when distributing the licensed material. In some cases a similar or related license may be used.\n  - **State changes** \\\n    Changes made to the licensed material must be documented.\n- Limitations\n  - **Liability** \\\n    This license includes a limitation of liability.\n  - **Warranty** \\\n    This license explic",
-  "readmeFull": "# Readeck\n\n[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)\n<a rel=\"me\" href=\"https://mastodon.online/@readeck\"><img src=\"https://img.shields.io/badge/%40readeck-blue?logo=mastodon&logoColor=%23fff&color=%236364ff\" alt=\"Follow on Mastodon\" /></a>\n\nReadeck is a simple web application that lets you save the\nprecious readable content of web pages you like and want to keep\nforever. \\\nSee it as a bookmark manager and a read later tool.\n\n![Readeck Bookmark List](./screenshots/bookmark-list.webp)\n\n## Contents\n\n- [AI Policy](#ai-policy)\n- [Features](#features)\n- [Installation](#how-to-test-or-install)\n- [FAQ](#faq)\n- [Under the hood](#under-the-hood)\n- [License](#license)\n\n## AI Policy\n\nAI is not welcome on this project. AI-made contributions will be ignored. Low effort security reports *will* be reviewed and, should they be valid, result in a fix without attribution.\n\n## Features\n\n### 🔖 Bookmarks\n\nLike a page you're reading? Paste the link in Readeck and you're done!\n\n### 📸 Articles, pictures and videos\n\nReadeck saves the readable content of web pages for you to read later. It also detects when a page is an image or a video and adapts its process accordingly.\n\n### ⭐ Labels, favorites, archives\n\nMove bookmarks to archives or favorites and add as many labels as you want.\n\n### 🖍️ Highlights\n\nHighlight and annotate the important content of your bookmarks to easily find it later.\n\n### 🗃️ Collections\n\nIf you need a dedicated section with all your bookmarks from the past 2 weeks labeled with \"cat\", Readeck lets you save this search query into a collection so you can access it later.\n\n### 📱 Smartphone applications\n\nSynchronize your bookmark collection on your phone with the [dedicated applications](https://readeck.org/en/apps).\n\n### 🧩 Browser Extension\n\nWant to keep something for later while browsing? No need to copy and paste a link. Install the browser extension and save bookmarks in one click!\n\n- [For Mozilla Firefox](https://addons.mozilla.org/en-US/firefox/addon/readeck/)\n- [For Google Chrome](https://chromewebstore.google.com/detail/readeck/jnmcpmfimecibicbojhopfkcbmkafhee)\n- [More Information and Source Code](https://codeberg.org/readeck/browser-extension)\n\n### 📖 E-Book export\n\nWhat's better than reading your collected articles on your e-reader? You can export any article to an e-book file (EPUB). You can even export a collection to a single book!\n\nOn top of that, you can directly access Readeck's catalog and collections from your e-reader if it supports OPDS.\n\n### 🔎 Full text search\n\nWhether you need to find a vague piece of text from an article, or all the articles with a specific label or from a specific website, we've got you covered!\n\n### 🚀 Fast!\n\nReadeck is a modern take on so-called boring, but proven, technology pieces. It guarantees very quick response times and a smooth user experience.\n\n### 🔒 Built for your privacy and long term archival\n\nWill this article you like be online next year? In 10 year? Maybe not; maybe it's all gone, text and images. For this reason, and for your privacy, text and images are all stored in your Readeck instance the moment you save a link.\n\nWith the exception of videos, not a single request is made from your browser to an external website.\n\n## How to test or install\n\nDone reading this promotional content? Good! Want to try Readeck on your laptop or a server? Even better!\n\n### Container\n\nTo install or test Readeck with Docker or Podman, simply run the image:\n\n```shell\ndocker run --rm -ti -p 8000:8000 -v readeck-data:/readeck codeberg.org/readeck/readeck:latest\n```\n\nYou'll find all the container images there: \\\n[https://codeberg.org/readeck/-/packages/container/readeck/latest](https://codeberg.org/readeck/-/packages/container/readeck/latest)\n\n### Binary file installation\n\nReadeck is distributed as a single binary file. Using it is almost as easy as a container.\n\n- Create a new directory\n  ```shell\n  mkdir -p readeck-install\n  cd readeck-install\n  ```\n- Download the file matching your system from the [last release](https://codeberg.org/readeck/readeck/releases)\n\n- Make this file executable\n- Launch Readeck with the `serve` argument, for example:\n  ```shell\n  ./readeck-0.9.1-linux-amd64 serve\n  ```\n\n### First time launch\n\nOnce Readeck has started, it is accessible at: \\\n**[http://localhost:8000/](http://localhost:8000/)**\n\n### Installation from source code\n\nInstalling from source can be useful to try out unreleased Readeck versions, or to set up a development environment for contributing code. For more information, see the [development documentation](https://readeck.org/en/docs/dev).\n\n### Build your own container image\n\nIf you'd like to build your own container image so you can get the most recent changes and/or help with testing, we provide a simple procedure.\n\nClone this repository and run the following command:\n\n```shell\ndocker build -t readeck -f tools/Containerfile .\n```\n\n### Installation for production\n\nIf you already know how to deploy containers on a server, installing Readeck for production should be quite straightforward. As for deploying to Linux servers with systemd and a reverse proxy, see the [deployment guide](https://readeck.org/en/docs/deploy).\n\n## FAQ\n\nPlease refer to the [FAQ on readeck.org](https://readeck.org/en/docs/faq).\n\n## Under the hood\n\nReadeck was born out of frustration (and COVID lock-downs) from the tools that don't save everything related to the saved content, primarily images.\nThis key principle guided every step of Readeck development.\n\n### The ZIP file\n\nEvery bookmark is stored in a single, immutable, ZIP file. Parts of this file (HTML content, images, etc.) are directly served by the application or converted to a web page or an e-book when needed.\n\n### A simple database\n\nReadeck has a very simple database schema with a few tables (and a bit of clever JSON fields here and there). The recommended database engine is SQLite for most installations.\n\n### A simple stack\n\nUnlike many modern web applications, Readeck is not a single page application built on top of an API with impossible to install dependencies and a mess of background processes.\n\nReadeck is written in [Go](https://go.dev/) and all its content is rendered server side with some interactivity brought by [Stimulus](https://stimulus.hotwired.dev/) and [Turbo](https://turbo.hotwired.dev/).\n\nThis has proven to be a great combination when performance really matters.\n\n### Contributing\n\nReadeck's simple stack means that the barrier to entry is relatively low when it comes to contributing to the Readeck project. Contributions are welcome by filing issues, participating in community discussions, submitting translations, and proposing changes to the source code. For more information, see the [documentation on contributing](https://readeck.org/en/contribute).\n\n## License\n\nReadeck is distributed under the terms of the [GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html). Here's a short summary of the license conditions:\n\n- Permissions\n  - **Commercial use** \\\n     The licensed material and derivatives may be used for commercial purposes.\n  - **Distribution** \\\n     The licensed material may be distributed.\n  - **Modification** \\\n     The licensed material may be modified.\n  - **Patent use** \\\n     This license provides an express grant of patent rights from contributors.\n  - **Private use** \\\n     The licensed material may be used and modified in private.\n- Conditions\n  - **Disclose source** \\\n    Source code must be made available when the licensed material is distributed.\n  - **License and copyright notice** \\\n    A copy of the license and copyright notice must be included with the licensed material.\n  - **Network use is distribution** \\\n    Users who interact with the licensed material via network are given the right to receive a copy of the source code.\n  - **Same license** \\\n    Modifications must be released under the same license when distributing the licensed material. In some cases a similar or related license may be used.\n  - **State changes** \\\n    Changes made to the licensed material must be documented.\n- Limitations\n  - **Liability** \\\n    This license includes a limitation of liability.\n  - **Warranty** \\\n    This license explicitly states that it does NOT provide any warranty.\n",
+  "readmeHead": "",
+  "readmeFull": "",
   "community": [],
   "facts": [],
   "description": "Readeck is a simple web application that lets you save the precious readable content of web pages you like and want to keep forever.",
-  "intro": "Readeck is a simple web application that lets you save the precious readable content of web pages you like and want to keep forever. \\ See it as a bookmark manager and a read later tool.",
+  "intro": null,
   "readmeNeeds": null,
   "gfx": [],
   "kits": [],
@@ -459,126 +268,17 @@
    "web",
    "readability"
   ],
-  "shots": [
-   "https://codeberg.org/readeck/readeck/raw/branch/main/screenshots/bookmark-list.webp"
-  ],
+  "shots": [],
   "trailer": null,
   "readmeDocs": null,
   "created": "2021-03-20T14:29:53+01:00",
   "language": "Go",
-  "files": [
-   ".dockerignore",
-   ".forgejo",
-   ".gitattributes",
-   ".gitignore",
-   ".golangci.yml",
-   "CHANGELOG.md",
-   "CODE_OF_CONDUCT.md",
-   "LICENSE",
-   "LICENSES",
-   "Makefile",
-   "README.md",
-   "REUSE.toml",
-   "assets",
-   "components",
-   "configs",
-   "docs",
-   "go.mod",
-   "go.sum",
-   "internal",
-   "locales",
-   "main.go",
-   "pkg",
-   "screenshots",
-   "tools",
-   "web"
-  ],
+  "files": [],
   "releases": 53,
   "issues": "https://codeberg.org/readeck/readeck/issues",
   "openIssues": 207,
   "firstRelease": null,
-  "forkOf": null,
-  "version": "0.23.6",
-  "released": "2026-11-21T17:42:45+01:00",
-  "releaseUrl": "https://codeberg.org/readeck/readeck/releases/tag/0.23.6",
-  "prerelease": false,
-  "versionFrom": "release",
-  "notes": "Release notes: https://readeck.org/en/blog/202608-readeck-23/\r\n\r\n### Security\r\n- Denied IP ranges are now checked during network dial. [Reported by bots](https://codeberg.org/readeck/readeck/pulls/1391).\r\n\r\n### Changed\r\n- Updated Go to 1.27.10\r\n\r\n### Fixed\r\n- Support \"name\" attribute in heading anchors, by [@mislav](https://codeberg.org/mislav)\r\n- Assets build on windows, by [@nalhe](https://codeberg.org/nalhe)\r\n- Always wrap extracted content in a unique HTML body element, by [@mislav](https://codeberg.org/mislav)\r\n- Content-Type when rendering Turbo responses, by [@mislav](https://codeberg.org/mislav)\r\n- Prevent scroll position shifting when updating turbo-frames on webkit, by [@mislav](https://codeberg.org/mislav)\r\n- Chrome grid layout bug with bookmark card width, by [@peroksid](https://codeberg.org/peroksid) and [@mislav](https://codeberg.org/mislav)\r\n- healthcheck command with unix socket",
-  "assets": [
-   "readeck-0.23.6-freebsd-amd64",
-   "readeck-0.23.6-freebsd-amd64.sha256",
-   "readeck-0.23.6-linux-386",
-   "readeck-0.23.6-linux-386.sha256",
-   "readeck-0.23.6-linux-amd64",
-   "readeck-0.23.6-linux-amd64.sha256",
-   "readeck-0.23.6-linux-arm-5",
-   "readeck-0.23.6-linux-arm-5.sha256",
-   "readeck-0.23.6-linux-arm64",
-   "readeck-0.23.6-linux-arm64.sha256",
-   "readeck-0.23.6-macos-amd64",
-   "readeck-0.23.6-macos-amd64.sha256",
-   "readeck-0.23.6-macos-arm64",
-   "readeck-0.23.6-macos-arm64.sha256",
-   "readeck-0.23.6-windows-386.exe",
-   "readeck-0.23.6-windows-386.exe.sha256",
-   "readeck-0.23.6-windows-amd64.exe",
-   "readeck-0.23.6-windows-amd64.exe.sha256"
-  ],
-  "build": {
-   "files": [
-    {
-     "name": "readeck-0.23.6-freebsd-amd64",
-     "size": 70561720,
-     "os": null
-    },
-    {
-     "name": "readeck-0.23.6-linux-386",
-     "size": 67391568,
-     "os": "Linux"
-    },
-    {
-     "name": "readeck-0.23.6-linux-amd64",
-     "size": 70977720,
-     "os": "Linux"
-    },
-    {
-     "name": "readeck-0.23.6-linux-arm-5",
-     "size": 67792888,
-     "os": "Linux"
-    },
-    {
-     "name": "readeck-0.23.6-linux-arm64",
-     "size": 66809240,
-     "os": "Linux"
-    },
-    {
-     "name": "readeck-0.23.6-macos-amd64",
-     "size": 70036344,
-     "os": "macOS"
-    },
-    {
-     "name": "readeck-0.23.6-macos-arm64",
-     "size": 66778418,
-     "os": "macOS"
-    },
-    {
-     "name": "readeck-0.23.6-windows-386.exe",
-     "size": 67532800,
-     "os": "Windows"
-    },
-    {
-     "name": "readeck-0.23.6-windows-amd64.exe",
-     "size": 71045632,
-     "os": "Windows"
-    }
-   ],
-   "mb": {
-    "Linux": 68,
-    "macOS": 67,
-    "Windows": 68
-   }
-  },
-  "downloads": 5849
+  "forkOf": null
  },
  "git.deuxfleurs.fr/deuxfleurs/garage": {
   "homepage": "https://garagehq.deuxfleurs.fr/",
@@ -655,7 +355,7 @@
  "git.eden-emu.dev/eden-emu/eden": {
   "homepage": null,
   "archived": false,
-  "lastCommit": "2026-12-23T22:02:20+01:00",
+  "lastCommit": "2026-12-24T00:01:06+01:00",
   "stars": 105,
   "repoState": "ok",
   "avatar": "https://git.eden-emu.dev/avatars/c641f0883b3375770ea4950e1f97208b32da7240667e1b4fad096d6d7bcb4db0",
@@ -714,7 +414,7 @@
   ],
   "releases": 14,
   "issues": "https://git.eden-emu.dev/eden-emu/eden/issues",
-  "openIssues": 128,
+  "openIssues": 127,
   "firstRelease": "2025-11-12T02:37:32+01:00",
   "forkOf": null,
   "version": "v0.2.1",
@@ -906,99 +606,99 @@
    "tools.lock",
    "website"
   ],
-  "releases": 91,
+  "releases": 90,
   "issues": "https://git.magicbean.dev/MagicBeanDev/Longshot/issues",
-  "openIssues": 311,
+  "openIssues": 312,
   "firstRelease": null,
   "forkOf": null,
-  "version": "nightly-1886-55335b66",
-  "released": "2026-12-23T20:10:09Z",
-  "releaseUrl": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1886-55335b66",
+  "version": "nightly-1887-0e6f164b",
+  "released": "2026-12-23T22:12:29Z",
+  "releaseUrl": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1887-0e6f164b",
   "prerelease": true,
   "versionFrom": "release",
-  "notes": "# 🎮 To play, get the Longshot Launcher\n\n### [🪟 &nbsp;Download the launcher for Windows](https://longshot.magicbean.dev/download/launcher/nightly/windows)\n\n### [🐧 &nbsp;Download the launcher for Linux (AppImage)](https://longshot.magicbean.dev/download/launcher/nightly/linux)\n\n[the launcher's newest nightly release](https://longshot.magicbean.dev/download/launcher/nightly)\n\n**Don't download the files below:** they're the builder the launcher installs for you.\n\n---\n\n<!-- longshot-launcher:release-notes -->\n\n## nightly-1886-55335b66 (2026-12-23), new since nightly-1881-b665b340\n\n### Fixes\n\n- **builder:** Of two mods whose code modules need one place, keep one and say why (#4537)\n- **modtool:** Mod types reads a built-in mod as mod check does (#4548)\n- **actors:** Play takes a state the game itself played on the actor (#4542)\n- **modtool:** A refresh loses no repository change, and a search page names its list (#4235)\n- **saves:** A failed in-place save keeps the slot's earlier save (#4553)\n\n---\n\n<details>\n<summary>\n\n## Earlier changes (since v4.3.0)\n\n</summary>\n\n### Features\n\n- **modapi:** A mod's save flags shared with the mods joined to it, told when they change, and shown in the inspector (#3931)\n- **graphics:** Add Variable Rate Shading presets and live rate overlay (#4462)\n- **graphics:** Keep Link and lock-on targets sharp under Variable Rate Shading (#4463)\n- **modtool:** Mod asset lists game files and previews typed patches (#4505)\n- **input:** A Keyboard layout row lays the default keys out for AZERTY, QWERTZ, Dvorak and Colemak (#3379)\n\n### Fixes\n\n- **save:** Record mod rewards when the game publishes a save (#4067)\n- **vk:** F2I_cbuf F64 reads both constant buffer words (#3815)\n- **christmas:** Wayward wreath finds a new home (#4508)\n- **menu:** Controls > Bindings no longer stops the Insert menu (#4515)\n- **modtool:** The lint's budget hints name the real limits (50 ms, not 5 and 8) (#4516)\n- **vk:** Hold the GPU clock's peak state on the Steam Deck only (#4518)\n- **ci:** The plan step names itself, so the forge answers it (#4544)\n- **prompts:** Skip legacy pre-#4358 N64 note entries in textures.bin (#4554)\n- **prompts:** Recognize SteamOS Game Mode controller names in Auto face (#4555)\n- **builder:** A mod's code module can replace any function the game imports (#4449)\n\n### Performance\n\n- **vk:** Add opt-in adaptive Variable Rate Shading (up to +19% FPS when GPU-bound) (#4461)\n- **vk:** A texture the game's heap compaction moves keeps its image (#4485)\n- **vk:** The start's driver cache sample is asked on several threads (#3651)\n- **vk:** An ASTC texture's blocks' kinds read on a helper thread once its storage is quiet (#4267)\n\n### Documentation\n\n- **prs:** Clarify release-note and scoping rules for PR titles (#4496)\n- **website:** The Longshot 4.3 announcement (#4490)\n\n### Code\n\n- **sites:** A location can be a field's offset in one of the game's structs (#4464)\n\n### Tests\n\n- **vk:** The stall checks hold on a runner with few CPUs (#4512)\n- **vk:** The play cache check allows for a slow disk (#4543)\n- **host:** The shared lock check holds under load (#4522)\n\n</details>\n",
+  "notes": "# 🎮 To play, get the Longshot Launcher\n\n### [🪟 &nbsp;Download the launcher for Windows](https://longshot.magicbean.dev/download/launcher/nightly/windows)\n\n### [🐧 &nbsp;Download the launcher for Linux (AppImage)](https://longshot.magicbean.dev/download/launcher/nightly/linux)\n\n[the launcher's newest nightly release](https://longshot.magicbean.dev/download/launcher/nightly)\n\n**Don't download the files below:** they're the builder the launcher installs for you.\n\n---\n\n<!-- longshot-launcher:release-notes -->\n\n## nightly-1887-0e6f164b (2026-12-23), new since nightly-1886-55335b66\n\n### Performance\n\n- **lift:** Lifted code 12 % smaller, and a faster lift (#4498)\n\n---\n\n<details>\n<summary>\n\n## Earlier changes (since v4.3.0)\n\n</summary>\n\n### Features\n\n- **modapi:** A mod's save flags shared with the mods joined to it, told when they change, and shown in the inspector (#3931)\n- **graphics:** Add Variable Rate Shading presets and live rate overlay (#4462)\n- **graphics:** Keep Link and lock-on targets sharp under Variable Rate Shading (#4463)\n- **modtool:** Mod asset lists game files and previews typed patches (#4505)\n- **input:** A Keyboard layout row lays the default keys out for AZERTY, QWERTZ, Dvorak and Colemak (#3379)\n\n### Fixes\n\n- **save:** Record mod rewards when the game publishes a save (#4067)\n- **vk:** F2I_cbuf F64 reads both constant buffer words (#3815)\n- **christmas:** Wayward wreath finds a new home (#4508)\n- **menu:** Controls > Bindings no longer stops the Insert menu (#4515)\n- **modtool:** The lint's budget hints name the real limits (50 ms, not 5 and 8) (#4516)\n- **vk:** Hold the GPU clock's peak state on the Steam Deck only (#4518)\n- **ci:** The plan step names itself, so the forge answers it (#4544)\n- **prompts:** Skip legacy pre-#4358 N64 note entries in textures.bin (#4554)\n- **prompts:** Recognize SteamOS Game Mode controller names in Auto face (#4555)\n- **builder:** A mod's code module can replace any function the game imports (#4449)\n- **builder:** Of two mods whose code modules need one place, keep one and say why (#4537)\n- **modtool:** Mod types reads a built-in mod as mod check does (#4548)\n- **actors:** Play takes a state the game itself played on the actor (#4542)\n- **modtool:** A refresh loses no repository change, and a search page names its list (#4235)\n- **saves:** A failed in-place save keeps the slot's earlier save (#4553)\n\n### Performance\n\n- **vk:** Add opt-in adaptive Variable Rate Shading (up to +19% FPS when GPU-bound) (#4461)\n- **vk:** A texture the game's heap compaction moves keeps its image (#4485)\n- **vk:** The start's driver cache sample is asked on several threads (#3651)\n- **vk:** An ASTC texture's blocks' kinds read on a helper thread once its storage is quiet (#4267)\n\n### Documentation\n\n- **prs:** Clarify release-note and scoping rules for PR titles (#4496)\n- **website:** The Longshot 4.3 announcement (#4490)\n\n### Code\n\n- **sites:** A location can be a field's offset in one of the game's structs (#4464)\n\n### Tests\n\n- **vk:** The stall checks hold on a runner with few CPUs (#4512)\n- **vk:** The play cache check allows for a slow disk (#4543)\n- **host:** The shared lock check holds under load (#4522)\n\n</details>\n",
   "assets": [
    "SHA256SUMS",
    "SHA256SUMS.sig",
-   "longshot-builder-nightly-1874-158fa73b-to-nightly-1886-55335b66-linux-x64.zst-patch",
-   "longshot-builder-nightly-1874-158fa73b-to-nightly-1886-55335b66-windows-x64.zst-patch",
-   "longshot-builder-nightly-1877-f267ef75-to-nightly-1886-55335b66-linux-x64.zst-patch",
-   "longshot-builder-nightly-1877-f267ef75-to-nightly-1886-55335b66-windows-x64.zst-patch",
-   "longshot-builder-nightly-1881-b665b340-to-nightly-1886-55335b66-linux-x64.zst-patch",
-   "longshot-builder-nightly-1881-b665b340-to-nightly-1886-55335b66-windows-x64.zst-patch",
-   "longshot-builder-nightly-1886-55335b66-linux-x64",
-   "longshot-builder-nightly-1886-55335b66-linux-x64-recomplauncher.zip",
-   "longshot-builder-nightly-1886-55335b66-linux-x64-symbols.tar.xz",
-   "longshot-builder-nightly-1886-55335b66-linux-x64.json",
-   "longshot-builder-nightly-1886-55335b66-windows-x64-recomplauncher.zip",
-   "longshot-builder-nightly-1886-55335b66-windows-x64-symbols.tar.xz",
-   "longshot-builder-nightly-1886-55335b66-windows-x64.exe",
-   "longshot-builder-nightly-1886-55335b66-windows-x64.json",
-   "longshot-builder-v4.3.1-to-nightly-1886-55335b66-linux-x64.zst-patch",
-   "longshot-builder-v4.3.1-to-nightly-1886-55335b66-windows-x64.zst-patch",
+   "longshot-builder-nightly-1877-f267ef75-to-nightly-1887-0e6f164b-linux-x64.zst-patch",
+   "longshot-builder-nightly-1877-f267ef75-to-nightly-1887-0e6f164b-windows-x64.zst-patch",
+   "longshot-builder-nightly-1881-b665b340-to-nightly-1887-0e6f164b-linux-x64.zst-patch",
+   "longshot-builder-nightly-1881-b665b340-to-nightly-1887-0e6f164b-windows-x64.zst-patch",
+   "longshot-builder-nightly-1886-55335b66-to-nightly-1887-0e6f164b-linux-x64.zst-patch",
+   "longshot-builder-nightly-1886-55335b66-to-nightly-1887-0e6f164b-windows-x64.zst-patch",
+   "longshot-builder-nightly-1887-0e6f164b-linux-x64",
+   "longshot-builder-nightly-1887-0e6f164b-linux-x64-recomplauncher.zip",
+   "longshot-builder-nightly-1887-0e6f164b-linux-x64-symbols.tar.xz",
+   "longshot-builder-nightly-1887-0e6f164b-linux-x64.json",
+   "longshot-builder-nightly-1887-0e6f164b-windows-x64-recomplauncher.zip",
+   "longshot-builder-nightly-1887-0e6f164b-windows-x64-symbols.tar.xz",
+   "longshot-builder-nightly-1887-0e6f164b-windows-x64.exe",
+   "longshot-builder-nightly-1887-0e6f164b-windows-x64.json",
+   "longshot-builder-v4.3.1-to-nightly-1887-0e6f164b-linux-x64.zst-patch",
+   "longshot-builder-v4.3.1-to-nightly-1887-0e6f164b-windows-x64.zst-patch",
    "longshot-version.json",
    "tools.lock"
   ],
   "build": {
    "files": [
     {
-     "name": "longshot-builder-nightly-1874-158fa73b-to-nightly-1886-55335b66-linux-x64.zst-patch",
-     "size": 46152974,
+     "name": "longshot-builder-nightly-1877-f267ef75-to-nightly-1887-0e6f164b-linux-x64.zst-patch",
+     "size": 46626663,
      "os": "Linux"
     },
     {
-     "name": "longshot-builder-nightly-1874-158fa73b-to-nightly-1886-55335b66-windows-x64.zst-patch",
-     "size": 38755801,
+     "name": "longshot-builder-nightly-1877-f267ef75-to-nightly-1887-0e6f164b-windows-x64.zst-patch",
+     "size": 39060749,
      "os": "Windows"
     },
     {
-     "name": "longshot-builder-nightly-1877-f267ef75-to-nightly-1886-55335b66-linux-x64.zst-patch",
-     "size": 46037486,
+     "name": "longshot-builder-nightly-1881-b665b340-to-nightly-1887-0e6f164b-linux-x64.zst-patch",
+     "size": 40439249,
      "os": "Linux"
     },
     {
-     "name": "longshot-builder-nightly-1877-f267ef75-to-nightly-1886-55335b66-windows-x64.zst-patch",
-     "size": 38509029,
+     "name": "longshot-builder-nightly-1881-b665b340-to-nightly-1887-0e6f164b-windows-x64.zst-patch",
+     "size": 31346201,
      "os": "Windows"
     },
     {
-     "name": "longshot-builder-nightly-1881-b665b340-to-nightly-1886-55335b66-linux-x64.zst-patch",
-     "size": 37354177,
+     "name": "longshot-builder-nightly-1886-55335b66-to-nightly-1887-0e6f164b-linux-x64.zst-patch",
+     "size": 32768255,
      "os": "Linux"
     },
     {
-     "name": "longshot-builder-nightly-1881-b665b340-to-nightly-1886-55335b66-windows-x64.zst-patch",
-     "size": 29567164,
+     "name": "longshot-builder-nightly-1886-55335b66-to-nightly-1887-0e6f164b-windows-x64.zst-patch",
+     "size": 22770445,
      "os": "Windows"
     },
     {
-     "name": "longshot-builder-nightly-1886-55335b66-linux-x64",
-     "size": 318550919,
+     "name": "longshot-builder-nightly-1887-0e6f164b-linux-x64",
+     "size": 318602252,
      "os": "Linux"
     },
     {
-     "name": "longshot-builder-nightly-1886-55335b66-linux-x64-recomplauncher.zip",
-     "size": 318565514,
+     "name": "longshot-builder-nightly-1887-0e6f164b-linux-x64-recomplauncher.zip",
+     "size": 318616847,
      "os": "Linux"
     },
     {
-     "name": "longshot-builder-nightly-1886-55335b66-windows-x64-recomplauncher.zip",
-     "size": 297536868,
+     "name": "longshot-builder-nightly-1887-0e6f164b-windows-x64-recomplauncher.zip",
+     "size": 297638059,
      "os": "Windows"
     },
     {
-     "name": "longshot-builder-nightly-1886-55335b66-windows-x64.exe",
-     "size": 297522265,
+     "name": "longshot-builder-nightly-1887-0e6f164b-windows-x64.exe",
+     "size": 297623456,
      "os": "Windows"
     },
     {
-     "name": "longshot-builder-v4.3.1-to-nightly-1886-55335b66-linux-x64.zst-patch",
-     "size": 48791884,
+     "name": "longshot-builder-v4.3.1-to-nightly-1887-0e6f164b-linux-x64.zst-patch",
+     "size": 49364224,
      "os": "Linux"
     },
     {
-     "name": "longshot-builder-v4.3.1-to-nightly-1886-55335b66-windows-x64.zst-patch",
-     "size": 40665896,
+     "name": "longshot-builder-v4.3.1-to-nightly-1887-0e6f164b-windows-x64.zst-patch",
+     "size": 41107603,
      "os": "Windows"
     }
    ],
@@ -1007,7 +707,7 @@
     "Windows": 284
    }
   },
-  "downloads": 393
+  "downloads": 248
  },
  "git.onerag90.de/recomps/fe3h-recomp": {
   "homepage": null,
@@ -1085,7 +785,7 @@
     "Windows": 85
    }
   },
-  "downloads": 2163
+  "downloads": 2197
  },
  "git.ryujinx.app/projects/libhac": {
   "homepage": null,
@@ -1299,7 +999,7 @@
     "Windows": 36
    }
   },
-  "downloads": 1215895
+  "downloads": 1217428
  },
  "git.triforceproject.com/triforce/downloads": {
   "homepage": "https://triforceproject.com",
@@ -1579,7 +1279,7 @@
  },
  "gitlab.com/claitt/reinborn": {
   "archived": false,
-  "lastCommit": "2026-12-23T15:56:14Z",
+  "lastCommit": "2026-12-23T22:33:25Z",
   "stars": 0,
   "repoState": "ok",
   "avatar": null,
@@ -1634,15 +1334,15 @@
    "README.md",
    "THIRD_PARTY_NOTICES.md"
   ],
-  "releases": 30,
+  "releases": 31,
   "issues": "https://gitlab.com/claitt/reinborn/-/issues",
   "openIssues": 0,
   "firstRelease": "2026-12-10T20:52:03Z",
-  "version": "v0.11.0",
-  "released": "2026-12-23T16:04:16Z",
-  "releaseUrl": "https://gitlab.com/claitt/reinborn/-/releases/v0.11.0",
+  "version": "v0.12.0",
+  "released": "2026-12-23T22:41:19Z",
+  "releaseUrl": "https://gitlab.com/claitt/reinborn/-/releases/v0.12.0",
   "versionFrom": "release",
-  "notes": "Fixes\n- The Carrier follows you at any frame rate. Above 200 fps it lost your path, walked off and was put back beside you.\n- Story texts appear at the right speed at high frame rates.\n- Shadows no longer flicker with the settings above Medium.\n- The Summons buttons keep working after scrolling through many banners.\n- In the original calendar, old summons whose contents no longer exist are not shown on the home screen, and event medals last as long as their exchange.\n\nFaster loading\n- From the second start on, the launcher reads much less from the disk: about 400 MB instead of 2.1 GB before the game opens.\n- Loading is faster on slow disks, and the game no longer rewrites the date of thousands of files at every start.\n- An update writes the main game library once instead of twice.\n\nLauncher\n- New button that adds the game to your Steam library, with its own name, icon and pictures.",
+  "notes": "Mods and languages\n- New Mods tab next to Home for local packs (Costumes, Textures, Audio, Video, Content, Other) and optional language packs.\n- Native game languages (English, Japanese, Korean) stay built in; optional language packs can be downloaded, toggled, or removed from Mods and automatically revert to English when disabled.\n- Updated the Italian language pack pin to 0.1.5 and added Simplified Chinese dynamic font fallback using Windows CJK fonts.\n- Updated launcher translations for Italian, French, Japanese, Korean, and Chinese.\n\nSaves and server\n- Several players in one save: choose who plays, change their ID, add new ones, delete started players (with a safety backup), and merge players from a backup game.db.\n- Added a read-only summary of pending Karma rolls under Saves -> Backups.\n- Chapter and Dark Memories summons with monthly stock, plus in-game pages showing prizes, chances, and remaining stock for every summon banner.\n- Server 0.11.6: level-up stamina fix, unlimited shop purchase reset, minimum friend cap of 100, and optional all-in-one free banner toggle.\n\nDesktop and fixes\n- Ctrl+wheel pinch zoom, Summons filter chips, faster startup audio polling, exFAT/FAT32 folder support, and experimental HDR toggle (F9, off by default).",
   "assets": [
    "Signed update feed",
    "Reinborn Windows x64 ZIP",
@@ -2221,10 +1921,10 @@
  },
  "gitlab.com/gitlab-org/gitlab": {
   "archived": false,
-  "lastCommit": "2026-12-23T21:07:55Z",
+  "lastCommit": "2026-12-23T22:08:02Z",
   "stars": 6243,
   "repoState": "ok",
-  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/278964/project_avatar.png?v=1798062340",
+  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/278964/project_avatar.png?v=1798067065",
   "readmeShot": null,
   "readmeLogo": null,
   "readmeMenu": null,
@@ -2391,7 +2091,7 @@
   ],
   "releases": 0,
   "issues": "https://gitlab.com/gitlab-org/gitlab/-/issues",
-  "openIssues": 49292,
+  "openIssues": 49321,
   "firstRelease": null,
   "version": "v19.7.0-ee",
   "released": "2026-12-16T05:25:13.000+00:00",
@@ -4706,10 +4406,10 @@
  },
  "gitlab.gnome.org/gnome/gimp": {
   "archived": false,
-  "lastCommit": "2026-12-23T20:40:33Z",
+  "lastCommit": "2026-12-23T21:57:52Z",
   "stars": 316,
   "repoState": "ok",
-  "avatar": "https://gitlab.gnome.org/uploads/-/system/project/avatar/1848/gimp-logo.png?v=1798058433",
+  "avatar": "https://gitlab.gnome.org/uploads/-/system/project/avatar/1848/gimp-logo.png?v=1798063072",
   "readmeShot": null,
   "readmeLogo": null,
   "readmeMenu": null,
