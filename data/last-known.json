@@ -25,6 +25,15 @@
   "seen": "2026-12-22T14:25:47Z",
   "since": "2026-12-22T12:02:27-06:00"
  },
+ "rcp-decomps-rhythm-heaven-fever": {
+  "stars": 33,
+  "lastCommit": "2026-10-24T21:50:23Z",
+  "created": "2025-06-02T01:19:43Z",
+  "language": "C++",
+  "license": "CC0-1.0",
+  "seen": "2026-12-24T19:30:42.685Z",
+  "since": "2026-12-24T23:04:53.488Z"
+ },
  "rcp-ports-asterix-obelix-remastered": {
   "version": "v0.3.0",
   "released": "2026-12-20T04:56:11Z",
@@ -122,6 +131,20 @@
   "downloads": 1102,
   "seen": "2026-12-22T23:14:12Z",
   "since": "2026-12-23T06:08:38Z"
+ },
+ "rl-wild-world-recomped": {
+  "version": "v0.1",
+  "released": "2026-10-18T21:39:49Z",
+  "stars": 2,
+  "lastCommit": "2026-10-20T15:09:34Z",
+  "firstRelease": "2026-10-18T21:33:12Z",
+  "created": "2026-10-18T20:59:59Z",
+  "language": "Python",
+  "license": "MIT",
+  "releases": 1,
+  "downloads": 267,
+  "seen": "2026-12-24T19:30:42.685Z",
+  "since": "2026-12-24T23:04:53.488Z"
  },
  "vodka-gta6": {
   "version": "v0.9.0",

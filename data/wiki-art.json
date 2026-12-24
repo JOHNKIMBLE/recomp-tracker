@@ -214,6 +214,11 @@
   "page": "https://en.wikipedia.org/wiki/Alien_Front_Online",
   "checked": "2026-12-21T18:13:09.827Z"
  },
+ "Alien Nations": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/d/d4/Alien_Nations.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Alien_Nations",
+  "checked": "2026-12-24T23:04:51.039Z"
+ },
  "Alien Resurrection": {
   "img": "https://upload.wikimedia.org/wikipedia/en/3/3a/Alien_Resurrection_VG_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Alien_Resurrection_(video_game)",
@@ -243,6 +248,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/8/84/Alisia_Dragoon_PAL.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Alisia_Dragoon",
   "checked": "2026-12-21T17:55:09.418Z"
+ },
+ "All-Pro Football 2K8": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/7/78/All-Pro_Football_2K8_%28PS3%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/All-Pro_Football_2K8",
+  "checked": "2026-12-24T23:04:48.273Z"
  },
  "Alundra": {
   "img": "https://upload.wikimedia.org/wikipedia/en/9/9b/Alundra.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -334,6 +344,11 @@
   "page": "https://en.wikipedia.org/wiki/Aquaria_(video_game)",
   "checked": "2026-12-21T17:01:12.873Z"
  },
+ "Arcade America": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/6/6a/Arcade_America.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Arcade_America",
+  "checked": "2026-12-24T23:04:51.039Z"
+ },
  "Arcade Hits Pack: Gunblade NY and L.A. Machineguns": {
   "img": null,
   "page": null,
@@ -353,6 +368,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/commons/1/10/Armagetron_Advanced.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Armagetron_Advanced",
   "checked": "2026-12-21T17:53:11.476Z"
+ },
+ "Armored Core / Project Phantasma / Master of Arena": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-24T23:04:48.273Z"
  },
  "Armored Core 2: Another Age": {
   "img": "https://upload.wikimedia.org/wikipedia/en/7/7b/Armored_Core_2_-_Another_Age.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -568,6 +588,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/d/d4/BattleTanx_-_Global_Assault.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/BattleTanx%3A_Global_Assault",
   "checked": "2026-12-21T17:00:47.777Z"
+ },
+ "BattleTech: A Game of Armored Combat": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/b/be/Mechwarrior3050SNES_boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/MechWarrior_3050",
+  "checked": "2026-12-24T23:04:48.273Z"
  },
  "Battlefield 2142": {
   "img": "https://upload.wikimedia.org/wikipedia/en/3/30/Battlefield_2142_box_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -884,6 +909,11 @@
   "page": "https://en.wikipedia.org/wiki/Boss_Rally",
   "checked": "2026-12-21T17:01:15.468Z"
  },
+ "Brain Age": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-24T23:04:51.039Z"
+ },
  "Brave Fencer Musashi": {
   "img": "https://upload.wikimedia.org/wikipedia/en/8/83/Brave_Fencer_Musashi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Brave_Fencer_Musashi",
@@ -969,6 +999,11 @@
   "page": "https://en.wikipedia.org/wiki/Bust_a_Groove",
   "checked": "2026-12-21T17:54:07.965Z"
  },
+ "CROSS†CHANNEL ～FINAL COMPLETE～": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-24T23:04:51.039Z"
+ },
  "Cadence of Hyrule": {
   "img": "https://upload.wikimedia.org/wikipedia/en/b/b1/Cadence_of_Hyrule.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Cadence_of_Hyrule",
@@ -1019,10 +1054,20 @@
   "page": null,
   "checked": "2026-12-22T14:22:43.223Z"
  },
+ "Capcom Fighting Jam / Evolution": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-24T23:04:51.039Z"
+ },
  "Capcom vs. SNK 2": {
   "img": "https://upload.wikimedia.org/wikipedia/en/2/22/Capcom_vs_SNK_2.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Capcom_vs._SNK_2",
   "checked": "2026-12-21T17:01:15.468Z"
+ },
+ "Capcom vs. SNK Pro": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/7/7c/Capcom_vs_SNK_flyer.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Capcom_vs._SNK%3A_Millennium_Fight_2000",
+  "checked": "2026-12-24T23:04:51.039Z"
  },
  "Captain America: Super Soldier": {
   "img": "https://upload.wikimedia.org/wikipedia/en/8/80/Captain_America_Super_Soldier.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -1178,6 +1223,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/3/3f/Child_of_Eden.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Child_of_Eden",
   "checked": "2026-12-21T17:00:52.996Z"
+ },
+ "Chocobo Racing": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/4/40/Cracingbox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Chocobo_Racing",
+  "checked": "2026-12-24T23:04:48.273Z"
  },
  "Chocobo's Mystery Dungeon Every Buddy!": {
   "img": "https://upload.wikimedia.org/wikipedia/en/a/a9/Final_Fantasy_Fables-_Chocobo%27s_Dungeon_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -1504,6 +1554,11 @@
   "page": null,
   "checked": "2026-12-21T17:01:18.065Z"
  },
+ "DOS Ports": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-24T23:04:48.273Z"
+ },
  "Daikatana": {
   "img": "https://upload.wikimedia.org/wikipedia/en/8/82/Daikatanabox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Daikatana",
@@ -1784,6 +1839,11 @@
   "page": "https://en.wikipedia.org/wiki/Diddy_Kong_Racing",
   "checked": "2026-12-21T17:53:03.618Z"
  },
+ "Digimon All-Star Rumble": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/3/30/Digimon_All-Star_Rumble_boxart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Digimon_All-Star_Rumble",
+  "checked": "2026-12-24T23:04:48.273Z"
+ },
  "Digimon World 2003": {
   "img": "https://upload.wikimedia.org/wikipedia/en/4/43/Digimonworld3boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Digimon_World_3",
@@ -2034,6 +2094,11 @@
   "page": "https://en.wikipedia.org/wiki/Dragon_Ball_Z%3A_Budokai_2",
   "checked": "2026-12-21T18:13:09.827Z"
  },
+ "Dragon Ball Z: Budokai 3": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/f/f0/DBZ_Budokai_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Dragon_Ball_Z%3A_Budokai_3",
+  "checked": "2026-12-24T23:04:48.273Z"
+ },
  "Dragon Ball Z: Budokai HD Collection": {
   "img": null,
   "page": null,
@@ -2084,6 +2149,11 @@
   "page": "https://en.wikipedia.org/wiki/Dragon_Quest_IX",
   "checked": "2026-12-21T17:53:11.476Z"
  },
+ "Dragon Quest V: Hand of the Heavenly Bride": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/b/b7/Dragon_Quest_V_Box_Art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Dragon_Quest_V",
+  "checked": "2026-12-24T23:04:51.039Z"
+ },
  "Dragon Quest VIII: Journey of the Cursed King": {
   "img": "https://upload.wikimedia.org/wikipedia/en/9/94/Dragon_Quest_VIII_Journey_of_the_Cursed_King.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Dragon_Quest_VIII",
@@ -2098,6 +2168,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/d/db/Dragon_Quest_IV_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Dragon_Quest_IV",
   "checked": "2026-12-21T17:54:13.234Z"
+ },
+ "Dragon Warrior Monsters": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/d/d7/Dragonwarrior1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Dragon_Warrior_Monsters",
+  "checked": "2026-12-24T23:04:51.039Z"
  },
  "Dragon's Crown Pro": {
   "img": "https://upload.wikimedia.org/wikipedia/en/c/cd/Dragons_Crown.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -2484,6 +2559,11 @@
   "page": "https://en.wikipedia.org/wiki/Fallout_2",
   "checked": "2026-12-21T17:52:58.412Z"
  },
+ "Fallout 4": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/7/70/Fallout_4_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Fallout_4",
+  "checked": "2026-12-24T23:04:51.039Z"
+ },
  "Fallout Tactics: Brotherhood of Steel": {
   "img": "https://upload.wikimedia.org/wikipedia/en/d/de/Fallout_Tactics_Box.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Fallout_Tactics%3A_Brotherhood_of_Steel",
@@ -2508,6 +2588,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/6/65/Fantavisionbox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Fantavision_(video_game)",
   "checked": "2026-12-22T23:14:07.241Z"
+ },
+ "Fantavision": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/6/65/Fantavisionbox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Fantavision_(video_game)",
+  "checked": "2026-12-24T23:04:48.273Z"
  },
  "Far Cry 2": {
   "img": "https://upload.wikimedia.org/wikipedia/en/9/97/Far_Cry_2_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -2559,6 +2644,11 @@
   "page": "https://en.wikipedia.org/wiki/Fight_Night_Champion",
   "checked": "2026-12-21T17:00:50.386Z"
  },
+ "Fight Night Round 3": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/e/e9/Fightnightround3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Fight_Night_Round_3",
+  "checked": "2026-12-24T23:04:48.273Z"
+ },
  "Fighting Mania: Fist of the North Star": {
   "img": null,
   "page": null,
@@ -2578,6 +2668,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/a/a9/Final_Fantasy_Fables-_Chocobo%27s_Dungeon_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Final_Fantasy_Fables%3A_Chocobo's_Dungeon",
   "checked": "2026-12-21T17:55:03.987Z"
+ },
+ "Final Fantasy II / Final Fantasy IV": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-24T23:04:48.273Z"
  },
  "Final Fantasy IV: The Complete Collection": {
   "img": "https://upload.wikimedia.org/wikipedia/en/4/4a/FFIV_Complete_Collection.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -2708,6 +2803,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/1/16/Fire_Emblem_Three_Houses.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Fire_Emblem%3A_Three_Houses",
   "checked": "2026-12-21T17:00:50.386Z"
+ },
+ "Fist of the North Star: Ken's Rage 2": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/b/be/KensRage2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Fist_of_the_North_Star%3A_Ken's_Rage_2",
+  "checked": "2026-12-24T23:04:48.273Z"
  },
  "Fist of the North Star: Lost Paradise": {
   "img": "https://upload.wikimedia.org/wikipedia/en/f/fd/Fist_of_the_North_Star_Lost_Paradise_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -2914,6 +3014,11 @@
   "page": "https://en.wikipedia.org/wiki/Geometry_Wars%3A_Galaxies",
   "checked": "2026-12-21T17:55:03.987Z"
  },
+ "Gex 64: Enter the Gecko / Gex 3: Deep Cover Gecko": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-24T23:04:48.273Z"
+ },
  "Gex 64: Enter the Gecko": {
   "img": "https://upload.wikimedia.org/wikipedia/en/5/59/Gex2Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Gex%3A_Enter_the_Gecko",
@@ -2994,6 +3099,11 @@
   "page": "https://en.wikipedia.org/wiki/God_of_War%3A_Chains_of_Olympus",
   "checked": "2026-12-21T17:01:10.295Z"
  },
+ "God of War: Origins Collection": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-24T23:04:48.273Z"
+ },
  "Gods": {
   "img": "https://upload.wikimedia.org/wikipedia/en/6/6d/Gods_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Gods_(video_game)",
@@ -3023,6 +3133,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/1/13/GoldenEye_007_N64_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/GoldenEye_007",
   "checked": "2026-12-21T17:00:42.459Z"
+ },
+ "GoldenEye: Rogue Agent": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/5/5a/Grabox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/GoldenEye%3A_Rogue_Agent",
+  "checked": "2026-12-24T23:04:48.273Z"
  },
  "Goldeneye 007": {
   "img": "https://upload.wikimedia.org/wikipedia/en/1/13/GoldenEye_007_N64_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -3364,6 +3479,11 @@
   "page": null,
   "checked": "2026-12-21T17:00:52.996Z"
  },
+ "Heavenly Sword": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/3/37/Heavenly_Sword_Game_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Heavenly_Sword",
+  "checked": "2026-12-24T23:04:48.273Z"
+ },
  "Hedge Mod Manager": {
   "img": null,
   "page": null,
@@ -3634,6 +3754,11 @@
   "page": "https://en.wikipedia.org/wiki/Jazz_Jackrabbit",
   "checked": "2026-12-21T19:11:46.615Z"
  },
+ "Jeremy McGrath's Offroad": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-24T23:04:48.273Z"
+ },
  "Jet Force Gemini": {
   "img": "https://upload.wikimedia.org/wikipedia/en/1/1a/Jet_Force_Gemini_box.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Jet_Force_Gemini",
@@ -3668,6 +3793,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/5/59/Juiced-win-cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Juiced_(video_game)",
   "checked": "2026-12-21T17:54:10.658Z"
+ },
+ "Jumanji": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-24T23:04:48.273Z"
  },
  "Jump Ultimate Stars": {
   "img": "https://upload.wikimedia.org/wikipedia/en/0/0d/Jump_Ultimate_Stars_boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -3944,6 +4074,11 @@
   "page": "https://en.wikipedia.org/wiki/Lego_Dimensions",
   "checked": "2026-12-21T17:53:00.991Z"
  },
+ "LEGO Harry Potter: Years 1-4": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/9/96/Lego_potter_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Lego_Harry_Potter%3A_Years_1%E2%80%934",
+  "checked": "2026-12-24T23:04:48.273Z"
+ },
  "LEGO Racers 2": {
   "img": "https://upload.wikimedia.org/wikipedia/en/9/9a/Lego_Racers_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Lego_Racers_2",
@@ -4033,6 +4168,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/b/be/LittleBigPlanet_3_boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/LittleBigPlanet_3",
   "checked": "2026-12-21T17:53:00.991Z"
+ },
+ "LittleBigPlanet Karting": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/e/e4/LBP_Karting_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/LittleBigPlanet_Karting",
+  "checked": "2026-12-24T23:04:48.273Z"
  },
  "LittleBigPlanet": {
   "img": "https://upload.wikimedia.org/wikipedia/en/2/2b/LBP_Stacked_Logo_500x373.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -4189,6 +4329,16 @@
   "page": "https://en.wikipedia.org/wiki/MVP_Baseball_2005",
   "checked": "2026-12-21T16:54:01.068Z"
  },
+ "MX Superfly": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/e/e9/MX_Superfly_Cover_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/MX_Superfly",
+  "checked": "2026-12-24T23:04:48.273Z"
+ },
+ "MX Unleashed": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/2/21/MX_Unleashed.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/MX_Unleashed",
+  "checked": "2026-12-24T23:04:48.273Z"
+ },
  "Machines": {
   "img": "https://upload.wikimedia.org/wikipedia/en/f/fa/Machines_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Machines_(video_game)",
@@ -4239,6 +4389,11 @@
   "page": "https://en.wikipedia.org/wiki/Magician's_Quest%3A_Mysterious_Times",
   "checked": "2026-12-21T17:54:10.658Z"
  },
+ "Malicious Fallen": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-24T23:04:51.039Z"
+ },
  "Manhunt": {
   "img": "https://upload.wikimedia.org/wikipedia/en/2/21/Manhuntbox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Manhunt_(video_game)",
@@ -4273,6 +4428,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/6/63/MarioAndLuigiSuperstarSagaGBACoverArtUS.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Mario_%26_Luigi%3A_Superstar_Saga",
   "checked": "2026-12-21T18:13:09.827Z"
+ },
+ "Mario & Sonic at the London 2012 Olympic Games": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/5/56/Mariosonic2012.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Mario_%26_Sonic_at_the_London_2012_Olympic_Games",
+  "checked": "2026-12-24T23:04:48.273Z"
  },
  "Mario + Rabbids Kingdom Battle": {
   "img": "https://upload.wikimedia.org/wikipedia/en/f/f5/Mario_%2B_Rabbids_Kingdom_Battle.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -4724,6 +4884,11 @@
   "page": "https://en.wikipedia.org/wiki/Midnight_Club_3%3A_Dub_Edition",
   "checked": "2026-12-21T16:54:01.068Z"
  },
+ "Midnight Club 3: DUB Edition": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/6/69/Midnight_Club_3_-_DUB_Edition_Coverart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Midnight_Club_3%3A_Dub_Edition",
+  "checked": "2026-12-24T23:04:48.273Z"
+ },
  "Midnight Club II": {
   "img": "https://upload.wikimedia.org/wikipedia/en/1/13/Midnight_Club_II_Coverart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Midnight_Club_II",
@@ -4889,6 +5054,11 @@
   "page": "https://en.wikipedia.org/wiki/EarthBound_Beginnings",
   "checked": "2026-12-21T18:13:09.827Z"
  },
+ "MotoGP 08": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/6/6c/MotoGP_%2708.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/MotoGP_'08",
+  "checked": "2026-12-24T23:04:48.273Z"
+ },
  "MotorStorm: Arctic Edge": {
   "img": "https://upload.wikimedia.org/wikipedia/en/f/f7/MotorStorm_Arctic_Edge.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/MotorStorm%3A_Arctic_Edge",
@@ -4959,6 +5129,11 @@
   "page": "https://en.wikipedia.org/wiki/NBA_2K18",
   "checked": "2026-12-21T17:55:09.418Z"
  },
+ "NBA 2K20": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/e/e9/NBA_2K20_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/NBA_2K20",
+  "checked": "2026-12-24T23:04:51.039Z"
+ },
  "NBA Hangtime": {
   "img": "https://upload.wikimedia.org/wikipedia/en/d/dd/NBA_Hangtime_Poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/NBA_Hangtime",
@@ -4998,6 +5173,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/9/9b/NCAA_Football_14_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/NCAA_Football_14",
   "checked": "2026-12-21T17:55:12.087Z"
+ },
+ "NCAA Football 2004": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/b/b7/NCAA_Football_2004_Coverart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/NCAA_Football_2004",
+  "checked": "2026-12-24T23:04:48.273Z"
  },
  "NFL Blitz 2003": {
   "img": "https://upload.wikimedia.org/wikipedia/en/7/78/NFL_Blitz_20-03_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -5048,6 +5228,16 @@
   "img": null,
   "page": null,
   "checked": "2026-12-21T17:53:00.991Z"
+ },
+ "Namco x Capcom": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/f/f6/Namco_capcom.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Namco_%C3%97_Capcom",
+  "checked": "2026-12-24T23:04:48.273Z"
+ },
+ "Nano Assault Neo-X": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-24T23:04:51.039Z"
  },
  "Naruto Shippuden: Ultimate Ninja 5": {
   "img": "https://upload.wikimedia.org/wikipedia/en/c/ce/Narutoultimateninjalogo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -5284,6 +5474,11 @@
   "page": null,
   "checked": "2026-12-21T17:53:08.827Z"
  },
+ "One Piece: Unlimited Cruise 1 & 2": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-24T23:04:48.273Z"
+ },
  "OpenCrossing-Dreamcast": {
   "img": null,
   "page": null,
@@ -5364,6 +5559,11 @@
   "page": null,
   "checked": "2026-12-21T17:53:06.206Z"
  },
+ "PaRappa the Rapper 2": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/d/db/PaRappa_the_Rapper_2_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/PaRappa_the_Rapper_2",
+  "checked": "2026-12-24T23:04:48.273Z"
+ },
  "Pac'N-Jump": {
   "img": null,
   "page": null,
@@ -5398,6 +5598,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/6/61/Papermario.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Paper_Mario_(video_game)",
   "checked": "2026-12-21T17:53:08.827Z"
+ },
+ "Paper Mario: Color Splash": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/b/be/Paper_Mario_Color_Splash.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Paper_Mario%3A_Color_Splash",
+  "checked": "2026-12-24T23:04:48.273Z"
  },
  "Paper Mario: Sticker Star": {
   "img": "https://upload.wikimedia.org/wikipedia/en/a/a6/PaperMarioStickerStarCover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -5649,6 +5854,11 @@
   "page": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Brilliant_Diamond_and_Shining_Pearl",
   "checked": "2026-12-21T17:53:00.991Z"
  },
+ "Pokémon Channel": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/e/e5/Pok%C3%A9mon_Channel_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Channel",
+  "checked": "2026-12-24T23:04:48.273Z"
+ },
  "Pokémon Emerald": {
   "img": "https://upload.wikimedia.org/wikipedia/en/f/f7/PokemonEmeraldBox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Emerald",
@@ -5773,6 +5983,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/4/47/Pok%C3%A9mon_Let%27s_Go%2C_Pikachu%21_and_Let%27s_Go%2C_Eevee%21.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Pok%C3%A9mon%3A_Let's_Go%2C_Pikachu!_and_Let's_Go%2C_Eevee!",
   "checked": "2026-12-22T18:35:48.422Z"
+ },
+ "Pokémon: Let's Go, Pikachu! / Let's Go, Eevee!": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-24T23:04:48.273Z"
  },
  "Poképark Wii: Pikachu's Adventure": {
   "img": null,
@@ -5979,6 +6194,11 @@
   "page": null,
   "checked": "2026-12-21T17:25:27.021Z"
  },
+ "Radiant Historia": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/7/7a/Radiant_Historia_Cover_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Radiant_Historia",
+  "checked": "2026-12-24T23:04:48.273Z"
+ },
  "Radiant Silvergun": {
   "img": "https://upload.wikimedia.org/wikipedia/en/f/ff/Radiant_Silvergun_flyer.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Radiant_Silvergun",
@@ -6159,6 +6379,11 @@
   "page": "https://en.wikipedia.org/wiki/Resistance_3",
   "checked": "2026-12-21T17:01:10.295Z"
  },
+ "Resistance: Burning Skies": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/7/79/Resistance_Burning_Skies_boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Resistance%3A_Burning_Skies",
+  "checked": "2026-12-24T23:04:48.273Z"
+ },
  "Resistance: Fall of Man": {
   "img": "https://upload.wikimedia.org/wikipedia/en/a/a8/Resistance_Fall_of_Man.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Resistance%3A_Fall_of_Man",
@@ -6173,6 +6398,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/0/04/Revelations_Persona_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Persona_(video_game)",
   "checked": "2026-12-21T17:52:55.770Z"
+ },
+ "Revenant": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/7/75/Revenant-Locke.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Revenant_(video_game)",
+  "checked": "2026-12-24T23:04:51.039Z"
  },
  "Rhythm Heaven Fever": {
   "img": "https://upload.wikimedia.org/wikipedia/en/b/bb/Rhythm-heaven-fever.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -6303,6 +6533,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/e/e7/Rogue_trip.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Rogue_Trip%3A_Vacation_2012",
   "checked": "2026-12-21T17:55:03.987Z"
+ },
+ "Roll Away": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/6/65/Kula_World_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Kula_World",
+  "checked": "2026-12-24T23:04:48.273Z"
  },
  "Romanov's Vengeance": {
   "img": null,
@@ -6529,6 +6764,11 @@
   "page": "https://en.wikipedia.org/wiki/Sega_Superstars_Tennis",
   "checked": "2026-12-21T17:00:45.110Z"
  },
+ "Sega Touring Car Championship": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/c/cb/SegaTouringCarBox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Sega_Touring_Car_Championship",
+  "checked": "2026-12-24T23:04:51.039Z"
+ },
  "SegaSonic the Hedgehog": {
   "img": "https://upload.wikimedia.org/wikipedia/en/d/d1/SEGASONICLOGO.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/SegaSonic_the_Hedgehog",
@@ -6593,6 +6833,16 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/7/70/Shadow_tower_box.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Shadow_Tower",
   "checked": "2026-12-21T17:10:27.504Z"
+ },
+ "Shadow of Memories": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/d/d7/SODBoxhot.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Shadow_of_Memories",
+  "checked": "2026-12-24T23:04:48.273Z"
+ },
+ "Shadow of Rome": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/d/d5/Shadow_of_Rome_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Shadow_of_Rome",
+  "checked": "2026-12-24T23:04:51.039Z"
  },
  "Shadow of the Colossus": {
   "img": "https://upload.wikimedia.org/wikipedia/en/f/f8/Shadow_of_the_Colossus_%282005%29_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -6904,6 +7154,11 @@
   "page": "https://en.wikipedia.org/wiki/Sonic_Adventure",
   "checked": "2026-12-21T17:01:10.295Z"
  },
+ "Sonic Boom: Rise of Lyric": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/2/2b/Sonicboomwiiu.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Sonic_Boom%3A_Rise_of_Lyric",
+  "checked": "2026-12-24T23:04:48.273Z"
+ },
  "Sonic Chronicles: The Dark Brotherhood": {
   "img": "https://upload.wikimedia.org/wikipedia/en/9/99/The_Dark_Brotherhood.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Sonic_Chronicles%3A_The_Dark_Brotherhood",
@@ -7013,6 +7268,11 @@
   "img": null,
   "page": null,
   "checked": "2026-12-21T17:00:47.777Z"
+ },
+ "Soulbringer": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/0/0a/Soulbringer_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Soulbringer",
+  "checked": "2026-12-24T23:04:51.039Z"
  },
  "Soulcalibur II": {
   "img": "https://upload.wikimedia.org/wikipedia/en/3/37/Soulcalibur_II_flyer.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -7184,6 +7444,11 @@
   "page": null,
   "checked": "2026-12-21T16:54:01.821Z"
  },
+ "SpyHunter: Nowhere to Run": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/2/2b/Spy_Hunter_Nowhere_to_Run_%28video_game%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/SpyHunter%3A_Nowhere_to_Run",
+  "checked": "2026-12-24T23:04:48.274Z"
+ },
  "Spyro the Dragon": {
   "img": "https://upload.wikimedia.org/wikipedia/en/5/53/Spyro_the_Dragon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Spyro_the_Dragon",
@@ -7233,6 +7498,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/c/c2/Assaultbox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Star_Fox%3A_Assault",
   "checked": "2026-12-21T17:00:47.777Z"
+ },
+ "Star Ocean: Till the End of Time": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/b/b4/Sotteotbox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Star_Ocean%3A_Till_the_End_of_Time",
+  "checked": "2026-12-24T23:04:48.274Z"
  },
  "Star Rod": {
   "img": null,
@@ -7284,6 +7554,11 @@
   "page": "https://en.wikipedia.org/wiki/Star_Wars%3A_Episode_III_%E2%80%93_Revenge_of_the_Sith_(video_game)",
   "checked": "2026-12-21T17:53:00.991Z"
  },
+ "Star Wars: Lethal Alliance": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/5/53/SWLethalalliance.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Star_Wars%3A_Lethal_Alliance",
+  "checked": "2026-12-24T23:04:48.274Z"
+ },
  "Star Wars: Obi-Wan": {
   "img": "https://upload.wikimedia.org/wikipedia/en/9/95/Star_Wars_Obi_Wan_x-box_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Star_Wars%3A_Obi-Wan",
@@ -7308,6 +7583,16 @@
   "img": null,
   "page": null,
   "checked": "2026-12-21T17:54:10.658Z"
+ },
+ "Star Wars: The Force Unleashed II": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/7/76/Force_UNleashed_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Star_Wars%3A_The_Force_Unleashed_II",
+  "checked": "2026-12-24T23:04:48.274Z"
+ },
+ "Star Wars: The Force Unleashed": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/2/28/The_Force_Unleashed.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Star_Wars%3A_The_Force_Unleashed",
+  "checked": "2026-12-24T23:04:48.274Z"
  },
  "StarCraft": {
   "img": "https://upload.wikimedia.org/wikipedia/en/9/93/StarCraft_box_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -7844,6 +8129,11 @@
   "page": "https://en.wikipedia.org/wiki/Tales_of_Innocence",
   "checked": "2026-12-22T18:35:48.422Z"
  },
+ "Tales of Phantasia": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/8/82/Tales_of_Phantasia_SFC_boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Tales_of_Phantasia",
+  "checked": "2026-12-24T23:04:48.274Z"
+ },
  "Tales of Symphonia": {
   "img": "https://upload.wikimedia.org/wikipedia/en/6/6d/Tales_of_Symphonia_case_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Tales_of_Symphonia",
@@ -7929,6 +8219,11 @@
   "page": "https://en.wikipedia.org/wiki/Tekken_5%3A_Dark_Resurrection",
   "checked": "2026-12-21T17:52:58.412Z"
  },
+ "Tekken 5: Devil Within": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-24T23:04:48.274Z"
+ },
  "Tekken 6": {
   "img": "https://upload.wikimedia.org/wikipedia/en/2/21/Tekken_6_Box_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Tekken_6",
@@ -7974,6 +8269,11 @@
   "page": "https://en.wikipedia.org/wiki/Tenchu%3A_Stealth_Assassins",
   "checked": "2026-12-21T17:01:07.719Z"
  },
+ "Terranigma": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/4/4b/SNES_Terranigma_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Terranigma",
+  "checked": "2026-12-24T23:04:48.274Z"
+ },
  "Test Drive II: The Duel": {
   "img": "https://upload.wikimedia.org/wikipedia/en/5/5c/The_Duel_Test_Drive_II_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/The_Duel%3A_Test_Drive_II",
@@ -7998,6 +8298,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/9/9c/Tetris_Attack_box_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Tetris_Attack",
   "checked": "2026-12-21T17:54:13.234Z"
+ },
+ "Tetris The Grand Master Ace": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-24T23:04:48.274Z"
  },
  "Tetris": {
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Tetris_logo_2019.svg/960px-Tetris_logo_2019.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -8344,6 +8649,11 @@
   "page": "https://en.wikipedia.org/wiki/The_Settlers",
   "checked": "2026-12-21T17:53:03.618Z"
  },
+ "The Seven Deadly Sins: Knights of Britannia": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-24T23:04:51.039Z"
+ },
  "The Shield": {
   "img": "https://upload.wikimedia.org/wikipedia/en/8/88/The_Shield_game_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/The_Shield_(video_game)",
@@ -8554,6 +8864,11 @@
   "page": "https://en.wikipedia.org/wiki/Tom_Clancy's_Ghost_Recon_Advanced_Warfighter",
   "checked": "2026-12-21T17:01:07.719Z"
  },
+ "Tom Clancy's Rainbow Six 3 / Black Arrow": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-24T23:04:48.274Z"
+ },
  "Tom Clancy's Rainbow Six 3": {
   "img": "https://upload.wikimedia.org/wikipedia/en/2/2f/Rainbowsix3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Tom_Clancy's_Rainbow_Six_3%3A_Raven_Shield",
@@ -8659,6 +8974,11 @@
   "page": null,
   "checked": "2026-12-21T17:01:15.468Z"
  },
+ "Tourist Trophy": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/5/53/Tourist_Trophy_%28video_game%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Tourist_Trophy_(video_game)",
+  "checked": "2026-12-24T23:04:48.274Z"
+ },
  "Toy Commander": {
   "img": "https://upload.wikimedia.org/wikipedia/en/6/69/Toy_Commander.PNG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Toy_Commander",
@@ -8673,6 +8993,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/2/21/Buzz_Lightyear_to_the_Rescue_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Toy_Story_2%3A_Buzz_Lightyear_to_the_Rescue",
   "checked": "2026-12-21T17:52:58.412Z"
+ },
+ "ToyCommander QilinRecomp": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-24T23:04:51.039Z"
  },
  "Transformers: Dark of the Moon": {
   "img": "https://upload.wikimedia.org/wikipedia/en/4/42/Transformers_Dark_of_the_Moon_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -8833,6 +9158,11 @@
   "img": null,
   "page": null,
   "checked": "2026-12-23T21:17:10.899Z"
+ },
+ "V-Rally 3": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/f/f2/V-Rally_3_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/V-Rally_3",
+  "checked": "2026-12-24T23:04:48.274Z"
  },
  "VKRT NES Remaster": {
   "img": null,
@@ -9118,6 +9448,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/3/3a/Wii_Party_boxart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Wii_Party",
   "checked": "2026-12-21T16:54:01.821Z"
+ },
+ "Wii Play": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/9/9f/Wii_Play_Europe.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Wii_Play",
+  "checked": "2026-12-24T23:04:48.274Z"
  },
  "Wii Sports Resort": {
   "img": "https://upload.wikimedia.org/wikipedia/en/1/16/Wii_Sports_Resort_boxart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -9568,6 +9903,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/3/34/Infamous_second_son_boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Infamous_Second_Son",
   "checked": "2026-12-21T17:01:15.468Z"
+ },
+ "inFAMOUS: Festival of Blood": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-24T23:04:48.273Z"
  },
  "inFamous": {
   "img": "https://upload.wikimedia.org/wikipedia/en/2/2b/Infamous-cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",

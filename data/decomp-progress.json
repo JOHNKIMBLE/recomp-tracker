@@ -17,7 +17,7 @@
  },
  "github.com/1superchip/ty-decomp": {
   "pct": 28.2,
-  "checked": "2026-12-21T20:51:02.897Z"
+  "checked": "2026-12-24T23:04:52.120Z"
  },
  "github.com/2003scape/rsc-c": {
   "pct": null,
@@ -69,11 +69,11 @@
  },
  "github.com/acreteam/ac-decomp": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:01.460Z"
+  "checked": "2026-12-24T23:04:51.967Z"
  },
  "github.com/acreteam/afe-decomp": {
   "pct": 93.14,
-  "checked": "2026-12-21T20:51:01.690Z"
+  "checked": "2026-12-24T23:04:51.989Z"
  },
  "github.com/adanft/tekkentagdecomp": {
   "pct": null,
@@ -95,13 +95,21 @@
   "pct": null,
   "checked": "2026-12-21T20:50:59.211Z"
  },
+ "github.com/aftonstjarna/armored-core-pc": {
+  "pct": null,
+  "checked": "2026-12-24T23:04:51.943Z"
+ },
+ "github.com/ai-decomps-or-ports/java-unleashed-decomp": {
+  "pct": null,
+  "checked": "2026-12-24T23:04:52.085Z"
+ },
  "github.com/aidp2/tssm-ports": {
   "pct": null,
   "checked": "2026-12-21T20:50:59.789Z"
  },
  "github.com/akiramusic000/rhae": {
   "pct": 35.99,
-  "checked": "2026-12-21T20:51:02.965Z"
+  "checked": "2026-12-24T23:04:52.126Z"
  },
  "github.com/akratch/golden-balloon": {
   "pct": null,
@@ -133,7 +141,7 @@
  },
  "github.com/alice-2010/decomp": {
   "pct": 0.82,
-  "checked": "2026-12-21T20:51:01.410Z"
+  "checked": "2026-12-24T23:04:51.966Z"
  },
  "github.com/aliveteam/alive_reversing": {
   "pct": null,
@@ -165,11 +173,11 @@
  },
  "github.com/angheloalf/drmario64": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:01.661Z"
+  "checked": "2026-12-24T23:04:51.989Z"
  },
  "github.com/angheloalf/puzzleleague64": {
   "pct": 57.56,
-  "checked": "2026-12-21T20:51:02.379Z"
+  "checked": "2026-12-24T23:04:52.065Z"
  },
  "github.com/ankushkun/sh23ds": {
   "pct": null,
@@ -193,7 +201,7 @@
  },
  "github.com/ashfordfamily/recvx-decomp": {
   "pct": 83.23,
-  "checked": "2026-12-21T20:50:58.636Z"
+  "checked": "2026-12-24T23:04:51.928Z"
  },
  "github.com/asiekierka/reconstruction-of-super-zzt": {
   "pct": null,
@@ -209,23 +217,23 @@
  },
  "github.com/banatic/acww-decomp": {
   "pct": 77.04,
-  "checked": "2026-12-21T21:18:53.128Z"
+  "checked": "2026-12-24T23:04:52.184Z"
  },
  "github.com/banteg/crimson": {
   "pct": 64.1,
-  "checked": "2026-12-21T20:51:00.762Z"
+  "checked": "2026-12-24T23:04:51.947Z"
  },
  "github.com/banteg/snail": {
   "pct": 49.58,
-  "checked": "2026-12-21T20:51:00.376Z"
+  "checked": "2026-12-24T23:04:51.939Z"
  },
  "github.com/bfbbdecomp/bfbb": {
   "pct": 38.06,
-  "checked": "2026-12-21T20:51:02.575Z"
+  "checked": "2026-12-24T23:04:52.089Z"
  },
  "github.com/bfbbdecomp/tssm": {
   "pct": 6.11,
-  "checked": "2026-12-21T20:51:02.894Z"
+  "checked": "2026-12-24T23:04:52.117Z"
  },
  "github.com/bgbrhrwatchinovo/dusklight-ps4": {
   "pct": null,
@@ -237,7 +245,7 @@
  },
  "github.com/bluisblu/cttr": {
   "pct": 6.85,
-  "checked": "2026-12-21T20:51:01.557Z"
+  "checked": "2026-12-24T23:04:51.982Z"
  },
  "github.com/bodbdearg/psydoom": {
   "pct": null,
@@ -249,7 +257,7 @@
  },
  "github.com/brian-oblivion/lsddecomp": {
   "pct": 100,
-  "checked": "2026-12-21T21:18:53.059Z"
+  "checked": "2026-12-24T23:04:52.173Z"
  },
  "github.com/brianblakely/xenogears-ex-machina": {
   "pct": null,
@@ -258,6 +266,10 @@
  "github.com/bryanthaboi/gen1recomp": {
   "pct": null,
   "checked": "2026-12-21T20:50:58.514Z"
+ },
+ "github.com/bttfforever/atlantis-resurfaced": {
+  "pct": null,
+  "checked": "2026-12-24T23:04:51.946Z"
  },
  "github.com/bubb13/eeex": {
   "pct": null,
@@ -269,7 +281,7 @@
  },
  "github.com/caesar0007/nfshs-psx-decomp": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:02.239Z"
+  "checked": "2026-12-24T23:04:52.046Z"
  },
  "github.com/callancampos/frigate": {
   "pct": null,
@@ -285,27 +297,31 @@
  },
  "github.com/cdlewis/snowboardkids-decomp": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:02.569Z"
+  "checked": "2026-12-24T23:04:52.085Z"
  },
  "github.com/cdlewis/snowboardkids2-decomp": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:02.569Z"
+  "checked": "2026-12-24T23:04:52.084Z"
  },
  "github.com/celophi/lom-decomp": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:02.041Z"
+  "checked": "2026-12-24T23:04:52.023Z"
  },
  "github.com/celophi/so3-decomp": {
-  "pct": 38.92,
-  "checked": "2026-12-21T21:18:52.781Z"
+  "pct": 52.28,
+  "checked": "2026-12-24T23:04:52.151Z"
  },
  "github.com/celsowm/vf2-decomp": {
   "pct": null,
   "checked": "2026-12-21T21:18:53.121Z"
  },
+ "github.com/cenzo239/fe9-port": {
+  "pct": null,
+  "checked": "2026-12-24T23:04:51.952Z"
+ },
  "github.com/charlese2/sgr": {
   "pct": 10.23,
-  "checked": "2026-12-21T20:51:02.633Z"
+  "checked": "2026-12-24T23:04:52.093Z"
  },
  "github.com/chasem-dev/orre-launcher": {
   "pct": null,
@@ -337,7 +353,7 @@
  },
  "github.com/chimpsatsea/reach": {
   "pct": 0.93,
-  "checked": "2026-12-21T20:51:01.912Z"
+  "checked": "2026-12-24T23:04:52.014Z"
  },
  "github.com/chrissotraidis/bellpad": {
   "pct": null,
@@ -372,8 +388,8 @@
   "checked": "2026-12-21T20:50:59.705Z"
  },
  "github.com/conhlee/rhf": {
-  "pct": 13.59,
-  "checked": "2026-12-21T20:51:02.499Z"
+  "pct": null,
+  "checked": "2026-12-24T23:04:52.071Z"
  },
  "github.com/consolesplayingconsoles/crazy-taxi-decomp": {
   "pct": null,
@@ -389,7 +405,7 @@
  },
  "github.com/cosmicscribe64/eds-decomp": {
   "pct": 100,
-  "checked": "2026-12-21T21:18:53.069Z"
+  "checked": "2026-12-24T23:04:52.178Z"
  },
  "github.com/crabsmack/xmen2-pc": {
   "pct": null,
@@ -425,15 +441,19 @@
  },
  "github.com/cypressru/sonicbattledecomp": {
   "pct": 55.11,
-  "checked": "2026-12-21T21:18:53.249Z"
+  "checked": "2026-12-24T23:04:52.193Z"
  },
  "github.com/danisandoval/kamata": {
   "pct": null,
   "checked": "2026-12-21T20:50:58.112Z"
  },
+ "github.com/danisandoval/supra": {
+  "pct": null,
+  "checked": "2026-12-24T23:04:51.958Z"
+ },
  "github.com/darkrta/rb3": {
   "pct": 54.34,
-  "checked": "2026-12-21T20:51:02.503Z"
+  "checked": "2026-12-24T23:04:52.077Z"
  },
  "github.com/davidsm64/diddy-kong-racing": {
   "pct": null,
@@ -441,15 +461,15 @@
  },
  "github.com/dbalatoni13/nfsmw": {
   "pct": 13.94,
-  "checked": "2026-12-21T20:50:59.154Z"
+  "checked": "2026-12-24T23:04:51.929Z"
  },
  "github.com/denzi-gh/crashwoc-decomp-gc": {
   "pct": 44.91,
-  "checked": "2026-12-21T20:51:01.557Z"
+  "checked": "2026-12-24T23:04:51.981Z"
  },
  "github.com/denzi-gh/crashwoc-decomp-ps2": {
   "pct": 100,
-  "checked": "2026-12-21T21:18:52.823Z"
+  "checked": "2026-12-24T23:04:52.158Z"
  },
  "github.com/denzi-gh/crashwoc-nuworld": {
   "pct": null,
@@ -472,8 +492,8 @@
   "checked": "2026-12-21T20:51:02.570Z"
  },
  "github.com/devoldschool/conkers-bfd-decomp": {
-  "pct": 85.33,
-  "checked": "2026-12-21T21:18:52.665Z"
+  "pct": 100,
+  "checked": "2026-12-24T23:04:52.142Z"
  },
  "github.com/diasurgical/devilution": {
   "pct": null,
@@ -489,43 +509,43 @@
  },
  "github.com/djsaunde/1080-decomp": {
   "pct": 38.22,
-  "checked": "2026-12-21T20:51:01.413Z"
+  "checked": "2026-12-24T23:04:51.968Z"
  },
  "github.com/djsaunde/glover-decomp-1": {
   "pct": 0.99,
-  "checked": "2026-12-21T20:51:01.855Z"
+  "checked": "2026-12-24T23:04:52.007Z"
  },
  "github.com/dkfans/keeperfx": {
   "pct": null,
   "checked": "2026-12-21T20:50:58.438Z"
  },
  "github.com/doldecomp/brawl": {
-  "pct": 1.73,
-  "checked": "2026-12-21T20:51:02.761Z"
+  "pct": 1.74,
+  "checked": "2026-12-24T23:04:52.102Z"
  },
  "github.com/doldecomp/melee": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:02.766Z"
+  "checked": "2026-12-24T23:04:52.104Z"
  },
  "github.com/doldecomp/mkdd": {
   "pct": 47.9,
-  "checked": "2026-12-21T20:51:02.108Z"
+  "checked": "2026-12-24T23:04:52.030Z"
  },
  "github.com/doldecomp/mkw": {
   "pct": 5.78,
-  "checked": "2026-12-21T20:51:02.107Z"
+  "checked": "2026-12-24T23:04:52.031Z"
  },
  "github.com/doldecomp/ogws": {
-  "pct": 34.9,
-  "checked": "2026-12-21T20:51:02.965Z"
+  "pct": 36.29,
+  "checked": "2026-12-24T23:04:52.127Z"
  },
  "github.com/doldecomp/sms": {
-  "pct": 54.58,
-  "checked": "2026-12-21T20:51:02.703Z"
+  "pct": 54.59,
+  "checked": "2026-12-24T23:04:52.101Z"
  },
  "github.com/doldecomp/ttyd": {
   "pct": 12.1,
-  "checked": "2026-12-21T20:51:02.307Z"
+  "checked": "2026-12-24T23:04:52.057Z"
  },
  "github.com/doridian/dozerencore": {
   "pct": null,
@@ -533,7 +553,7 @@
  },
  "github.com/dougchansan/pkmn-colosseum": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:02.374Z"
+  "checked": "2026-12-24T23:04:52.064Z"
  },
  "github.com/doyagu/ballanced": {
   "pct": null,
@@ -544,8 +564,8 @@
   "checked": "2026-12-21T20:50:59.521Z"
  },
  "github.com/drahsid/mischief-makers": {
-  "pct": 95.08,
-  "checked": "2026-12-21T20:51:02.176Z"
+  "pct": 100,
+  "checked": "2026-12-24T23:04:52.040Z"
  },
  "github.com/dream-atelier/kl-eod-decomp": {
   "pct": null,
@@ -553,11 +573,11 @@
  },
  "github.com/dreamingmoths/memory-of-alessa": {
   "pct": 7.41,
-  "checked": "2026-12-21T20:51:02.507Z"
+  "checked": "2026-12-24T23:04:52.081Z"
  },
  "github.com/dreamingmoths/mirror-of-alessa": {
-  "pct": 73.85,
-  "checked": "2026-12-21T20:51:02.505Z"
+  "pct": 74.56,
+  "checked": "2026-12-24T23:04:52.079Z"
  },
  "github.com/drevil-titaniumhelix/star-command-remake": {
   "pct": null,
@@ -577,7 +597,7 @@
  },
  "github.com/druthulu/bfm-decomp": {
   "pct": 100,
-  "checked": "2026-12-21T21:18:52.469Z"
+  "checked": "2026-12-24T23:04:52.137Z"
  },
  "github.com/dryxio/samp-source": {
   "pct": null,
@@ -605,7 +625,7 @@
  },
  "github.com/eebit/fe11-us": {
   "pct": 12.13,
-  "checked": "2026-12-21T20:51:01.811Z"
+  "checked": "2026-12-24T23:04:52.003Z"
  },
  "github.com/eglantine-community/eglantine": {
   "pct": null,
@@ -641,7 +661,7 @@
  },
  "github.com/ethteck/pokemonsnap": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:02.382Z"
+  "checked": "2026-12-24T23:04:52.067Z"
  },
  "github.com/ethteck/splat": {
   "pct": null,
@@ -681,7 +701,7 @@
  },
  "github.com/fmil95/soul-re": {
   "pct": 85.05,
-  "checked": "2026-12-21T20:51:02.009Z"
+  "checked": "2026-12-24T23:04:52.023Z"
  },
  "github.com/fonic/wcdatool": {
   "pct": null,
@@ -703,13 +723,17 @@
   "pct": null,
   "checked": "2026-12-21T20:51:01.340Z"
  },
+ "github.com/fzgx-project/project-zero": {
+  "pct": null,
+  "checked": "2026-12-24T23:04:51.952Z"
+ },
  "github.com/g-guthrie/mvc2-port-and-decomp": {
   "pct": 99.93,
-  "checked": "2026-12-21T21:18:52.887Z"
+  "checked": "2026-12-24T23:04:52.269Z"
  },
  "github.com/gaberealb/parasite-eve-2-decomp": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:02.308Z"
+  "checked": "2026-12-24T23:04:52.057Z"
  },
  "github.com/gage-marshall/psx-bios-decomp": {
   "pct": null,
@@ -739,6 +763,10 @@
   "pct": null,
   "checked": "2026-12-21T20:51:00.114Z"
  },
+ "github.com/gerev/superkof-recomp": {
+  "pct": null,
+  "checked": "2026-12-24T23:04:51.964Z"
+ },
  "github.com/ggdrn/kh-days-vita": {
   "pct": null,
   "checked": "2026-12-21T20:50:59.654Z"
@@ -759,6 +787,14 @@
   "pct": null,
   "checked": "2026-12-21T21:18:52.401Z"
  },
+ "github.com/gibletto/capcom-fighting-jam-decomp": {
+  "pct": null,
+  "checked": "2026-12-24T23:04:51.945Z"
+ },
+ "github.com/gibletto/cvs-naomi-dc": {
+  "pct": null,
+  "checked": "2026-12-24T23:04:51.945Z"
+ },
  "github.com/gibletto/cvs2-naomi-dc": {
   "pct": null,
   "checked": "2026-12-21T20:50:59.212Z"
@@ -775,17 +811,21 @@
   "pct": null,
   "checked": "2026-12-21T20:51:03.169Z"
  },
+ "github.com/goldielegenie/dqv-recompiled": {
+  "pct": null,
+  "checked": "2026-12-24T23:04:51.950Z"
+ },
  "github.com/gradengnostic/pokemoon": {
   "pct": 15.75,
-  "checked": "2026-12-21T21:18:52.802Z"
+  "checked": "2026-12-24T23:04:52.269Z"
  },
  "github.com/granimated/hagi": {
   "pct": 5.78,
-  "checked": "2026-12-21T20:51:01.878Z"
+  "checked": "2026-12-24T23:04:52.008Z"
  },
  "github.com/granimated/minecraftlce": {
   "pct": 9.49,
-  "checked": "2026-12-21T20:51:02.172Z"
+  "checked": "2026-12-24T23:04:52.039Z"
  },
  "github.com/greenswampdweller/torchlight-rekindled": {
   "pct": null,
@@ -813,7 +853,7 @@
  },
  "github.com/gustavocanepa/gt4-decomp": {
   "pct": 97.2,
-  "checked": "2026-12-21T20:50:58.243Z"
+  "checked": "2026-12-24T23:04:51.930Z"
  },
  "github.com/gustavocanepa/gt4-native": {
   "pct": null,
@@ -821,15 +861,15 @@
  },
  "github.com/gustavocanepa/tt-decomp": {
   "pct": 32.25,
-  "checked": "2026-12-21T21:18:53.316Z"
+  "checked": "2026-12-24T23:04:52.187Z"
  },
  "github.com/halkuncode/anothermind-decomp": {
   "pct": 0.07,
-  "checked": "2026-12-21T20:51:00.117Z"
+  "checked": "2026-12-24T23:04:51.938Z"
  },
  "github.com/hansbonini/psx_tomba": {
   "pct": 67.27,
-  "checked": "2026-12-21T20:51:02.897Z"
+  "checked": "2026-12-24T23:04:52.118Z"
  },
  "github.com/harbourmasters/ghostship": {
   "pct": null,
@@ -856,8 +896,8 @@
   "checked": "2026-12-21T20:50:57.859Z"
  },
  "github.com/harskov/fate-unlimited-codes-jp": {
-  "pct": 6.18,
-  "checked": "2026-12-21T20:51:01.752Z"
+  "pct": 7.89,
+  "checked": "2026-12-24T23:04:51.998Z"
  },
  "github.com/harvestwhisperer/hm64-decomp": {
   "pct": null,
@@ -873,11 +913,19 @@
  },
  "github.com/haydntrigg/castaway": {
   "pct": 4.93,
-  "checked": "2026-12-21T20:51:02.835Z"
+  "checked": "2026-12-24T23:04:52.116Z"
  },
  "github.com/haydntrigg/homeworld2classic": {
   "pct": 4.12,
-  "checked": "2026-12-21T20:51:01.919Z"
+  "checked": "2026-12-24T23:04:52.014Z"
+ },
+ "github.com/howdoicodeplease/shadow-of-rome-reforged": {
+  "pct": null,
+  "checked": "2026-12-24T23:04:51.959Z"
+ },
+ "github.com/hruayala/openkami": {
+  "pct": null,
+  "checked": "2026-12-24T23:04:51.957Z"
  },
  "github.com/ichris4/dolphinxr": {
   "pct": null,
@@ -889,7 +937,7 @@
  },
  "github.com/ieee802dot11ac/fnv": {
   "pct": 1.42,
-  "checked": "2026-12-21T20:51:01.727Z"
+  "checked": "2026-12-24T23:04:51.997Z"
  },
  "github.com/iestyn129/domadays": {
   "pct": null,
@@ -909,11 +957,11 @@
  },
  "github.com/inspectredc/fzerox": {
   "pct": 97.67,
-  "checked": "2026-12-21T20:51:01.722Z"
+  "checked": "2026-12-24T23:04:51.992Z"
  },
  "github.com/inspectredc/fzerox-expansion-kit": {
   "pct": 97.1,
-  "checked": "2026-12-21T20:51:01.718Z"
+  "checked": "2026-12-24T23:04:51.992Z"
  },
  "github.com/isledecomp/isle": {
   "pct": null,
@@ -925,7 +973,7 @@
  },
  "github.com/istornz/bowsers-inside-story-decomp": {
   "pct": 0.73,
-  "checked": "2026-12-21T21:18:53.379Z"
+  "checked": "2026-12-24T23:04:52.192Z"
  },
  "github.com/itgmania/itgmania": {
   "pct": null,
@@ -933,7 +981,7 @@
  },
  "github.com/iwillcraft-m0d/dogcomp": {
   "pct": 0.79,
-  "checked": "2026-12-21T20:51:01.656Z"
+  "checked": "2026-12-24T23:04:51.989Z"
  },
  "github.com/jaenster/redivivus": {
   "pct": null,
@@ -953,7 +1001,7 @@
  },
  "github.com/jdperos/chrono-cross-decomp": {
   "pct": 12.51,
-  "checked": "2026-12-21T20:51:01.527Z"
+  "checked": "2026-12-24T23:04:51.976Z"
  },
  "github.com/jeanxpereira/crystalosd": {
   "pct": null,
@@ -993,7 +1041,11 @@
  },
  "github.com/jovinull/sonicheroes": {
   "pct": 44.95,
-  "checked": "2026-12-21T21:18:52.603Z"
+  "checked": "2026-12-24T23:04:52.137Z"
+ },
+ "github.com/jpang102024/lobotomizedquake": {
+  "pct": null,
+  "checked": "2026-12-24T23:04:52.070Z"
  },
  "github.com/jrickey/battleship": {
   "pct": null,
@@ -1009,7 +1061,7 @@
  },
  "github.com/jype0/dw_decomp": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:01.622Z"
+  "checked": "2026-12-24T23:04:51.984Z"
  },
  "github.com/k4zmu2a/spacecadetpinball": {
   "pct": null,
@@ -1019,13 +1071,17 @@
   "pct": null,
   "checked": "2026-12-21T20:50:59.455Z"
  },
+ "github.com/keklick1337/blasto-port": {
+  "pct": null,
+  "checked": "2026-12-24T23:04:51.958Z"
+ },
  "github.com/kernaltrap8/wor-plus": {
   "pct": null,
   "checked": "2026-12-21T20:51:03.169Z"
  },
  "github.com/kh-recoded-decomp/kh-recoded-decomp": {
   "pct": 88.89,
-  "checked": "2026-12-21T21:18:52.865Z"
+  "checked": "2026-12-24T23:04:52.163Z"
  },
  "github.com/khasinski/parasite-eve-pc": {
   "pct": null,
@@ -1041,7 +1097,7 @@
  },
  "github.com/kidwizardoftheweb/sr2": {
   "pct": 1.51,
-  "checked": "2026-12-21T20:51:02.571Z"
+  "checked": "2026-12-24T23:04:52.087Z"
  },
  "github.com/kirby-letsgo/oracles-decomp": {
   "pct": null,
@@ -1057,7 +1113,7 @@
  },
  "github.com/koopthekoopa/wii-ipl": {
   "pct": 58.5,
-  "checked": "2026-12-21T20:51:02.965Z"
+  "checked": "2026-12-24T23:04:52.126Z"
  },
  "github.com/krystalgamer/yu-gi-oh-forbidden-memories-recompiled": {
   "pct": null,
@@ -1065,15 +1121,15 @@
  },
  "github.com/kyleckroeger/moh-frontline-decomp": {
   "pct": 100,
-  "checked": "2026-12-21T21:18:53.321Z"
+  "checked": "2026-12-24T23:04:52.193Z"
  },
  "github.com/ladysilverberg/xenogears-decomp": {
   "pct": 37.69,
-  "checked": "2026-12-21T20:51:03.038Z"
+  "checked": "2026-12-24T23:04:52.133Z"
  },
  "github.com/lagolunatic/ooe": {
   "pct": 0.81,
-  "checked": "2026-12-21T20:51:01.527Z"
+  "checked": "2026-12-24T23:04:51.975Z"
  },
  "github.com/lancesweatpants/strikers-quest-mr": {
   "pct": null,
@@ -1081,7 +1137,7 @@
  },
  "github.com/laqieer/fireemblem8u": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:01.818Z"
+  "checked": "2026-12-24T23:04:52.005Z"
  },
  "github.com/legend-of-dragoon-modding/severed-chains": {
   "pct": null,
@@ -1096,8 +1152,8 @@
   "checked": "2026-12-21T20:51:02.896Z"
  },
  "github.com/lifewillbeokay/moh-rising-sun": {
-  "pct": 82.46,
-  "checked": "2026-12-21T21:18:53.195Z"
+  "pct": 100,
+  "checked": "2026-12-24T23:04:52.184Z"
  },
  "github.com/link4electronics/carpocalypse2": {
   "pct": null,
@@ -1125,11 +1181,11 @@
  },
  "github.com/llonsit-glitch/wonder": {
   "pct": 42.96,
-  "checked": "2026-12-21T20:51:03.038Z"
+  "checked": "2026-12-24T23:04:52.130Z"
  },
  "github.com/llonsit/wave-race-64": {
   "pct": 33.73,
-  "checked": "2026-12-21T20:51:02.966Z"
+  "checked": "2026-12-24T23:04:52.125Z"
  },
  "github.com/loadsofbytes/cvaos-decomp": {
   "pct": null,
@@ -1137,15 +1193,15 @@
  },
  "github.com/lombyte-project/lombyte": {
   "pct": 100,
-  "checked": "2026-12-21T21:18:52.603Z"
+  "checked": "2026-12-24T23:04:52.141Z"
  },
  "github.com/lostartefacts/trx": {
   "pct": null,
   "checked": "2026-12-21T20:51:01.345Z"
  },
  "github.com/lucaspicoli/god-hand-decomp": {
-  "pct": 70.66,
-  "checked": "2026-12-21T20:51:01.923Z"
+  "pct": 71.02,
+  "checked": "2026-12-24T23:04:52.007Z"
  },
  "github.com/luigi587/generationsdecomp": {
   "pct": null,
@@ -1157,7 +1213,7 @@
  },
  "github.com/macabeus/kl-eod-decomp": {
   "pct": 51.3,
-  "checked": "2026-12-21T20:51:00.245Z"
+  "checked": "2026-12-24T23:04:51.939Z"
  },
  "github.com/machinegun3/topgear3000-recompiled": {
   "pct": null,
@@ -1177,11 +1233,11 @@
  },
  "github.com/mariopartyrd/marioparty4": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:02.108Z"
+  "checked": "2026-12-24T23:04:52.031Z"
  },
  "github.com/mariopartyrd/marioparty5": {
   "pct": 23.01,
-  "checked": "2026-12-21T20:51:02.108Z"
+  "checked": "2026-12-24T23:04:52.032Z"
  },
  "github.com/mariopartyrd/partyboard": {
   "pct": null,
@@ -1201,7 +1257,7 @@
  },
  "github.com/matbourgon/gex64decomp": {
   "pct": 33.46,
-  "checked": "2026-12-21T20:51:01.849Z"
+  "checked": "2026-12-24T23:04:52.006Z"
  },
  "github.com/mateusfavarin/c1": {
   "pct": null,
@@ -1257,7 +1313,7 @@
  },
  "github.com/mikompilation/himuro": {
   "pct": 100,
-  "checked": "2026-12-21T20:50:59.920Z"
+  "checked": "2026-12-24T23:04:51.927Z"
  },
  "github.com/mikompilation/mikompilation": {
   "pct": null,
@@ -1271,13 +1327,17 @@
   "pct": null,
   "checked": "2026-12-21T20:50:59.851Z"
  },
+ "github.com/mipacd/golgo13tse_recomp": {
+  "pct": null,
+  "checked": "2026-12-24T23:04:51.955Z"
+ },
  "github.com/mitsevox/nflstreet2": {
   "pct": 67.01,
-  "checked": "2026-12-21T20:50:58.443Z"
+  "checked": "2026-12-24T23:04:51.929Z"
  },
  "github.com/mitsevox/tw2004": {
   "pct": 100,
-  "checked": "2026-12-21T21:18:53.002Z"
+  "checked": "2026-12-24T23:04:52.171Z"
  },
  "github.com/mkst/conker": {
   "pct": null,
@@ -1293,11 +1353,15 @@
  },
  "github.com/mokhaleee/fireemblem7j": {
   "pct": 16.15,
-  "checked": "2026-12-21T20:51:01.814Z"
+  "checked": "2026-12-24T23:04:52.000Z"
+ },
+ "github.com/momusdigital/f4_decomp": {
+  "pct": null,
+  "checked": "2026-12-24T23:04:51.991Z"
  },
  "github.com/monsterdruide1/odysseydecomp": {
   "pct": 15.77,
-  "checked": "2026-12-21T20:51:02.703Z"
+  "checked": "2026-12-24T23:04:52.097Z"
  },
  "github.com/mooncellar-team/glassline": {
   "pct": null,
@@ -1345,7 +1409,7 @@
  },
  "github.com/n64decomp/pw64": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:02.374Z"
+  "checked": "2026-12-24T23:04:52.062Z"
  },
  "github.com/n64decomp/sm64": {
   "pct": null,
@@ -1353,7 +1417,7 @@
  },
  "github.com/natebag/sims2decomp": {
   "pct": 16.36,
-  "checked": "2026-12-21T20:51:02.835Z"
+  "checked": "2026-12-24T23:04:52.115Z"
  },
  "github.com/nathanialf/ico": {
   "pct": null,
@@ -1377,11 +1441,11 @@
  },
  "github.com/newgbaxl/drmario64-gc": {
   "pct": 32.84,
-  "checked": "2026-12-21T20:51:02.310Z"
+  "checked": "2026-12-24T23:04:52.054Z"
  },
  "github.com/nintendocustom/lego-city-undercover-decompilation": {
   "pct": 1.57,
-  "checked": "2026-12-21T20:51:02.042Z"
+  "checked": "2026-12-24T23:04:52.024Z"
  },
  "github.com/nitrosgits/lemmings-for-windows-95": {
   "pct": null,
@@ -1391,17 +1455,21 @@
   "pct": null,
   "checked": "2026-12-21T20:50:59.086Z"
  },
+ "github.com/no-thanks-bro/resident-evil-4-decomp": {
+  "pct": null,
+  "checked": "2026-12-24T23:04:52.071Z"
+ },
  "github.com/noahvl/birdman64": {
   "pct": null,
   "checked": "2026-12-21T20:50:57.854Z"
  },
  "github.com/nsmb-decomp/nsmb": {
   "pct": 4.49,
-  "checked": "2026-12-21T20:51:02.262Z"
+  "checked": "2026-12-24T23:04:52.054Z"
  },
  "github.com/nsmbw-community/nsmbw-decomp": {
   "pct": 10.13,
-  "checked": "2026-12-21T20:51:02.255Z"
+  "checked": "2026-12-24T23:04:52.049Z"
  },
  "github.com/nukep/smb-vanilla": {
   "pct": null,
@@ -1439,6 +1507,10 @@
   "pct": null,
   "checked": "2026-12-21T20:50:58.047Z"
  },
+ "github.com/olivergrosche/simearth-port": {
+  "pct": null,
+  "checked": "2026-12-24T23:04:51.961Z"
+ },
  "github.com/onaga00/projectstonehenge": {
   "pct": null,
   "checked": "2026-12-21T20:51:00.634Z"
@@ -1446,6 +1518,10 @@
  "github.com/open-ape/ae3-decomp": {
   "pct": null,
   "checked": "2026-12-21T20:50:58.177Z"
+ },
+ "github.com/open-ape/ae3-port": {
+  "pct": null,
+  "checked": "2026-12-24T23:04:51.937Z"
  },
  "github.com/open-ead/sead": {
   "pct": null,
@@ -1456,8 +1532,8 @@
   "checked": "2026-12-21T20:50:58.111Z"
  },
  "github.com/openblack/bw1-decomp": {
-  "pct": 76.02,
-  "checked": "2026-12-21T20:51:01.480Z"
+  "pct": 81.94,
+  "checked": "2026-12-24T23:04:51.973Z"
  },
  "github.com/opencoduo/coduomp": {
   "pct": null,
@@ -1485,11 +1561,11 @@
  },
  "github.com/openrac/rac1-decomp": {
   "pct": 100,
-  "checked": "2026-12-21T21:18:52.527Z"
+  "checked": "2026-12-24T23:04:52.134Z"
  },
  "github.com/openrac/rac2-decomp": {
   "pct": 100,
-  "checked": "2026-12-21T21:18:52.603Z"
+  "checked": "2026-12-24T23:04:52.149Z"
  },
  "github.com/openrac/rac3-decomp": {
   "pct": null,
@@ -1497,7 +1573,7 @@
  },
  "github.com/openrac/rac4-decomp": {
   "pct": 25.46,
-  "checked": "2026-12-21T21:18:52.693Z"
+  "checked": "2026-12-24T23:04:52.177Z"
  },
  "github.com/openrac/rac5-sm-decomp": {
   "pct": null,
@@ -1521,7 +1597,7 @@
  },
  "github.com/pablocpas/cmr2decomp": {
   "pct": 58.39,
-  "checked": "2026-12-21T21:18:52.717Z"
+  "checked": "2026-12-24T23:04:52.145Z"
  },
  "github.com/pablocpas/opencmr2": {
   "pct": null,
@@ -1529,11 +1605,11 @@
  },
  "github.com/parappadev/parappa2": {
   "pct": 63.3,
-  "checked": "2026-12-21T20:51:02.308Z"
+  "checked": "2026-12-24T23:04:52.056Z"
  },
  "github.com/patataofcourse/rhgold": {
   "pct": 1.47,
-  "checked": "2026-12-21T20:51:02.503Z"
+  "checked": "2026-12-24T23:04:52.076Z"
  },
  "github.com/patt92/recvx-native": {
   "pct": null,
@@ -1544,12 +1620,16 @@
   "checked": "2026-12-21T20:51:00.498Z"
  },
  "github.com/pbr-ret/pbr-decomp": {
-  "pct": 25.01,
-  "checked": "2026-12-21T20:51:02.374Z"
+  "pct": 75.12,
+  "checked": "2026-12-24T23:04:52.064Z"
  },
  "github.com/pedryvo/rrt2-decomp": {
   "pct": null,
   "checked": "2026-12-21T21:18:52.728Z"
+ },
+ "github.com/peepums-de/dqv-recomp": {
+  "pct": null,
+  "checked": "2026-12-24T23:04:51.951Z"
  },
  "github.com/perfect-dark-pc-port/perfect_dark": {
   "pct": null,
@@ -1561,7 +1641,7 @@
  },
  "github.com/pheenoh/khcom": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:01.975Z"
+  "checked": "2026-12-24T23:04:52.015Z"
  },
  "github.com/phobos-developers/phobos": {
   "pct": null,
@@ -1580,12 +1660,12 @@
   "checked": "2026-12-21T20:51:03.036Z"
  },
  "github.com/primedecomp/echoes": {
-  "pct": 99.23,
-  "checked": "2026-12-21T20:51:02.135Z"
+  "pct": 99.99,
+  "checked": "2026-12-24T23:04:52.036Z"
  },
  "github.com/primedecomp/prime": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:02.171Z"
+  "checked": "2026-12-24T23:04:52.038Z"
  },
  "github.com/project-holon/eidos": {
   "pct": null,
@@ -1593,23 +1673,23 @@
  },
  "github.com/projectpiki/pik1wii": {
   "pct": 54.24,
-  "checked": "2026-12-21T20:51:02.239Z"
+  "checked": "2026-12-24T23:04:52.049Z"
  },
  "github.com/projectpiki/pik2wii": {
   "pct": 56.92,
-  "checked": "2026-12-21T20:51:02.239Z"
+  "checked": "2026-12-24T23:04:52.049Z"
  },
  "github.com/projectpiki/pikmin": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:02.326Z"
+  "checked": "2026-12-24T23:04:52.062Z"
  },
  "github.com/projectpiki/pikmin2": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:02.319Z"
+  "checked": "2026-12-24T23:04:52.059Z"
  },
  "github.com/punpckhdq/halo": {
   "pct": 79.73,
-  "checked": "2026-12-21T20:51:01.911Z"
+  "checked": "2026-12-24T23:04:52.011Z"
  },
  "github.com/r4dius/outrun2-decomp": {
   "pct": null,
@@ -1621,7 +1701,7 @@
  },
  "github.com/raikaru/persona4-decompilation": {
   "pct": 100,
-  "checked": "2026-12-21T21:18:52.534Z"
+  "checked": "2026-12-24T23:04:52.135Z"
  },
  "github.com/rangi42/polishedcrystal": {
   "pct": null,
@@ -1632,8 +1712,8 @@
   "checked": "2026-12-21T20:50:58.242Z"
  },
  "github.com/redshyguy/acnl-decomp": {
-  "pct": 15,
-  "checked": "2026-12-21T21:18:52.930Z"
+  "pct": 6.15,
+  "checked": "2026-12-24T23:04:52.162Z"
  },
  "github.com/reg2-project/reg2-3ds": {
   "pct": null,
@@ -1645,7 +1725,7 @@
  },
  "github.com/regratka/mkp": {
   "pct": 19.48,
-  "checked": "2026-12-21T20:51:02.001Z"
+  "checked": "2026-12-24T23:04:52.022Z"
  },
  "github.com/rehlds/regamedll_cs": {
   "pct": null,
@@ -1654,6 +1734,10 @@
  "github.com/rehlds/rehlds": {
   "pct": null,
   "checked": "2026-12-21T20:50:58.763Z"
+ },
+ "github.com/reikoayanami/ronin-iv": {
+  "pct": null,
+  "checked": "2026-12-24T23:04:51.965Z"
  },
  "github.com/render96/render96ex": {
   "pct": null,
@@ -1677,7 +1761,7 @@
  },
  "github.com/reyfxck/snesstation-decomp": {
   "pct": 100,
-  "checked": "2026-12-21T21:18:53.001Z"
+  "checked": "2026-12-24T23:04:52.167Z"
  },
  "github.com/rinnegatamante/crash-team-racing-high-octane": {
   "pct": null,
@@ -1685,7 +1769,7 @@
  },
  "github.com/rjkiv/dc3-decomp": {
   "pct": 55.38,
-  "checked": "2026-12-21T20:51:01.594Z"
+  "checked": "2026-12-24T23:04:51.984Z"
  },
  "github.com/rodoly/harvestmoonsnesdecomp": {
   "pct": null,
@@ -1693,11 +1777,11 @@
  },
  "github.com/roeming/mssb-dtk": {
   "pct": 10.91,
-  "checked": "2026-12-21T20:51:02.129Z"
+  "checked": "2026-12-24T23:04:52.032Z"
  },
  "github.com/roengstrom/ff8-decomp": {
-  "pct": 79.62,
-  "checked": "2026-12-21T20:51:01.782Z"
+  "pct": 80.53,
+  "checked": "2026-12-24T23:04:51.999Z"
  },
  "github.com/ronyxdumb/mkds": {
   "pct": null,
@@ -1735,6 +1819,10 @@
   "pct": null,
   "checked": "2026-12-21T20:51:03.103Z"
  },
+ "github.com/rustygraham/brainage-decomp": {
+  "pct": null,
+  "checked": "2026-12-24T23:04:51.973Z"
+ },
  "github.com/ryzellx/godhand-port": {
   "pct": null,
   "checked": "2026-12-21T20:50:58.242Z"
@@ -1769,15 +1857,15 @@
  },
  "github.com/seekyct/spm-decomp": {
   "pct": 2.44,
-  "checked": "2026-12-21T20:51:02.761Z"
+  "checked": "2026-12-24T23:04:52.101Z"
  },
  "github.com/sephdb/pokepark-wii-decomp": {
   "pct": 1.46,
-  "checked": "2026-12-21T20:51:02.437Z"
+  "checked": "2026-12-24T23:04:52.071Z"
  },
  "github.com/ser-pounce/rood-reverse": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:02.965Z"
+  "checked": "2026-12-24T23:04:52.122Z"
  },
  "github.com/sergiou87/open-supaplex": {
   "pct": null,
@@ -1789,11 +1877,11 @@
  },
  "github.com/shaffyswitcher/wariowareinc": {
   "pct": 4.98,
-  "checked": "2026-12-21T20:51:02.965Z"
+  "checked": "2026-12-24T23:04:52.124Z"
  },
  "github.com/shdecompilations/silent-hill-decomp": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:02.512Z"
+  "checked": "2026-12-24T23:04:52.079Z"
  },
  "github.com/shinovon/kemulator": {
   "pct": null,
@@ -1837,11 +1925,11 @@
  },
  "github.com/smgcommunity/garigari": {
   "pct": 21.16,
-  "checked": "2026-12-21T20:51:02.696Z"
+  "checked": "2026-12-24T23:04:52.099Z"
  },
  "github.com/smgcommunity/petari": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:02.696Z"
+  "checked": "2026-12-24T23:04:52.094Z"
  },
  "github.com/smlu/openjones3d": {
   "pct": null,
@@ -1885,7 +1973,7 @@
  },
  "github.com/sozud/psy-q-decomp": {
   "pct": 1.65,
-  "checked": "2026-12-21T21:18:52.729Z"
+  "checked": "2026-12-24T23:04:52.154Z"
  },
  "github.com/spacestate1/albw-native": {
   "pct": null,
@@ -1945,11 +2033,11 @@
  },
  "github.com/swiftshine/kdc": {
   "pct": 3.42,
-  "checked": "2026-12-21T20:51:01.977Z"
+  "checked": "2026-12-24T23:04:52.016Z"
  },
  "github.com/swiftshine/key": {
   "pct": 2.23,
-  "checked": "2026-12-21T20:51:01.977Z"
+  "checked": "2026-12-24T23:04:52.019Z"
  },
  "github.com/swordfish90/lemuroid": {
   "pct": null,
@@ -1957,7 +2045,7 @@
  },
  "github.com/tangosdev/sm64ds-decomp": {
   "pct": 87.22,
-  "checked": "2026-12-21T20:51:02.633Z"
+  "checked": "2026-12-24T23:04:52.093Z"
  },
  "github.com/tangosdev/sm64ds-pc-port": {
   "pct": null,
@@ -1977,11 +2065,11 @@
  },
  "github.com/tclamb/mhp2g-decomp": {
   "pct": 3.55,
-  "checked": "2026-12-21T20:51:02.176Z"
+  "checked": "2026-12-24T23:04:52.051Z"
  },
  "github.com/teamorre/xd-decomp": {
   "pct": 13.39,
-  "checked": "2026-12-21T20:51:02.388Z"
+  "checked": "2026-12-24T23:04:52.070Z"
  },
  "github.com/techprogabe/opencrossing-anbernic": {
   "pct": null,
@@ -2001,7 +2089,7 @@
  },
  "github.com/tgsm/pbg": {
   "pct": 29.49,
-  "checked": "2026-12-21T20:51:01.623Z"
+  "checked": "2026-12-24T23:04:51.985Z"
  },
  "github.com/theassemblyarmada/thyme": {
   "pct": null,
@@ -2025,11 +2113,11 @@
  },
  "github.com/thegh0stship/battletanx": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:01.480Z"
+  "checked": "2026-12-24T23:04:51.980Z"
  },
  "github.com/thegh0stship/battletanx-global-assault": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:01.481Z"
+  "checked": "2026-12-24T23:04:51.977Z"
  },
  "github.com/thegh0stship/battletanx-global-assault-ps1": {
   "pct": null,
@@ -2053,15 +2141,15 @@
  },
  "github.com/theonlyzac/sly1": {
   "pct": 9.26,
-  "checked": "2026-12-21T20:51:02.566Z"
+  "checked": "2026-12-24T23:04:52.080Z"
  },
  "github.com/theplayerrolo/legoclonewarswii": {
   "pct": 0.52,
-  "checked": "2026-12-21T20:51:02.047Z"
+  "checked": "2026-12-24T23:04:52.024Z"
  },
  "github.com/theplayerrolo/lm-decomp": {
   "pct": 17.83,
-  "checked": "2026-12-21T20:51:02.066Z"
+  "checked": "2026-12-24T23:04:52.028Z"
  },
  "github.com/therealestnwah/sotc-decomp": {
   "pct": null,
@@ -2078,6 +2166,10 @@
  "github.com/tim-tim707/sw_racer_re": {
   "pct": null,
   "checked": "2026-12-21T20:50:59.460Z"
+ },
+ "github.com/tk22-26/caper64": {
+  "pct": null,
+  "checked": "2026-12-24T23:04:51.957Z"
  },
  "github.com/tokaroy/metroidprime2port": {
   "pct": null,
@@ -2185,11 +2277,11 @@
  },
  "github.com/vetritheretri/ssb-decomp-re": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:02.772Z"
+  "checked": "2026-12-24T23:04:52.107Z"
  },
  "github.com/vetusmagnus/rac3-uya-decomp": {
   "pct": 14.21,
-  "checked": "2026-12-21T21:18:52.724Z"
+  "checked": "2026-12-24T23:04:52.153Z"
  },
  "github.com/vinifera-developers/vinifera": {
   "pct": null,
@@ -2245,15 +2337,15 @@
  },
  "github.com/xbret/xenoblade": {
   "pct": 10.77,
-  "checked": "2026-12-21T20:51:03.038Z"
+  "checked": "2026-12-24T23:04:52.133Z"
  },
  "github.com/xeeynamo/ff7-decomp": {
   "pct": 68.39,
-  "checked": "2026-12-21T20:50:59.919Z"
+  "checked": "2026-12-24T23:04:51.936Z"
  },
  "github.com/xeeynamo/sotn-decomp": {
   "pct": 72.27,
-  "checked": "2026-12-21T20:50:58.638Z"
+  "checked": "2026-12-24T23:04:51.928Z"
  },
  "github.com/xgcmodding/platinum": {
   "pct": null,
@@ -2269,15 +2361,15 @@
  },
  "github.com/y0oshi/lain-psx-decompiled": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:00.115Z"
+  "checked": "2026-12-24T23:04:51.939Z"
  },
  "github.com/yannicksuter/mscharged-decomp": {
   "pct": 100,
-  "checked": "2026-12-21T21:18:52.666Z"
+  "checked": "2026-12-24T23:04:52.143Z"
  },
  "github.com/yannicksuter/smstrikers-decomp": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:02.703Z"
+  "checked": "2026-12-24T23:04:52.097Z"
  },
  "github.com/yharnam-hunters/paleblood": {
   "pct": null,
@@ -2285,11 +2377,11 @@
  },
  "github.com/yokimitsuro/khdays-decomp": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:01.945Z"
+  "checked": "2026-12-24T23:04:52.015Z"
  },
  "github.com/yokimitsuro/khrecoded-decomp": {
   "pct": 60.06,
-  "checked": "2026-12-21T21:18:53.060Z"
+  "checked": "2026-12-24T23:04:52.175Z"
  },
  "github.com/yoshifanatic1/donkey-kong-country-1-disassembly": {
   "pct": null,
@@ -2305,7 +2397,7 @@
  },
  "github.com/yotona/twewy": {
   "pct": 59.8,
-  "checked": "2026-12-21T20:51:02.894Z"
+  "checked": "2026-12-24T23:04:52.118Z"
  },
  "github.com/yuv422/skifree_decomp": {
   "pct": null,
@@ -2321,31 +2413,31 @@
  },
  "github.com/zcanann/ffcc-decomp": {
   "pct": 95.97,
-  "checked": "2026-12-21T20:51:01.756Z"
+  "checked": "2026-12-24T23:04:51.997Z"
  },
  "github.com/zcanann/sfa-decomp": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:02.633Z"
+  "checked": "2026-12-24T23:04:52.089Z"
  },
  "github.com/zeldaret/oot-gc": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:02.192Z"
+  "checked": "2026-12-24T23:04:52.040Z"
  },
  "github.com/zeldaret/oot-vc": {
   "pct": 66.71,
-  "checked": "2026-12-21T20:51:02.199Z"
+  "checked": "2026-12-24T23:04:52.045Z"
  },
  "github.com/zeldaret/ph": {
   "pct": 2.82,
-  "checked": "2026-12-21T20:51:02.772Z"
+  "checked": "2026-12-24T23:04:52.107Z"
  },
  "github.com/zeldaret/ss": {
   "pct": 28.24,
-  "checked": "2026-12-21T20:51:02.772Z"
+  "checked": "2026-12-24T23:04:52.110Z"
  },
  "github.com/zeldaret/st": {
-  "pct": 14.39,
-  "checked": "2026-12-21T20:51:02.825Z"
+  "pct": 14.74,
+  "checked": "2026-12-24T23:04:52.110Z"
  },
  "github.com/zeldaret/tmc": {
   "pct": null,
@@ -2353,11 +2445,11 @@
  },
  "github.com/zeldaret/tp": {
   "pct": 100,
-  "checked": "2026-12-21T20:51:02.835Z"
+  "checked": "2026-12-24T23:04:52.112Z"
  },
  "github.com/zeldaret/tww": {
   "pct": 80.23,
-  "checked": "2026-12-21T20:51:02.830Z"
+  "checked": "2026-12-24T23:04:52.111Z"
  },
  "github.com/zeranemesis/marioparty4": {
   "pct": null,
