@@ -379,6 +379,11 @@
   "page": "https://en.wikipedia.org/wiki/Armored_Core_(video_game)",
   "checked": "2026-12-21T17:53:11.476Z"
  },
+ "Armored Core: For Answer": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/2/29/Armored_Core_for_Answer_cover_art.PNG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Armored_Core%3A_For_Answer",
+  "checked": "2026-12-24T14:02:23.698Z"
+ },
  "Armored Core: Last Raven Portable": {
   "img": "https://upload.wikimedia.org/wikipedia/en/1/1d/Armored_Core_-_Last_Raven.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Armored_Core%3A_Last_Raven",
@@ -524,6 +529,11 @@
   "page": "https://en.wikipedia.org/wiki/Batman_Begins_(video_game)",
   "checked": "2026-12-21T17:00:50.386Z"
  },
+ "Batman: Arkham Asylum": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/4/42/Batman_Arkham_Asylum_Videogame_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Batman%3A_Arkham_Asylum",
+  "checked": "2026-12-24T14:02:23.698Z"
+ },
  "Batman: Arkham City": {
   "img": "https://upload.wikimedia.org/wikipedia/en/0/00/Batman_Arkham_City_Game_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Batman%3A_Arkham_City",
@@ -618,6 +628,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/8/88/Beach_Spikers_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Beach_Spikers",
   "checked": "2026-12-21T17:00:50.386Z"
+ },
+ "Beat the Beat: Rhythm Paradise": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/b/bb/Rhythm-heaven-fever.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Rhythm_Heaven_Fever",
+  "checked": "2026-12-24T14:02:23.698Z"
  },
  "Beats of Rage": {
   "img": null,
@@ -4578,6 +4593,16 @@
   "img": null,
   "page": null,
   "checked": "2026-12-21T17:53:08.827Z"
+ },
+ "Metal Gear Ac!d 2": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/e/e1/MGA2_box.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Metal_Gear_Acid_2",
+  "checked": "2026-12-24T14:02:23.698Z"
+ },
+ "Metal Gear Ac!d": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/f/f4/Metal_Gear_Acid_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Metal_Gear_Acid",
+  "checked": "2026-12-24T14:02:23.698Z"
  },
  "Metal Gear Acid 2": {
   "img": "https://upload.wikimedia.org/wikipedia/en/e/e1/MGA2_box.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
