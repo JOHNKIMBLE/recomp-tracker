@@ -138,4 +138,7 @@ A field stays empty when the text isn't clear.
 - **Status** is estimated only when no list rates a project (`guessStage` in `infer.mjs`), and shows with a `~`.
 - **Runs on** falls back from the lists to release file names, the description, the README, then the repo's
   build files. `Web` covers browser and self-hosted software. `noBuild` means there is nothing to run yet.
+- **Projects that end** are kept, hidden by default. When GitHub blocks a repo, the build reads the date and the copyright notice from GitHub's API and shows "Taken down". A repo that's simply gone shows "Offline". `data/last-known.json` keeps the last version, date and stars from before it disappeared.
+- To record a shutdown the repo doesn't mention, add `ended` to the project in extras: `{ "stopped": "2026-12-24", "said": "what the developer announced", "source": "https://…", "last": { "version": "0.9.2", "released": "2026-12-23" } }`.
+- "Discontinued" and "moved" notices are read from READMEs by `scripts/notices.mjs`, only when they're about the project itself. Check changes with `node scripts/test-notices.mjs`.
 - Hand ratings go in `data/overrides.json` as `stage` plus `stageWhy`, and systems as `platforms`.

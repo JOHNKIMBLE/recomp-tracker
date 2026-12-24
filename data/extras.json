@@ -41,7 +41,16 @@
       "Windows",
       "Linux"
     ],
-    "note": "D3D12 Xbox Series compatibility layer + launcher, not a static recomp. Fork of larp, whose repo was DMCA'd by Take-Two on 2026-12-16."
+    "note": "D3D12 Xbox Series compatibility layer + launcher, not a static recomp. Started as a fork of larp.",
+    "ended": {
+      "stopped": "2026-12-24",
+      "said": "The developer, SKUZA, announced on X that they are no longer developing, maintaining or distributing it. They gave no reason.",
+      "source": "https://vgtimes.com/gaming-news/178637-gta-6-unofficial-pc-port-vodka-is-shutting-down-development-and-distribution-end.html",
+      "last": {
+        "version": "0.9.2",
+        "released": "2026-12-23"
+      }
+    }
   },
   {
     "id": "vicelauncher",

@@ -22,6 +22,7 @@ import { gameKey, splitCombo, rankGames, writePages } from './games.mjs';
 import { SLIM, writeIndex } from './output.mjs';
 import { makeNamer, squash, guessStage, osFromReadme, runsOnConsole, readmeFacts, gameCopies, runsAsServer, osFromFiles } from './infer.mjs';
 import { politeGet, gitlabProjects } from './polite.mjs';
+import { movedNotice, takedown } from './notices.mjs';
 import { readmeIntro, readmeNeeds, readmeTech, readmeShots, readmeVideo, readmeDocs, releaseFiles } from './extract.mjs';
 import { mkdtempSync, readdirSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -486,7 +487,7 @@ function fromGithub(d, error) {
     archived: d.isArchived, lastCommit: d.pushedAt, stars: d.stargazerCount, repoState: 'ok',
     ogImage: d.usesCustomOpenGraphImage ? d.openGraphImageUrl : null,
     readmeShot: readme.shot, readmeLogo: readme.logo, readmeMenu: readme.menu,
-    moved: movedNotice(d.readmeA?.text ?? d.readmeB?.text, d.description),
+    moved: movedNotice(d.readmeA?.text ?? d.readmeB?.text, d.description, name),
     readmeHead: String(d.readmeA?.text ?? d.readmeB?.text ?? '').replace(/<[^>]+>|!\[[^\]]*\]\([^)]*\)/g, ' ').slice(0, 8000),
     community: communityLinks(d.readmeA?.text ?? d.readmeB?.text),
     facts: readmeFacts(d.readmeA?.text ?? d.readmeB?.text), readmeFull: String(d.readmeA?.text ?? d.readmeB?.text ?? '').slice(0, 30000),
@@ -510,9 +511,6 @@ function fromGithub(d, error) {
   return out;
 }
 
-// ---------- Gitea / Forgejo / Codeberg ----------
-// "This project has moved / is discontinued / goes on as X" near the top of a README or in the repo
-// description. Returns the links found right after the notice, so the successor can be matched.
 // Discord / Reddit / Matrix links in a README: the project's community.
 function communityLinks(readme) {
   const found = new Map();
@@ -524,30 +522,12 @@ function communityLinks(readme) {
   }
   return [...found].map(([url, label]) => ({ url, label }));
 }
-const MOVED = /no longer (the current project|maintained|developed|being (developed|maintained|updated)|supported|actively (developed|maintained))|(project|repo(sitory)?|development) (is|has been|was) (discontinued|deprecated|abandoned|archived|superseded|retired)|(project|repo(sitory)?|development) (has )?moved to|(continues|goes on|lives on|carries on) (as|at|in)\b|superseded by|\bis (now )?(discontinued|deprecated|unmaintained)\b|merged (in)?to\b.{0,40}\b(project|repo)/i;
-function movedNotice(readme, description) {
-  const head = String(readme ?? '').replace(/<!--[\s\S]*?-->/g, '').slice(0, 2500);
-  for (const [text, isDesc] of [[String(description ?? ''), true], [head, false]]) {
-    const m = text.match(MOVED);
-    if (!m) continue;
-    // In a README it has to be an actual notice: a > callout, a heading or bold text, not prose,
-    // a table row or a bullet list ("Switch build (unmaintained)").
-    if (!isDesc) {
-      const line = text.slice(text.lastIndexOf('\n', m.index) + 1, (text.indexOf('\n', m.index) + 1 || text.length + 1) - 1);
-      if (!/^\s*(>|#)/.test(line) && !/\*\*[^*]*$/.test(text.slice(0, m.index).split('\n').pop())) continue;
-    }
-    const after = text.slice(Math.max(0, m.index - 300), m.index + 900);
-    const links = [...after.matchAll(/https?:\/\/[^\s)<>"'\]]+/g)].map((x) => x[0].replace(/[.,;:]+$/, ''));
-    return { phrase: m[0], links };
-  }
-  return null;
-}
 
 // Everything the README tells us, for hosts other than GitHub. `raw` is where its relative pictures live.
-function forgeReadme(text, { raw, web, branch, description, topics = [] }) {
+function forgeReadme(text, { raw, web, branch, description, topics = [], name = web?.split('/').pop() }) {
   const pic = readmeImages(text, raw);
   return {
-    readmeShot: pic.shot, readmeLogo: pic.logo, readmeMenu: pic.menu, moved: movedNotice(text, description),
+    readmeShot: pic.shot, readmeLogo: pic.logo, readmeMenu: pic.menu, moved: movedNotice(text, description, name),
     readmeHead: text.replace(/<[^>]+>|!\[[^\]]*\]\([^)]*\)/g, ' ').slice(0, 8000), readmeFull: text.slice(0, 30000),
     community: communityLinks(text), facts: readmeFacts(text), description: description || null,
     intro: readmeIntro(text), readmeNeeds: readmeNeeds(text), ...readmeTech(text, topics), topics,
@@ -636,6 +616,20 @@ await pool(chunks, 4, async (chunk) => {
   asked += chunk.length;
   process.stdout.write(`github ${asked}/${ghIdx.length}\r`);
 });
+// To GraphQL a repo that was taken down, renamed or deleted is just "not found". The plain API tells them apart.
+{
+  const lost = ghIdx.filter((i) => info[i]?.repoState === 'missing'), known = new Set(ghIdx.map((i) => `${targets[i].owner}/${targets[i].name}`.toLowerCase()));
+  const renamed = [];
+  let down = 0;
+  await pool(lost, 4, async (i) => {
+    const r = await fetch(`https://api.github.com/repos/${targets[i].owner}/${targets[i].name}`, { headers: { ...UA, authorization: `bearer ${TOKEN}` }, signal: AbortSignal.timeout(20000) }).catch(() => null);
+    const j = await r?.json().catch(() => null);
+    if (r?.status === 451) { info[i] = { ...info[i], repoState: 'blocked', block: j?.block }; down++; }
+    else if (r?.ok && j?.full_name && !known.has(j.full_name.toLowerCase())) renamed.push([i, j.full_name.split('/')]);
+  });
+  if (renamed.length) (await githubBatch(renamed.map(([, [owner, name]]) => ({ owner, name })))).forEach((d, k) => { if (d.data) info[renamed[k][0]] = fromGithub(d.data, d.error); });
+  console.log(`\n${lost.length} not found on GitHub: ${down} taken down, ${renamed.length} renamed`);
+}
 console.log(`\n${lateReadmes} READMEs found under another name; partial answers from GitHub: ${[...partial].map(([k, n]) => `${k} ${n}`).join(', ') || 'none'}, ${info.filter((x) => x?.repoState === 'unknown').length} never answered`);
 {
   const jobs = targets.flatMap((t, i) => (t?.kind === 'gitea' ? [[i]] : [])), byHost = new Map();
@@ -839,6 +833,7 @@ const out = rows.map((r, i) => {
     issues: x.issues ?? null, downloads: x.downloads ?? null,
     note2: !r.note ? x.description || x.intro || undefined : undefined,
     _moved: x.moved ?? null,
+    _down: takedown(x.block), ended: r.ended ?? null,
     replaces: r.replaces ?? [],
     _readme: x.readmeHead ?? '', _readmeFull: x.readmeFull ?? '', _desc: x.description ?? '',
     _forkOf: x.forkOf ?? null,
@@ -999,9 +994,12 @@ const active = (p) => ageDays(p.released) < 180 || ageDays(p.lastCommit) < 120;
 const supersede = (p, by, why) => { if (!p.superseded && by !== p.id) p.superseded = { by, why }; };
 for (const p of out) {
   if (p._moved) {
-    // the successor has to be a project for the same game; a link to the author's other work isn't one
-    const by = p._moved.links.map(findProject).find((id) => id && id !== p.id && (p.alts ?? []).includes(id)) ?? null;
+    // Either the notice says where it went, or it links a project for the same game; a link to the author's
+    // other work isn't a successor.
+    const said = p._moved.to && findProject(p._moved.to);
+    const by = (said && said !== p.id ? said : p._moved.links.map(findProject).find((id) => id && id !== p.id && (p.alts ?? []).includes(id))) ?? null;
     supersede(p, by, 'moved');
+    if (p.superseded.why === 'moved') { if (!by && p._moved.to) p.superseded.to = p._moved.to; if (p._moved.quote) p.notice = p._moved.quote; }
   }
 }
 for (const p of out) {
@@ -1030,11 +1028,36 @@ for (const p of out) {
   const succ = byIdOut.get(to);
   if (succ) { succ.carries = [...(succ.carries ?? []), p.id]; succ.rankStars = (succ.rankStars ?? succ.stars ?? 0) + (p.stars ?? 0); }
 }
+// Stopped by hand-set word (extras/overrides "ended") while its repo is still up.
+for (const p of out) if (p.ended?.stopped && p.repoState === 'ok' && !p.superseded) supersede(p, null, 'moved');
 for (const p of out) { p.rankStars ??= p.stars ?? 0; delete p._moved; delete p._forkOf; }
 console.log(`superseded: ${out.filter((p) => p.superseded).length} (${['moved', 'fork', 'fork-took-over', 'archived', 'abandoned'].map((w) => `${w} ${out.filter((p) => p.superseded?.why === w).length}`).join(', ')})`);
 
 out.sort((a, b) => (b.released ?? '').localeCompare(a.released ?? '') || a.game.localeCompare(b.game));
 const generated = new Date().toISOString();
+// ---------- projects that are gone ----------
+// What we knew before the repo disappeared, and since when: data/last-known.json. The entry goes when the repo is back.
+{
+  const FILE = 'data/last-known.json', was = existsSync(FILE) ? readJson(FILE) : {}, now = {};
+  const before = existsSync('data/projects.json') ? readJson('data/projects.json') : { projects: [] };
+  const prev = new Map(before.projects.map((p) => [p.id, p]));
+  const KEEP = ['version', 'released', 'stars', 'lastCommit', 'firstRelease', 'created', 'language', 'license', 'releases', 'downloads'];
+  for (const p of out) {
+    if (!['missing', 'blocked'].includes(p.repoState)) { if (p.repoState === 'unknown' && was[p.id]) now[p.id] = was[p.id]; delete p._down; continue; }
+    const b = prev.get(p.id);
+    const k = was[p.id] ?? (b?.repoState === 'ok' ? { ...Object.fromEntries(KEEP.filter((f) => b[f]).map((f) => [f, b[f]])), seen: before.generated, since: generated } : null);
+    if (k) now[p.id] = k;
+    const { since, seen, ...last } = { ...k, ...p.ended?.last };
+    const { last: _, ...said } = p.ended ?? {};
+    p.ended = { ...(p._down && { down: p._down }), ...said, ...(since && { since: since.slice(0, 10) }) };
+    if (Object.keys(last).length) p.last = last;
+    if (last.version) p.lastVersion = last.version;
+    delete p._down;
+  }
+  for (const p of out) if (p.repoState === 'ok' && p.ended) p.ended = { ...p.ended, last: undefined };
+  writeFileSync(FILE, JSON.stringify(Object.fromEntries(Object.entries(now).sort(([a], [b]) => (a < b ? -1 : 1))), null, 1) + '\n');
+  console.log(`gone: ${out.filter((p) => ['missing', 'blocked'].includes(p.repoState)).length}, ${out.filter((p) => p.last).length} with last known details`);
+}
 // Remember when a project moved up to Working, for the "Just became playable" row.
 {
   const before = existsSync('data/projects.json') ? new Map(readJson('data/projects.json').projects.map((p) => [p.id, p])) : new Map();

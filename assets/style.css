@@ -281,6 +281,11 @@ h3 small { font: 600 11px var(--mono); color: var(--muted); margin-left: 6px; }
 .d-carries { background: rgba(74,222,128,.08); border: 1px solid rgba(74,222,128,.35); color: #c9f5d9; }
 .d-moved a, .d-carries a { color: #fff; font-weight: 700; }
 .d-carries small { color: var(--muted); }
+.d-moved small { color: #cdb98d; }
+.d-ended { margin: 12px 0 0; padding: 10px 13px; border-radius: 10px; font-size: 14px; background: rgba(248,113,113,.09); border: 1px solid rgba(248,113,113,.4); color: #fbd5d5; }
+.d-ended p { margin: 0; }
+.d-ended p + p { margin-top: 6px; }
+.d-ended a { color: #fff; font-weight: 700; }
 .d-alts li.old { opacity: .55; }
 .d-alts em { font: 600 10px var(--mono); font-style: normal; color: #ffd27a; margin-left: 6px; }
 .toggle small { color: var(--muted); font: 11px var(--mono); }

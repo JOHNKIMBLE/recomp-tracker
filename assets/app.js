@@ -31,7 +31,7 @@ const ICONS = {
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const safeUrl = (u) => (/^https?:\/\//i.test(u ?? '') ? u : null);
-const fmtDate = (iso) => (iso ? new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '');
+const fmtDate = (iso) => (iso ? new Date(iso.length === 10 ? `${iso}T12:00:00` : iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '');
 function ago(iso) {
   if (!iso) return '';
   const d = Math.floor((Date.now() - Date.parse(iso)) / DAY);
@@ -276,7 +276,7 @@ function card(p, i) {
     const to = p.superseded.by && state.all.find((x) => x.id === p.superseded.by);
     const tag = document.createElement('a');
     tag.className = 'moved';
-    tag.textContent = to ? `→ now ${to.project}` : WHY[p.superseded.why] ?? 'superseded';
+    tag.textContent = to ? `→ now ${to.project}` : p.superseded.to ? 'moved' : WHY[p.superseded.why] ?? 'superseded';
     if (to) { tag.href = `#p=${to.id}`; tag.dataset.id = to.id; }
     $('.body', el).prepend(tag);
   }
@@ -309,6 +309,7 @@ function card(p, i) {
   const st = $('.sticker', el);
   if (p.stage === 'Source only') { st.textContent = 'source only'; st.classList.add('none'); st.title = 'No build of the game to download'; }
   else if (p.version) { st.textContent = p.version; st.title = p.versionFrom === 'tag' ? 'Newest git tag (no release)' : 'Latest release'; if (p.prerelease) st.classList.add('pre'); }
+  else if (p.lastVersion) { st.textContent = `last ${lastVersion(p.lastVersion)}`; st.classList.add('none'); st.title = 'Last version before it went away'; }
   else { st.textContent = 'no release'; st.classList.add('none'); }
   if (hasUpdate(p)) { const f = $('.fresh', el); f.hidden = false; f.textContent = 'UPDATED'; f.classList.add('upd'); }
   else if (isFresh(p)) $('.fresh', el).hidden = false;
@@ -612,9 +613,33 @@ const needsLine = (p) => p.needs ?? (p.kind === 'port' && !NO_COPY.has(p.console
 
 const WHY = { moved: 'discontinued', fork: 'minor fork', 'fork-took-over': 'continued by a fork', archived: 'archived', abandoned: 'abandoned' };
 const fmtK = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : String(n));
+const out = (u, label) => (safeUrl(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(label)}</a>` : '');
+const lastVersion = (v) => (/^\d/.test(v) ? `v${v}` : v);
+// Why a project is gone: a copyright takedown, the developer stopping, or a repo that just isn't there any more.
+function endedBanner(p) {
+  const e = p.ended ?? {}, parts = [], where = /github\.com/.test(p.url ?? '') ? 'GitHub' : host(p.url ?? '') || 'its site';
+  if (e.down) parts.push(`<b>Taken down${e.down.on ? ` on ${fmtDate(e.down.on)}` : ''}.</b> GitHub blocked the repo after a copyright notice${e.down.by ? ` from ${esc(e.down.by)}` : ''}. ${out(e.down.url, 'Read the notice')}`);
+  if (e.stopped || e.said) parts.push(`<b>Development ended${e.stopped ? ` on ${fmtDate(e.stopped)}` : ''}.</b> ${esc(e.said ?? '')} ${out(e.source, 'Source')}`);
+  if (!parts.length && p.stage === 'Taken down') parts.push('<b>Taken down.</b> The list this came from marks it as removed after a rights claim.');
+  if (!parts.length && p.stage === 'Offline') parts.push(p.repoState === 'missing'
+    ? `<b>No longer on ${esc(where)}</b>${e.since ? ` since about ${fmtDate(e.since)}` : ''}. The repo was deleted or made private, and there’s no way to tell which.`
+    : '<b>Offline.</b> Its link no longer works.');
+  if (p.lastVersion && DEAD.has(p.stage)) parts.push(`The last version we know of is <span class="mono">${esc(lastVersion(p.lastVersion))}</span>${p.last?.released ? `, released ${fmtDate(p.last.released)}` : ''}.`);
+  return parts.length ? `<div class="d-ended">${parts.map((x) => `<p>${x}</p>`).join('')}</div>` : '';
+}
+// For a project that's over with no named successor: what else is alive for the same game.
+function stillActive(p) {
+  if (!(DEAD.has(p.stage) || (p.superseded && !p.superseded.by)) || p.kind !== 'port') return '';
+  const recent = (d, n) => d && Date.now() - Date.parse(d) < n * DAY;
+  const list = (p.alts ?? []).map((id) => state.all.find((x) => x.id === id || x.aliases?.includes(id)))
+    .filter((x, i, a) => x && x.id !== p.id && a.indexOf(x) === i && !DEAD.has(x.stage) && !x.superseded && (recent(x.released, 180) || recent(x.lastCommit, 120)))
+    .sort((a, b) => !!b.version - !!a.version || (b.rankStars ?? b.stars ?? 0) - (a.rankStars ?? a.stars ?? 0)).slice(0, 5);
+  if (!list.length) return '';
+  return `<div class="d-carries">Still active for this game: ${list.map((c) => `<a href="#p=${esc(c.id)}">${esc(c.project)}</a>${c.stars ? ` <small>★ ${fmtK(c.stars)}</small>` : ''}`).join(', ')}.<br><small>These are separate projects. ${esc(p.project)} hasn’t named any of them as its successor, as far as we know.</small></div>`;
+}
 function supersededBanner(p) {
   const find = (id) => state.all.find((x) => x.id === id || x.aliases?.includes(id));
-  const parts = [];
+  const parts = [endedBanner(p)];
   if (p.superseded) {
     const to = p.superseded.by && find(p.superseded.by);
     const text = {
@@ -624,16 +649,17 @@ function supersededBanner(p) {
       archived: 'This repo is archived',
       abandoned: 'This project was abandoned',
     }[p.superseded.why] ?? 'Superseded';
-    parts.push(`<div class="d-moved">${esc(text)}${to ? `. Use <a href="#p=${esc(to.id)}">${esc(to.project)}</a> instead${to.version ? ` <span class="mono">${esc(to.version)}</span>` : ''}.` : '.'}</div>`);
+    parts.push(`<div class="d-moved">${esc(text)}${to ? `. Use <a href="#p=${esc(to.id)}">${esc(to.project)}</a> instead${to.version ? ` <span class="mono">${esc(to.version)}</span>` : ''}.` : safeUrl(p.superseded.to) ? `. It moved to ${out(p.superseded.to, p.superseded.to.replace(/^https?:\/\//, '').replace(/\/$/, ''))}.` : '.'}${p.notice ? `<br><small>In its own words: “${esc(p.notice)}”</small>` : ''}</div>`);
   }
   const carried = (p.carries ?? []).map(find).filter(Boolean);
   if (carried.length) parts.push(`<div class="d-carries">Continues ${carried.map((c) => `<a href="#p=${esc(c.id)}">${esc(c.project)}</a>${c.stars ? ` <small>★ ${fmtK(c.stars)}</small>` : ''}`).join(', ')}</div>`);
+  parts.push(stillActive(p));
   return parts.join('');
 }
 function altsHtml(p) {
   const alts = (p.alts ?? []).map((id) => state.all.find((x) => x.id === id || x.aliases?.includes(id))).filter((x) => x && x.id !== p.id);
   const uniq = [...new Map(alts.map((a) => [a.id, a])).values()]
-    .sort((a, b) => !!a.superseded - !!b.superseded || (b.rankStars ?? 0) - (a.rankStars ?? 0) || (b.released ?? '').localeCompare(a.released ?? ''));
+    .sort((a, b) => (!!a.superseded || DEAD.has(a.stage)) - (!!b.superseded || DEAD.has(b.stage)) || (b.rankStars ?? 0) - (a.rankStars ?? 0) || (b.released ?? '').localeCompare(a.released ?? ''));
   if (!uniq.length) return '';
   // Group by the copy you'd need: this project's version first, then the biggest groups.
   const groups = new Map();
@@ -641,9 +667,9 @@ function altsHtml(p) {
   const mine = sourceOf(p);
   const order = [...groups.keys()].sort((a, b) => (b === mine) - (a === mine) || groups.get(b).length - groups.get(a).length);
   const row = (a) => `
-    <li class="${a.superseded ? 'old' : ''}"><a href="#p=${esc(a.id)}" style="--c:${colorFor(a.console)}">
+    <li class="${a.superseded || DEAD.has(a.stage) ? 'old' : ''}"><a href="#p=${esc(a.id)}" style="--c:${colorFor(a.console)}">
       ${safeUrl(a.icon) ? `<img src="${esc(a.icon)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="ph"></span>'}
-      <span class="a-main"><b>${esc(a.project)}${a.superseded ? ' <em>superseded</em>' : ''}</b><small>${(a.rankStars ?? 0) > 0 ? `★ ${fmtK(a.rankStars)} · ` : ''}${esc(a.method)}${(a.os ?? []).length ? ` · ${esc(a.os.join(', '))}` : ''}${a.games?.length ? ` · ${a.games.length} games` : ''}</small></span>
+      <span class="a-main"><b>${esc(a.project)}${a.superseded ? ' <em>superseded</em>' : DEAD.has(a.stage) ? ` <em>${esc(a.stage.toLowerCase())}</em>` : ''}</b><small>${(a.rankStars ?? 0) > 0 ? `★ ${fmtK(a.rankStars)} · ` : ''}${esc(a.method)}${(a.os ?? []).length ? ` · ${esc(a.os.join(', '))}` : ''}${a.games?.length ? ` · ${a.games.length} games` : ''}</small></span>
       <span class="a-ver">${a.version ? `<span class="mono">${esc(a.version)}</span>` : ''}<small>${a.released ? ago(a.released) : esc(a.stage)}</small></span>
     </a></li>`;
   return `<h3>Other ways to play this game <small>${uniq.length}</small></h3>` + order.map((src) => {
@@ -766,7 +792,9 @@ async function openDetail(id) {
       ${needsLine(p) ? `<div class="d-needs"><b>What you need</b><p>${esc(needsLine(p))}</p>${p.copies?.length ? `<p class="d-copies">Game versions named in the README: <span class="mono">${p.copies.map(esc).join(', ')}</span></p>` : ''}</div>` : ''}
       ${p.games?.length ? `<h3>${p.games.length} games in this project</h3><ul class="d-games">${p.games.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>` : ''}
       <dl class="d-facts">
-        ${row('Latest', p.version ? `<span class="mono">${esc(p.version)}</span>${p.prerelease ? ' <small>(pre-release)</small>' : ''}${p.versionFrom === 'tag' ? ' <small>(git tag)</small>' : ''}` : 'no release yet')}
+        ${row('Latest', p.version ? `<span class="mono">${esc(p.version)}</span>${p.prerelease ? ' <small>(pre-release)</small>' : ''}${p.versionFrom === 'tag' ? ' <small>(git tag)</small>' : ''}` : p.lastVersion ? `<span class="mono">${esc(lastVersion(p.lastVersion))}</span> <small>last known, no longer available there</small>` : DEAD.has(p.stage) ? '' : 'no release yet')}
+        ${row('Went away', p.ended?.down?.on ?? p.ended?.since ? fmtDate(p.ended.down?.on ?? p.ended.since) : '')}
+        ${row('Stars then', p.stars == null && p.last?.stars ? `★ ${p.last.stars.toLocaleString()}` : '')}
         ${row('Released', p.released ? `${fmtDate(p.released)} <small>${ago(p.released)}</small>` : '')}
         ${row('Last commit', p.lastCommit ? `${fmtDate(p.lastCommit)} <small>${ago(p.lastCommit)}</small>` : '')}
         ${row('Stars', p.stars != null ? `★ ${p.stars.toLocaleString()}` : '')}

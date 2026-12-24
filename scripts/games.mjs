@@ -134,6 +134,13 @@ const safe = (u) => (/^https?:\/\//.test(u ?? '') ? u : null);
 const clip = (t, n) => (t && t.length > n ? t.slice(0, t.lastIndexOf(' ', n)) + '…' : t ?? '');
 const slugCls = (t) => t.replace(/\s+/g, '-');
 const status = (p) => `<span class="gp-st st-${slugCls(p.stage)}"${p.stageGuess ? ` title="Estimated: ${esc(p.stageGuess)}"` : ''}><i class="led"></i>${p.stageGuess ? '~' : ''}${esc(p.stage)}</span>`;
+// "Dec 22, 2026, copyright notice from Take-Two Interactive" under the status of a project that's gone
+const gone = (p) => {
+  const e = p.ended;
+  if (!e) return '';
+  if (e.down) return `<small>${e.down.on ? day(e.down.on) : ''}, ${safe(e.down.url) ? `<a href="${esc(e.down.url)}" rel="noopener">copyright notice</a>` : 'copyright notice'}${e.down.by ? ` from ${esc(e.down.by)}` : ''}</small>`;
+  return e.stopped ? `<small>Ended ${day(e.stopped)}</small>` : e.since ? `<small>Since about ${day(e.since)}</small>` : '';
+};
 const copyName = (p) => { const c = sourceOf(p); return NO_COPY.has(c) ? (c === 'PC' ? 'PC version' : 'See project') : `${c} version`; };
 const ICON = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='5' width='26' height='22' rx='3' fill='%23ffb000'/><rect x='7' y='9' width='18' height='6' fill='%23141210'/><rect x='7' y='17' width='18' height='6' fill='%23141210'/></svg>";
 
@@ -183,11 +190,11 @@ function gamePage(g) {
   const mini = (label, p) => `<li><span>${esc(label)}</span><a href="${esc(proj(p))}">${esc(p.project)}</a>${status(p)}</li>`;
   const row = (p) => `<tr class="${p.score <= -100 ? 'old' : ''}${p === b && n > 1 ? ' is-best' : ''}">
 <th scope="row"><a href="${esc(proj(p))}">${esc(p.project)}</a>${p === b && n > 1 ? ' <em>Best pick</em>' : ''}<small>${esc(p.method)}${p.games?.length ? `, covers ${p.games.length} games` : ''}${p.superseded ? ', superseded' : ''}</small></th>
-<td data-l="Status">${status(p)}</td>
+<td data-l="Status">${status(p)}${gone(p)}</td>
 <td data-l="Runs on">${esc((p.os ?? []).join(', ') || (p.noBuild ? 'Source code only' : 'Not stated'))}</td>
 <td data-l="You need">${esc(copyName(p))}</td>
-<td data-l="Latest">${p.version ? `<span class="mono">${esc(clip(p.version, 28))}</span>` : 'No release'}${p.released ? `<small>${day(p.released)}</small>` : ''}</td>
-<td data-l="Stars">${roughly(p.rankStars ?? p.stars ?? 0) ?? 'Under 10'}</td>
+<td data-l="Latest">${p.version ? `<span class="mono">${esc(clip(p.version, 28))}</span>` : p.lastVersion ? `Last was <span class="mono">${esc(clip(p.lastVersion, 28))}</span>` : DEAD.has(p.stage) ? '' : 'No release'}${p.released ? `<small>${day(p.released)}</small>` : ''}</td>
+<td data-l="Stars">${roughly(p.last?.stars ?? p.rankStars ?? p.stars ?? 0) ?? (DEAD.has(p.stage) && !p.last?.stars ? '' : 'Under 10')}</td>
 <td class="gp-get">${safe(p.releaseUrl) ? `<a class="btn" href="${esc(p.releaseUrl)}" rel="noopener">Download</a>` : safe(p.url) ? `<a href="${esc(p.url)}" rel="noopener">Source</a>` : ''}</td></tr>`;
   const body = `<nav class="crumb"><a href="${up}">RecompShelf</a> / <a href="${up}game/">Games</a></nav>
 <section class="gp-top">

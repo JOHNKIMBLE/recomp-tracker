@@ -25,7 +25,26 @@
   "readmeDocs": null,
   "created": "2025-08-23T06:05:32+02:00",
   "language": "C",
-  "files": [],
+  "files": [
+   ".clang-format",
+   ".clangd",
+   ".gitignore",
+   ".gitmodules",
+   "CMakeLists.txt",
+   "CppProperties.json",
+   "Makefile",
+   "README.md",
+   "config",
+   "diff_settings.py",
+   "docs",
+   "game",
+   "gte_macros.s",
+   "include",
+   "macro.inc",
+   "notes.md",
+   "src",
+   "tools"
+  ],
   "releases": 0,
   "issues": "https://codeberg.org/Chickenzes/smt-decomp/issues",
   "openIssues": 0,
@@ -35,7 +54,7 @@
  "codeberg.org/forgejo/forgejo": {
   "homepage": "https://forgejo.org",
   "archived": false,
-  "lastCommit": "2026-12-24T14:49:42+01:00",
+  "lastCommit": "2026-12-24T17:33:23+01:00",
   "stars": 5975,
   "repoState": "ok",
   "avatar": "https://codeberg.org/avatars/dae8ab126a96f6fbd6942cf08ab92382",
@@ -43,12 +62,17 @@
   "readmeLogo": null,
   "readmeMenu": null,
   "moved": null,
-  "readmeHead": "",
-  "readmeFull": "",
-  "community": [],
+  "readmeHead": " \n     \n     Welcome to Forgejo \n \n\nHi there! Tired of big platforms playing monopoly?\nProviding Git hosting for your project, friends, company or community?\n**Forgejo** (/for'd&#865;ʒe.jo/ inspired by forĝejo – the Esperanto word for *forge*) has you covered with its intuitive interface,\nlight and easy hosting and a lot of built-in functionality.\n\nForgejo was [created in 2022](https://forgejo.org/2022-12-15-hello-forgejo/)\nbecause we think that the project should be owned by an independent community.\nIf you second that, then Forgejo is for you!\nOur promise: **Independent Free/Libre Software forever!**\n\n## What does Forgejo offer?\n\nIf you like any of the following, Forgejo is literally meant for you:\n\n- Lightweight: Forgejo can easily be hosted on nearly **every machine**.\n  Running on a Raspberry? Small cloud instance? No problem!\n- Project management: Besides Git hosting, Forgejo offers issues,\n  pull requests, wikis, kanban boards and much more to **coordinate with your team**.\n- Publishing: Have something to share? Use **releases** to host your software for download,\n  or use the **package registry** to publish it for docker, npm and many other package managers.\n- Customizable: Want to change your look? Change some settings?\n  There are many **config switches** to make Forgejo work exactly like you want.\n- Powerful: Organizations & team permissions, CI integration, Code Search, LDAP, OAuth and much more.\n  If you have **advanced needs**, Forgejo has you covered.\n- Privacy: From update checker to default settings: Forgejo is built to be **privacy first** for you and your crew.\n- Federation: (WIP) We are actively working to connect software forges with each other through **ActivityPub**,\n  and create a collaborative network of personal instances.\n\n## Learn more\n\nDive into the [documentation](https://forgejo.org/docs/latest/), subscribe to releases and blog post on [our website](https://forgejo.org),  find us on the Fediverse  or hop into [our Matrix room](https://matrix.to/#/#forgejo-chat:matrix.org) if you have any questions or want to get involved.\n\n## License\n\nForgejo is distributed under the terms of the [GPL version 3.0](LICENSE) or any later version.\n\nThe agreement for this license [was documented in June 2023](https://codeberg.org/forgejo/governance/pulls/24) and implemented during the development of Forgejo v9.0. All Forgejo versions before v9.0 are distributed under the MIT license.\n\n## Get involved\n\nIf you are interested in making Forgejo better, either by reporting a bug or by changing the governance, please [take a look at the contribution guide](CONTRIBUTING.md).\n",
+  "readmeFull": "<div align=\"center\">\n    <img src=\"./assets/logo.svg\" alt=\"\" width=\"192\" align=\"center\" />\n    <h1 align=\"center\">Welcome to Forgejo</h1>\n</div>\n\nHi there! Tired of big platforms playing monopoly?\nProviding Git hosting for your project, friends, company or community?\n**Forgejo** (/for'd&#865;ʒe.jo/ inspired by forĝejo – the Esperanto word for *forge*) has you covered with its intuitive interface,\nlight and easy hosting and a lot of built-in functionality.\n\nForgejo was [created in 2022](https://forgejo.org/2022-12-15-hello-forgejo/)\nbecause we think that the project should be owned by an independent community.\nIf you second that, then Forgejo is for you!\nOur promise: **Independent Free/Libre Software forever!**\n\n## What does Forgejo offer?\n\nIf you like any of the following, Forgejo is literally meant for you:\n\n- Lightweight: Forgejo can easily be hosted on nearly **every machine**.\n  Running on a Raspberry? Small cloud instance? No problem!\n- Project management: Besides Git hosting, Forgejo offers issues,\n  pull requests, wikis, kanban boards and much more to **coordinate with your team**.\n- Publishing: Have something to share? Use **releases** to host your software for download,\n  or use the **package registry** to publish it for docker, npm and many other package managers.\n- Customizable: Want to change your look? Change some settings?\n  There are many **config switches** to make Forgejo work exactly like you want.\n- Powerful: Organizations & team permissions, CI integration, Code Search, LDAP, OAuth and much more.\n  If you have **advanced needs**, Forgejo has you covered.\n- Privacy: From update checker to default settings: Forgejo is built to be **privacy first** for you and your crew.\n- Federation: (WIP) We are actively working to connect software forges with each other through **ActivityPub**,\n  and create a collaborative network of personal instances.\n\n## Learn more\n\nDive into the [documentation](https://forgejo.org/docs/latest/), subscribe to releases and blog post on [our website](https://forgejo.org), <a href=\"https://floss.social/@forgejo\" rel=\"me\">find us on the Fediverse</a> or hop into [our Matrix room](https://matrix.to/#/#forgejo-chat:matrix.org) if you have any questions or want to get involved.\n\n## License\n\nForgejo is distributed under the terms of the [GPL version 3.0](LICENSE) or any later version.\n\nThe agreement for this license [was documented in June 2023](https://codeberg.org/forgejo/governance/pulls/24) and implemented during the development of Forgejo v9.0. All Forgejo versions before v9.0 are distributed under the MIT license.\n\n## Get involved\n\nIf you are interested in making Forgejo better, either by reporting a bug or by changing the governance, please [take a look at the contribution guide](CONTRIBUTING.md).\n",
+  "community": [
+   {
+    "url": "https://matrix.to/#/#forgejo-chat:matrix.org",
+    "label": "Matrix"
+   }
+  ],
   "facts": [],
   "description": "Beyond coding. We forge.",
-  "intro": null,
+  "intro": "Hi there! Tired of big platforms playing monopoly? Providing Git hosting for your project, friends, company or community?",
   "readmeNeeds": null,
   "gfx": [],
   "kits": [],
@@ -60,13 +84,13 @@
   ],
   "shots": [],
   "trailer": null,
-  "readmeDocs": null,
+  "readmeDocs": "https://forgejo.org/docs/latest/",
   "created": "2022-11-06T07:24:57+01:00",
   "language": "Go",
   "files": [],
   "releases": 133,
   "issues": "https://codeberg.org/forgejo/forgejo/issues",
-  "openIssues": 1738,
+  "openIssues": 1737,
   "firstRelease": null,
   "forkOf": null,
   "version": "v17.0.5",
@@ -135,7 +159,7 @@
     "Linux": 117
    }
   },
-  "downloads": 3011
+  "downloads": 3818
  },
  "codeberg.org/heathercat123/paws-decomp": {
   "homepage": null,
@@ -485,7 +509,7 @@
     "Windows": 68
    }
   },
-  "downloads": 6066
+  "downloads": 6123
  },
  "git.deuxfleurs.fr/deuxfleurs/garage": {
   "homepage": "https://garagehq.deuxfleurs.fr/",
@@ -563,7 +587,7 @@
   "homepage": null,
   "archived": false,
   "lastCommit": "2026-12-24T13:34:04+01:00",
-  "stars": 105,
+  "stars": 106,
   "repoState": "ok",
   "avatar": "https://git.eden-emu.dev/avatars/c641f0883b3375770ea4950e1f97208b32da7240667e1b4fad096d6d7bcb4db0",
   "readmeShot": null,
@@ -621,7 +645,7 @@
   ],
   "releases": 14,
   "issues": "https://git.eden-emu.dev/eden-emu/eden/issues",
-  "openIssues": 121,
+  "openIssues": 122,
   "firstRelease": "2025-11-12T02:37:32+01:00",
   "forkOf": null,
   "version": "v0.2.1",
@@ -737,7 +761,7 @@
  "git.magicbean.dev/magicbeandev/longshot": {
   "homepage": "https://longshot.magicbean.dev/",
   "archived": false,
-  "lastCommit": "2026-12-24T13:41:57Z",
+  "lastCommit": "2026-12-24T18:47:27Z",
   "stars": 201,
   "repoState": "ok",
   "avatar": "https://git.magicbean.dev/avatars/fc75bfe7062e8c8aa300195161d8f3927eded3e731dad4511be8675c78ff7dbe",
@@ -813,99 +837,99 @@
    "tools.lock",
    "website"
   ],
-  "releases": 92,
+  "releases": 94,
   "issues": "https://git.magicbean.dev/MagicBeanDev/Longshot/issues",
-  "openIssues": 305,
+  "openIssues": 302,
   "firstRelease": null,
   "forkOf": null,
-  "version": "nightly-1920-ad8d45f9",
-  "released": "2026-12-24T13:36:48Z",
-  "releaseUrl": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1920-ad8d45f9",
+  "version": "nightly-1944-55d444dc",
+  "released": "2026-12-24T18:58:44Z",
+  "releaseUrl": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1944-55d444dc",
   "prerelease": true,
   "versionFrom": "release",
-  "notes": "# 🎮 To play, get the Longshot Launcher\n\n### [🪟 &nbsp;Download the launcher for Windows](https://longshot.magicbean.dev/download/launcher/nightly/windows)\n\n### [🐧 &nbsp;Download the launcher for Linux (AppImage)](https://longshot.magicbean.dev/download/launcher/nightly/linux)\n\n[the launcher's newest nightly release](https://longshot.magicbean.dev/download/launcher/nightly)\n\n**Don't download the files below:** they're the builder the launcher installs for you.\n\n---\n\n<!-- longshot-launcher:release-notes -->\n\n## nightly-1920-ad8d45f9 (2026-12-24), new since nightly-1917-551bf988\n\n### Fixes\n\n- **prompts:** The bound buttons show over a mod's own UI pictures and layouts (#4606)\n- **crash:** Longshot_log.txt no longer holds the game's memory after a crash (#4617)\n\n### Performance\n\n- **settings:** Auto lowers the DLSS model, then the Render resolution, then Sharpness (#3655)\n\n---\n\n<details>\n<summary>\n\n## Earlier changes (since v4.3.0)\n\n</summary>\n\n### Features\n\n- **modapi:** A mod's save flags shared with the mods joined to it, told when they change, and shown in the inspector (#3931)\n- **graphics:** Add Variable Rate Shading presets and live rate overlay (#4462)\n- **graphics:** Keep Link and lock-on targets sharp under Variable Rate Shading (#4463)\n- **modtool:** Mod asset lists game files and previews typed patches (#4505)\n- **input:** A Keyboard layout row lays the default keys out for AZERTY, QWERTZ, Dvorak and Colemak (#3379)\n- **controls:** Own jump, roll and attack buttons in Controls > Bindings (#4561)\n- **mods:** A mod's own page in the Mods tab can use its own headings (#4549)\n- **content:** Mods' flow patches branch, wait and make new flows (#4528)\n- **vk:** Add AMD FSR 4 Frame Generation (MLFI 4.0.2) (#2831)\n- **content:** Place({ bakeable }) for a map's baked light (#3802)\n- **content:** 4,096 declarations, images prepared on several threads, old versions cleaned up (#3801)\n- **detail:** Steady model detail: a model's level by its distance and the game's own lens (#4564)\n- **controls:** An In play prompt on a shoulder button or a key shows on its own (#4587)\n\n### Fixes\n\n- **save:** Record mod rewards when the game publishes a save (#4067)\n- **vk:** F2I_cbuf F64 reads both constant buffer words (#3815)\n- **christmas:** Wayward wreath finds a new home (#4508)\n- **menu:** Controls > Bindings no longer stops the Insert menu (#4515)\n- **modtool:** The lint's budget hints name the real limits (50 ms, not 5 and 8) (#4516)\n- **vk:** Hold the GPU clock's peak state on the Steam Deck only (#4518)\n- **ci:** The plan step names itself, so the forge answers it (#4544)\n- **prompts:** Skip legacy pre-#4358 N64 note entries in textures.bin (#4554)\n- **prompts:** Recognize SteamOS Game Mode controller names in Auto face (#4555)\n- **builder:** A mod's code module can replace any function the game imports (#4449)\n- **builder:** Of two mods whose code modules need one place, keep one and say why (#4537)\n- **modtool:** Mod types reads a built-in mod as mod check does (#4548)\n- **actors:** Play takes a state the game itself played on the actor (#4542)\n- **modtool:** A refresh loses no repository change, and a search page names its list (#4235)\n- **saves:** A failed in-place save keeps the slot's earlier save (#4553)\n- **vk:** The compaction's own capture takes only the moved textures' pages (#4567)\n- **ui:** The controller reaches every row of a mod's own page in the Mods tab (#4492)\n- **lift:** A jump to a function that calls setjmp takes the host setjmp, as a call does (#4570)\n- **prompts:** A control on a paddle shows the paddle's icon (#4446)\n- **detail:** Cap volumeFog.resScale to 50% when Disable volumetric fog is on (#4566)\n- **vk:** A lost or hung GPU's message on Windows says to restart the PC (#4525)\n- **vk:** Arc A-series cards no longer lose the GPU after the intro (#4577)\n- **host:** Clearing an nn::os event can't lose a signal sent at the same moment (#4578)\n- **prompts:** A hint kept out of play shows its own button; main's tests pass (#4576)\n- **vk:** Bind large dma-buf imports on the sparse queue (#4580)\n- **vk:** A texture's write-back leaves what the game has written in its memory since (#4499)\n- **ui:** A Scroll or List with a border scrolls to its very end (#4583)\n- **ui:** A mod's page left open in the Mods tab takes no input and stops no mod from another tab (#4584)\n- **widescreen:** What a menu draws into a capture is no longer shrunk twice below 16:9 (#4593)\n- **content:** A mod can require the new flow ops, and new files say what is wrong (#4573)\n- **progress:** Borrowing a mask and paying for it have names of their own (#4579)\n- **tests:** The giant memory fixture meets a pause on a loaded PC too (#4597)\n- **cheats:** The no-clip flight flies at Movement speed's percent (#4610)\n\n### Performance\n\n- **vk:** Add opt-in adaptive Variable Rate Shading (up to +19% FPS when GPU-bound) (#4461)\n- **vk:** A texture the game's heap compaction moves keeps its image (#4485)\n- **vk:** The start's driver cache sample is asked on several threads (#3651)\n- **vk:** An ASTC texture's blocks' kinds read on a helper thread once its storage is quiet (#4267)\n- **lift:** Lifted code 12 % smaller, and a faster lift (#4498)\n- **prompts:** Speed up startup and keep the action ring in sync (#4592)\n\n### Documentation\n\n- **prs:** Clarify release-note and scoping rules for PR titles (#4496)\n- **website:** The Longshot 4.3 announcement (#4490)\n- **website:** The 4.3 announcement says GPU performance is for the Steam Deck (#4521)\n\n### Code\n\n- **sites:** A location can be a field's offset in one of the game's structs (#4464)\n- **prompts:** Read the text boxes' fields from the sites table (#4529)\n- **framegen:** Centralize maker routing and neutral caps ABI (#4547)\n\n### Tests\n\n- **vk:** The stall checks hold on a runner with few CPUs (#4512)\n- **vk:** The play cache check allows for a slow disk (#4543)\n- **host:** The shared lock check holds under load (#4522)\n\n</details>\n",
+  "notes": "# 🎮 To play, get the Longshot Launcher\n\n### [🪟 &nbsp;Download the launcher for Windows](https://longshot.magicbean.dev/download/launcher/nightly/windows)\n\n### [🐧 &nbsp;Download the launcher for Linux (AppImage)](https://longshot.magicbean.dev/download/launcher/nightly/linux)\n\n[the launcher's newest nightly release](https://longshot.magicbean.dev/download/launcher/nightly)\n\n**Don't download the files below:** they're the builder the launcher installs for you.\n\n---\n\n<!-- longshot-launcher:release-notes -->\n\n## nightly-1944-55d444dc (2026-12-24), new since nightly-1938-6bd72cc0\n\n### Features\n\n- **content:** Mods' own glTF models drawn in a game model's material (#4530)\n- Logs and crash reports say what the game or GPU was doing (#4595)\n\n### Fixes\n\n- **vk:** A history view not made is not used (vkCreateImageView checked) (#3559)\n- **items:** A mod's item never hides the game's item it is made from (#4620)\n- **website:** The settings test knows that the Lens of Truth eye needs a restart (#4632)\n- **christmas:** Shadow spirit doesn't scare away Christmas anymore in Kakariko Adult (#4599)\n\n---\n\n<details>\n<summary>\n\n## Earlier changes (since v4.3.0)\n\n</summary>\n\n### Features\n\n- **modapi:** A mod's save flags shared with the mods joined to it, told when they change, and shown in the inspector (#3931)\n- **graphics:** Add Variable Rate Shading presets and live rate overlay (#4462)\n- **graphics:** Keep Link and lock-on targets sharp under Variable Rate Shading (#4463)\n- **modtool:** Mod asset lists game files and previews typed patches (#4505)\n- **input:** A Keyboard layout row lays the default keys out for AZERTY, QWERTZ, Dvorak and Colemak (#3379)\n- **controls:** Own jump, roll and attack buttons in Controls > Bindings (#4561)\n- **mods:** A mod's own page in the Mods tab can use its own headings (#4549)\n- **content:** Mods' flow patches branch, wait and make new flows (#4528)\n- **vk:** Add AMD FSR 4 Frame Generation (MLFI 4.0.2) (#2831)\n- **content:** Place({ bakeable }) for a map's baked light (#3802)\n- **content:** 4,096 declarations, images prepared on several threads, old versions cleaned up (#3801)\n- **detail:** Steady model detail: a model's level by its distance and the game's own lens (#4564)\n- **controls:** An In play prompt on a shoulder button or a key shows on its own (#4587)\n- **content:** Asset patches made from several files, and from each other (#4613)\n- **gfx:** Let mods replace and preload materials on native meshes (#4504)\n- **vk:** A Lens of Truth eye row: Fill the screen stretches the eye with a wide screen, as at 16:9 (#4391)\n\n### Fixes\n\n- **save:** Record mod rewards when the game publishes a save (#4067)\n- **vk:** F2I_cbuf F64 reads both constant buffer words (#3815)\n- **christmas:** Wayward wreath finds a new home (#4508)\n- **menu:** Controls > Bindings no longer stops the Insert menu (#4515)\n- **modtool:** The lint's budget hints name the real limits (50 ms, not 5 and 8) (#4516)\n- **vk:** Hold the GPU clock's peak state on the Steam Deck only (#4518)\n- **ci:** The plan step names itself, so the forge answers it (#4544)\n- **prompts:** Skip legacy pre-#4358 N64 note entries in textures.bin (#4554)\n- **prompts:** Recognize SteamOS Game Mode controller names in Auto face (#4555)\n- **builder:** A mod's code module can replace any function the game imports (#4449)\n- **builder:** Of two mods whose code modules need one place, keep one and say why (#4537)\n- **modtool:** Mod types reads a built-in mod as mod check does (#4548)\n- **actors:** Play takes a state the game itself played on the actor (#4542)\n- **modtool:** A refresh loses no repository change, and a search page names its list (#4235)\n- **saves:** A failed in-place save keeps the slot's earlier save (#4553)\n- **vk:** The compaction's own capture takes only the moved textures' pages (#4567)\n- **ui:** The controller reaches every row of a mod's own page in the Mods tab (#4492)\n- **lift:** A jump to a function that calls setjmp takes the host setjmp, as a call does (#4570)\n- **prompts:** A control on a paddle shows the paddle's icon (#4446)\n- **detail:** Cap volumeFog.resScale to 50% when Disable volumetric fog is on (#4566)\n- **vk:** A lost or hung GPU's message on Windows says to restart the PC (#4525)\n- **vk:** Arc A-series cards no longer lose the GPU after the intro (#4577)\n- **host:** Clearing an nn::os event can't lose a signal sent at the same moment (#4578)\n- **prompts:** A hint kept out of play shows its own button; main's tests pass (#4576)\n- **vk:** Bind large dma-buf imports on the sparse queue (#4580)\n- **vk:** A texture's write-back leaves what the game has written in its memory since (#4499)\n- **ui:** A Scroll or List with a border scrolls to its very end (#4583)\n- **ui:** A mod's page left open in the Mods tab takes no input and stops no mod from another tab (#4584)\n- **widescreen:** What a menu draws into a capture is no longer shrunk twice below 16:9 (#4593)\n- **content:** A mod can require the new flow ops, and new files say what is wrong (#4573)\n- **progress:** Borrowing a mask and paying for it have names of their own (#4579)\n- **tests:** The giant memory fixture meets a pause on a loaded PC too (#4597)\n- **cheats:** The no-clip flight flies at Movement speed's percent (#4610)\n- **prompts:** The bound buttons show over a mod's own UI pictures and layouts (#4606)\n- **crash:** Longshot_log.txt no longer holds the game's memory after a crash (#4617)\n- **content:** The pouch takes a mod's new item (#4574)\n- **mods:** Mod allow grants only the unsafe permissions named, and keeps the yes to the network (#4625)\n- **mods:** A mod that waits for a permission is held whole until the player answers (#4624)\n- **linux:** Play from the launcher no longer loses the window on Wayland (#4581)\n- **menus:** Moving the mouse over a list in the game's menus no longer scrolls it (#4602)\n- **ui:** Page Up and Page Down go through a long text and focus no control out of view (#4582)\n- **builder:** A dump moved away after i",
   "assets": [
    "SHA256SUMS",
    "SHA256SUMS.sig",
-   "longshot-builder-nightly-1914-50bec004-to-nightly-1920-ad8d45f9-linux-x64.zst-patch",
-   "longshot-builder-nightly-1914-50bec004-to-nightly-1920-ad8d45f9-windows-x64.zst-patch",
-   "longshot-builder-nightly-1916-342321de-to-nightly-1920-ad8d45f9-linux-x64.zst-patch",
-   "longshot-builder-nightly-1916-342321de-to-nightly-1920-ad8d45f9-windows-x64.zst-patch",
-   "longshot-builder-nightly-1917-551bf988-to-nightly-1920-ad8d45f9-linux-x64.zst-patch",
-   "longshot-builder-nightly-1917-551bf988-to-nightly-1920-ad8d45f9-windows-x64.zst-patch",
-   "longshot-builder-nightly-1920-ad8d45f9-linux-x64",
-   "longshot-builder-nightly-1920-ad8d45f9-linux-x64-recomplauncher.zip",
-   "longshot-builder-nightly-1920-ad8d45f9-linux-x64-symbols.tar.xz",
-   "longshot-builder-nightly-1920-ad8d45f9-linux-x64.json",
-   "longshot-builder-nightly-1920-ad8d45f9-windows-x64-recomplauncher.zip",
-   "longshot-builder-nightly-1920-ad8d45f9-windows-x64-symbols.tar.xz",
-   "longshot-builder-nightly-1920-ad8d45f9-windows-x64.exe",
-   "longshot-builder-nightly-1920-ad8d45f9-windows-x64.json",
-   "longshot-builder-v4.3.1-to-nightly-1920-ad8d45f9-linux-x64.zst-patch",
-   "longshot-builder-v4.3.1-to-nightly-1920-ad8d45f9-windows-x64.zst-patch",
+   "longshot-builder-nightly-1923-cbfc608d-to-nightly-1944-55d444dc-linux-x64.zst-patch",
+   "longshot-builder-nightly-1923-cbfc608d-to-nightly-1944-55d444dc-windows-x64.zst-patch",
+   "longshot-builder-nightly-1936-0bbae634-to-nightly-1944-55d444dc-linux-x64.zst-patch",
+   "longshot-builder-nightly-1936-0bbae634-to-nightly-1944-55d444dc-windows-x64.zst-patch",
+   "longshot-builder-nightly-1938-6bd72cc0-to-nightly-1944-55d444dc-linux-x64.zst-patch",
+   "longshot-builder-nightly-1938-6bd72cc0-to-nightly-1944-55d444dc-windows-x64.zst-patch",
+   "longshot-builder-nightly-1944-55d444dc-linux-x64",
+   "longshot-builder-nightly-1944-55d444dc-linux-x64-recomplauncher.zip",
+   "longshot-builder-nightly-1944-55d444dc-linux-x64-symbols.tar.xz",
+   "longshot-builder-nightly-1944-55d444dc-linux-x64.json",
+   "longshot-builder-nightly-1944-55d444dc-windows-x64-recomplauncher.zip",
+   "longshot-builder-nightly-1944-55d444dc-windows-x64-symbols.tar.xz",
+   "longshot-builder-nightly-1944-55d444dc-windows-x64.exe",
+   "longshot-builder-nightly-1944-55d444dc-windows-x64.json",
+   "longshot-builder-v4.3.1-to-nightly-1944-55d444dc-linux-x64.zst-patch",
+   "longshot-builder-v4.3.1-to-nightly-1944-55d444dc-windows-x64.zst-patch",
    "longshot-version.json",
    "tools.lock"
   ],
   "build": {
    "files": [
     {
-     "name": "longshot-builder-nightly-1914-50bec004-to-nightly-1920-ad8d45f9-linux-x64.zst-patch",
-     "size": 42245752,
+     "name": "longshot-builder-nightly-1923-cbfc608d-to-nightly-1944-55d444dc-linux-x64.zst-patch",
+     "size": 48279399,
      "os": "Linux"
     },
     {
-     "name": "longshot-builder-nightly-1914-50bec004-to-nightly-1920-ad8d45f9-windows-x64.zst-patch",
-     "size": 33576588,
+     "name": "longshot-builder-nightly-1923-cbfc608d-to-nightly-1944-55d444dc-windows-x64.zst-patch",
+     "size": 41159844,
      "os": "Windows"
     },
     {
-     "name": "longshot-builder-nightly-1916-342321de-to-nightly-1920-ad8d45f9-linux-x64.zst-patch",
-     "size": 42202981,
+     "name": "longshot-builder-nightly-1936-0bbae634-to-nightly-1944-55d444dc-linux-x64.zst-patch",
+     "size": 47198330,
      "os": "Linux"
     },
     {
-     "name": "longshot-builder-nightly-1916-342321de-to-nightly-1920-ad8d45f9-windows-x64.zst-patch",
-     "size": 33566411,
+     "name": "longshot-builder-nightly-1936-0bbae634-to-nightly-1944-55d444dc-windows-x64.zst-patch",
+     "size": 37937217,
      "os": "Windows"
     },
     {
-     "name": "longshot-builder-nightly-1917-551bf988-to-nightly-1920-ad8d45f9-linux-x64.zst-patch",
-     "size": 31438642,
+     "name": "longshot-builder-nightly-1938-6bd72cc0-to-nightly-1944-55d444dc-linux-x64.zst-patch",
+     "size": 46295569,
      "os": "Linux"
     },
     {
-     "name": "longshot-builder-nightly-1917-551bf988-to-nightly-1920-ad8d45f9-windows-x64.zst-patch",
-     "size": 30608319,
+     "name": "longshot-builder-nightly-1938-6bd72cc0-to-nightly-1944-55d444dc-windows-x64.zst-patch",
+     "size": 37292756,
      "os": "Windows"
     },
     {
-     "name": "longshot-builder-nightly-1920-ad8d45f9-linux-x64",
-     "size": 319388775,
+     "name": "longshot-builder-nightly-1944-55d444dc-linux-x64",
+     "size": 320207434,
      "os": "Linux"
     },
     {
-     "name": "longshot-builder-nightly-1920-ad8d45f9-linux-x64-recomplauncher.zip",
-     "size": 319403370,
+     "name": "longshot-builder-nightly-1944-55d444dc-linux-x64-recomplauncher.zip",
+     "size": 320222029,
      "os": "Linux"
     },
     {
-     "name": "longshot-builder-nightly-1920-ad8d45f9-windows-x64-recomplauncher.zip",
-     "size": 298323585,
+     "name": "longshot-builder-nightly-1944-55d444dc-windows-x64-recomplauncher.zip",
+     "size": 299357923,
      "os": "Windows"
     },
     {
-     "name": "longshot-builder-nightly-1920-ad8d45f9-windows-x64.exe",
-     "size": 298308982,
+     "name": "longshot-builder-nightly-1944-55d444dc-windows-x64.exe",
+     "size": 299343320,
      "os": "Windows"
     },
     {
-     "name": "longshot-builder-v4.3.1-to-nightly-1920-ad8d45f9-linux-x64.zst-patch",
-     "size": 53185010,
+     "name": "longshot-builder-v4.3.1-to-nightly-1944-55d444dc-linux-x64.zst-patch",
+     "size": 54536417,
      "os": "Linux"
     },
     {
-     "name": "longshot-builder-v4.3.1-to-nightly-1920-ad8d45f9-windows-x64.zst-patch",
-     "size": 44656618,
+     "name": "longshot-builder-v4.3.1-to-nightly-1944-55d444dc-windows-x64.zst-patch",
+     "size": 45492136,
      "os": "Windows"
     }
    ],
@@ -914,7 +938,7 @@
     "Windows": 285
    }
   },
-  "downloads": 90
+  "downloads": 87
  },
  "git.onerag90.de/recomps/fe3h-recomp": {
   "homepage": null,
@@ -992,7 +1016,7 @@
     "Windows": 85
    }
   },
-  "downloads": 2874
+  "downloads": 3265
  },
  "git.ryujinx.app/projects/libhac": {
   "homepage": null,
@@ -1206,7 +1230,7 @@
     "Windows": 36
    }
   },
-  "downloads": 1238355
+  "downloads": 1247699
  },
  "git.triforceproject.com/triforce/downloads": {
   "homepage": "https://triforceproject.com",
@@ -1486,7 +1510,7 @@
  },
  "gitlab.com/claitt/reinborn": {
   "archived": false,
-  "lastCommit": "2026-12-24T07:27:25Z",
+  "lastCommit": "2026-12-24T18:40:13Z",
   "stars": 0,
   "repoState": "ok",
   "avatar": null,
@@ -1541,15 +1565,15 @@
    "README.md",
    "THIRD_PARTY_NOTICES.md"
   ],
-  "releases": 32,
+  "releases": 33,
   "issues": "https://gitlab.com/claitt/reinborn/-/issues",
   "openIssues": 0,
   "firstRelease": "2026-12-10T20:52:03Z",
-  "version": "v0.13.0",
-  "released": "2026-12-24T07:35:29Z",
-  "releaseUrl": "https://gitlab.com/claitt/reinborn/-/releases/v0.13.0",
+  "version": "v0.14.0",
+  "released": "2026-12-24T18:49:04Z",
+  "releaseUrl": "https://gitlab.com/claitt/reinborn/-/releases/v0.14.0",
   "versionFrom": "release",
-  "notes": "Overlay and battle assists\n- Merged the Scene and Performance overlay tabs into Display and added a dedicated Cheats tab in the in-game Esc menu.\n- Added optional One-hit enemies and No death (0 enemy attack) toggles in both Settings -> Server and the in-game Cheats overlay tab.\n\nMods, launcher, and server\n- Added native DDS texture mod overrides for texture packs.\n- Added a one-shot Premium and Exchange shop reset button in Settings -> Server with a persistent, cancellable confirmation notice.\n- Completed Japanese and Chinese launcher messages.\n- Server 0.11.8: one-shot Premium and Exchange shop reset and MaxDeckPower mission credit from saved decks.\n\nFixes\n- Fixed a rare NullReferenceException in sprite atlas loading when an asset load is cancelled.",
+  "notes": "Graphics and display\n- Added optional 3D Ambient Occlusion (Off / SSAO / GTAO) in Graphics, enabled by default on High, Ultra, and Extreme presets.\n- Added experimental native Windows HDR output (scRGB FP16) with live display controls.\n- Allowed 0% upscaler sharpness in the in-game overlay and softened the RCAS curve.\n- Fixed FSR 3.1 and DLSS motion vector reprojection precision (f64) and reactive mask jitter alignment, eliminating wavy/oil-painting distortion on diagonal and vertical edges.\n\nAnecdotes, mods, and launcher\n- Rebuilt the Anecdotes screen in native Rust with original card artwork, reward icons, 5x9 scrambled puzzle reassembly animations, and story reveal timing.\n- Added French and Simplified Chinese language packs (0.1.0).\n- Added optional gameplay override support in mod.json.\n- Updated the Logs button to copy the ZIP without opening File Explorer, and hid bottom keyboard hints in the launcher unless a controller is active.\n\nServer and fixes\n- Server 0.11.9: fixed Costume Awakening rejecting valid alternative awakening stones (reported by Pex).",
   "assets": [
    "Signed update feed",
    "Reinborn Windows x64 ZIP",
@@ -2035,10 +2059,10 @@
  },
  "gitlab.com/gardens-of-kadesh/gardens-of-kadesh": {
   "archived": false,
-  "lastCommit": "2026-12-17T22:11:26Z",
+  "lastCommit": "2026-12-24T19:11:29Z",
   "stars": 20,
   "repoState": "ok",
-  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/14063378/68b3371f5e9fedd4.jpg?v=1797545486",
+  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/14063378/68b3371f5e9fedd4.jpg?v=1798139489",
   "readmeShot": null,
   "readmeLogo": null,
   "readmeMenu": null,
@@ -2047,7 +2071,9 @@
    "links": [
     "https://github.com/atsb/Hiigara",
     "https://github.com/fantastxu/Kadesh_XR"
-   ]
+   ],
+   "to": null,
+   "quote": "The GoK project is currently on hold, and no longer actively maintained!⚠️"
   },
   "readmeHead": "# Welcome to the Gardens of Kadesh\n\n**📣⚠️The GoK project is currently on hold, and no longer actively maintained!⚠️**\n\nYou can open issues and merge requests, but no one will look at them.\nIn the meantime, you can check out those forks:\n - [Hiigara](https://github.com/atsb/Hiigara)\n   - Notable features: HDR, Bloom, Dynamic Lighting, LAN Multiplayer\n   - Platforms: Windows, Linux, macOS, Android\n - [Kadesh XR](https://github.com/fantastxu/Kadesh_XR):\n   > a VR port of Homeworld. Stereo 3D battlefield at tabletop scale, the full campaign playable with motion controllers. Built on OpenXR, runs standalone on Meta Quest 3 today, more headsets planned.\n   - Platforms: Meta Quest 3\n\nIf you want to advertize for your own fork, please open an MR titled \"[Fork] {name of your fork}\" with a short description of your objectives/vision for that fork.\nWe will list it here.\n\n---\n\nGardens of Kadesh (GoK) is a fan project to maintain and improve the 1999 classics RTS game [Homeworld]™.\n\n- [How do I play it?](/documentation/community/players-manual.md)\n- [How do I help?](/CONTRIBUTING.md)\n- [How do I hack on it?](/documentation/contributors/contributing-code.md#hacking)\n- [Where is the full documentation?](/documentation/README.md)\n- [What does the game look like?](https://gitlab.com/gardens-of-kadesh/gardens-of-kadesh/-/wikis/Gallery)\n- [How do I contact you?](/documentation/community/README.md#legal-contact)\n- [I have another question.](/documentation/community/README.md#opening-an-issue)\n\n**Our main repository is located [here][main repo].**\n(Hover to read the URL. Usually at the bottom left corner of your browser window.)\nIf this is not the address of the page you're currently looking at, then this is either a fork or a mirror.\nIt may be outdated and/or broken.\nIf they're not specific to a fork, please [report issues](/documentation/community/README.md#opening-an-issue) to our [main repo].\n\n[main repo]: https://gitlab.com/gardens-of-kadesh/gardens-of-kadesh#welcome-to-the-gardens-of-kadesh\n\n## History\n\n- 1997-06-01: [Relic Entertainment] is founded in Vancouver, Canada, and begins work on a real-time strategy game, set and played in a 3D space environment.\n\n- 1999-09-28: [Homeworld] (first of its name) is released to worldwide acclaim, winning multiple awards for its novel gameplay and strong single-player story.\n\n- 2003: The source code for Homeworld 1 is [made available][source code release] with the release of Homeworld 2.\nIn an effort to port the game to Linux and MacOS, a small, but dedicated, community of fans assemble and starts porting the code to [SDL].\nThe project is simply named \"Homeworld SDL\".\n\n- 2012: Homeworld SDL's source code is [saved to GitHub][tim detering's fork].\n\n- 2016: Efforts on Homeworld SDL have died off, [the website goes dark][homeworldsdl.org].\n\n- 2019: The project is picked up from the 2012 GitHub export (last publicly available copy of the code) by a couple of volunteers.\nThey decide to rename the project \"Gardens of Kadesh\" after [Mission 07] of the single-player campaign.\n\n[Homeworld]: https://en.wikipedia.org/wiki/Homeworld\n[Relic Entertainment]: https://www.relic.com/\n[source code release]: https://web.archive.org/web/20051101125632/http://www.insidemacgames.com:80/news/story.php?ArticleID=8516\n[SDL]: https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer\n[tim detering's fork]: https://github.com/timdetering/HomeworldSDL\n[homeworldsdl.org]: https://web.archive.org/web/20160912032212/http://www.homeworldsdl.org/\n[Mission 07]: https://homeworld.fandom.com/wiki/HW_Campaign:_Gardens_of_Kadesh\n\n## Acknowledgements\n\nThe Gardens of Kadesh contributors would like to thank the following people for their work on the Homeworld SDL project.\n**Please, if you know any way to contact any of them, tell them we would love to chat!**\n\n - Laurence \"lmop\" Passmore\n - nova\n - aunxx\n - zapkitty\n - shevek\n - Aaron \"aaron\" Plattner\n - azurief\n - lauriebradshaw\n - Matija \"mnalis\" Nalis\n - Theodore \"ted\" Cipicchio\n - alankilla\n - andrewcolchagoff\n - markunderwood\n - andreipopescu\n - bugfood\n - gregkennedy\n - tigriss\n\n## License\n\nIn short: [MIT on top of REULA](documentation/contributors/license-agreement.md#sign-this-before-contributing).\n\nThis project is distributed under the terms of the [Relic End-User License Agreement (REULA)](documentation/contributors/license-agreement.md#short-explainer-of-the-reula), with some contributed code additionally distributed under the [Massachusetts Institute of Technology (MIT) license](COPYING.MIT).\n\nThird-party components retain their own licenses, which you can review in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).\n\nThis project is not affiliated, nor endorsed in anyway by Relic, Sierra, Gearbox, 2K, or Take Two.  \nHomeworld is a registered trademark of Gearbox Enterprises, LLC.\n",
   "readmeFull": "# Welcome to the Gardens of Kadesh\n\n**📣⚠️The GoK project is currently on hold, and no longer actively maintained!⚠️**\n\nYou can open issues and merge requests, but no one will look at them.\nIn the meantime, you can check out those forks:\n - [Hiigara](https://github.com/atsb/Hiigara)\n   - Notable features: HDR, Bloom, Dynamic Lighting, LAN Multiplayer\n   - Platforms: Windows, Linux, macOS, Android\n - [Kadesh XR](https://github.com/fantastxu/Kadesh_XR):\n   > a VR port of Homeworld. Stereo 3D battlefield at tabletop scale, the full campaign playable with motion controllers. Built on OpenXR, runs standalone on Meta Quest 3 today, more headsets planned.\n   - Platforms: Meta Quest 3\n\nIf you want to advertize for your own fork, please open an MR titled \"[Fork] {name of your fork}\" with a short description of your objectives/vision for that fork.\nWe will list it here.\n\n---\n\nGardens of Kadesh (GoK) is a fan project to maintain and improve the 1999 classics RTS game [Homeworld]™.\n\n- [How do I play it?](/documentation/community/players-manual.md)\n- [How do I help?](/CONTRIBUTING.md)\n- [How do I hack on it?](/documentation/contributors/contributing-code.md#hacking)\n- [Where is the full documentation?](/documentation/README.md)\n- [What does the game look like?](https://gitlab.com/gardens-of-kadesh/gardens-of-kadesh/-/wikis/Gallery)\n- [How do I contact you?](/documentation/community/README.md#legal-contact)\n- [I have another question.](/documentation/community/README.md#opening-an-issue)\n\n**Our main repository is located [here][main repo].**\n(Hover to read the URL. Usually at the bottom left corner of your browser window.)\nIf this is not the address of the page you're currently looking at, then this is either a fork or a mirror.\nIt may be outdated and/or broken.\nIf they're not specific to a fork, please [report issues](/documentation/community/README.md#opening-an-issue) to our [main repo].\n\n[main repo]: https://gitlab.com/gardens-of-kadesh/gardens-of-kadesh#welcome-to-the-gardens-of-kadesh\n\n## History\n\n- 1997-06-01: [Relic Entertainment] is founded in Vancouver, Canada, and begins work on a real-time strategy game, set and played in a 3D space environment.\n\n- 1999-09-28: [Homeworld] (first of its name) is released to worldwide acclaim, winning multiple awards for its novel gameplay and strong single-player story.\n\n- 2003: The source code for Homeworld 1 is [made available][source code release] with the release of Homeworld 2.\nIn an effort to port the game to Linux and MacOS, a small, but dedicated, community of fans assemble and starts porting the code to [SDL].\nThe project is simply named \"Homeworld SDL\".\n\n- 2012: Homeworld SDL's source code is [saved to GitHub][tim detering's fork].\n\n- 2016: Efforts on Homeworld SDL have died off, [the website goes dark][homeworldsdl.org].\n\n- 2019: The project is picked up from the 2012 GitHub export (last publicly available copy of the code) by a couple of volunteers.\nThey decide to rename the project \"Gardens of Kadesh\" after [Mission 07] of the single-player campaign.\n\n[Homeworld]: https://en.wikipedia.org/wiki/Homeworld\n[Relic Entertainment]: https://www.relic.com/\n[source code release]: https://web.archive.org/web/20051101125632/http://www.insidemacgames.com:80/news/story.php?ArticleID=8516\n[SDL]: https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer\n[tim detering's fork]: https://github.com/timdetering/HomeworldSDL\n[homeworldsdl.org]: https://web.archive.org/web/20160912032212/http://www.homeworldsdl.org/\n[Mission 07]: https://homeworld.fandom.com/wiki/HW_Campaign:_Gardens_of_Kadesh\n\n## Acknowledgements\n\nThe Gardens of Kadesh contributors would like to thank the following people for their work on the Homeworld SDL project.\n**Please, if you know any way to contact any of them, tell them we would love to chat!**\n\n - Laurence \"lmop\" Passmore\n - nova\n - aunxx\n - zapkitty\n - shevek\n - Aaron \"aaron\" Plattner\n - azurief\n - lauriebradshaw\n - Matija \"mnalis\" Nalis\n - Theodore \"ted\" Cipicchio\n - alankilla\n - andrewcolchagoff\n - markunderwood\n - andreipopescu\n - bugfood\n - gregkennedy\n - tigriss\n\n## License\n\nIn short: [MIT on top of REULA](documentation/contributors/license-agreement.md#sign-this-before-contributing).\n\nThis project is distributed under the terms of the [Relic End-User License Agreement (REULA)](documentation/contributors/license-agreement.md#short-explainer-of-the-reula), with some contributed code additionally distributed under the [Massachusetts Institute of Technology (MIT) license](COPYING.MIT).\n\nThird-party components retain their own licenses, which you can review in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).\n\nThis project is not affiliated, nor endorsed in anyway by Relic, Sierra, Gearbox, 2K, or Take Two.  \nHomeworld is a registered trademark of Gearbox Enterprises, LLC.\n",
@@ -2105,7 +2131,7 @@
   ],
   "releases": 9,
   "issues": "https://gitlab.com/gardens-of-kadesh/gardens-of-kadesh/-/issues",
-  "openIssues": 55,
+  "openIssues": 56,
   "firstRelease": "2019-03-16T23:00:00Z",
   "version": "1.2.2",
   "released": "2026-09-27T22:00:00Z",
@@ -2128,10 +2154,10 @@
  },
  "gitlab.com/gitlab-org/gitlab": {
   "archived": false,
-  "lastCommit": "2026-12-24T13:13:12Z",
-  "stars": 6243,
+  "lastCommit": "2026-12-24T18:16:54Z",
+  "stars": 6244,
   "repoState": "ok",
-  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/278964/project_avatar.png?v=1798120548",
+  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/278964/project_avatar.png?v=1798139365",
   "readmeShot": null,
   "readmeLogo": null,
   "readmeMenu": null,
@@ -2487,10 +2513,10 @@
  },
  "gitlab.com/inkscape/inkscape": {
   "archived": false,
-  "lastCommit": "2026-12-24T12:35:40Z",
-  "stars": 4038,
+  "lastCommit": "2026-12-24T18:36:28Z",
+  "stars": 4040,
   "repoState": "ok",
-  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/3472737/inkscape.png?v=1798115740",
+  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/3472737/inkscape.png?v=1798137388",
   "readmeShot": null,
   "readmeLogo": null,
   "readmeMenu": null,
@@ -4041,7 +4067,7 @@
  },
  "gitlab.com/shagg88/athelas": {
   "archived": false,
-  "lastCommit": "2026-12-24T10:02:34Z",
+  "lastCommit": "2026-12-24T18:27:28Z",
   "stars": 1,
   "repoState": "ok",
   "avatar": null,
@@ -4122,7 +4148,7 @@
  },
  "gitlab.com/shagg88/cogbox": {
   "archived": false,
-  "lastCommit": "2026-12-24T03:45:12Z",
+  "lastCommit": "2026-12-24T18:14:22Z",
   "stars": 28,
   "repoState": "ok",
   "avatar": null,
@@ -4724,10 +4750,10 @@
  },
  "invent.kde.org/graphics/krita": {
   "archived": false,
-  "lastCommit": "2026-12-23T15:11:49Z",
+  "lastCommit": "2026-12-24T12:38:51Z",
   "stars": 93,
   "repoState": "ok",
-  "avatar": "https://invent.kde.org/uploads/-/system/project/avatar/206/128-apps-krita.png?v=1798038709",
+  "avatar": "https://invent.kde.org/uploads/-/system/project/avatar/206/128-apps-krita.png?v=1798115931",
   "readmeShot": "https://krita.org/images/hero-image-50.webp",
   "readmeLogo": null,
   "readmeMenu": null,
@@ -4837,10 +4863,10 @@
  },
  "invent.kde.org/multimedia/kdenlive": {
   "archived": false,
-  "lastCommit": "2026-12-23T19:18:56Z",
+  "lastCommit": "2026-12-24T18:51:47Z",
   "stars": 61,
   "repoState": "ok",
-  "avatar": "https://invent.kde.org/uploads/-/system/project/avatar/19/256-apps-kdenlive.png?v=1798053536",
+  "avatar": "https://invent.kde.org/uploads/-/system/project/avatar/19/256-apps-kdenlive.png?v=1798138307",
   "readmeShot": null,
   "readmeLogo": "https://invent.kde.org/multimedia/kdenlive/-/raw/master/data/pics/kdenlive-logo.png",
   "readmeMenu": null,
