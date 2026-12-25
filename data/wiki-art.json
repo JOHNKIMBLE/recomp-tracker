@@ -2904,6 +2904,11 @@
   "page": "https://en.wikipedia.org/wiki/Frogger%3A_Ancient_Shadow",
   "checked": "2026-12-21T17:54:18.469Z"
  },
+ "Frogger: Hyper Arcade Edition": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-25T23:09:13.371Z"
+ },
  "Frontier: First Encounters": {
   "img": "https://upload.wikimedia.org/wikipedia/en/0/07/Frontier_First_Encounters_box.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Frontier%3A_First_Encounters",
@@ -5799,6 +5804,11 @@
   "page": "https://en.wikipedia.org/wiki/Pinball_Fantasies",
   "checked": "2026-12-21T17:54:13.234Z"
  },
+ "Pinball Illusions": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/e/ec/Pinball_Illusions_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Pinball_Illusions",
+  "checked": "2026-12-25T23:09:13.372Z"
+ },
  "Pirates of the Caribbean: At World’s End": {
   "img": null,
   "page": null,
@@ -7849,6 +7859,11 @@
   "page": "https://en.wikipedia.org/wiki/Super_Castlevania_IV",
   "checked": "2026-12-21T17:00:45.110Z"
  },
+ "Super Dragon Ball Z": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/e/e5/Super_Dragon_Ball_Z_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Super_Dragon_Ball_Z",
+  "checked": "2026-12-25T23:09:13.372Z"
+ },
  "Super Hang-On": {
   "img": "https://upload.wikimedia.org/wikipedia/en/9/95/Super_hang_on_arcade_flyer.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Super_Hang-On",
@@ -9353,6 +9368,16 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/9/98/Wet_game.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Wet_(video_game)",
   "checked": "2026-12-21T16:54:01.821Z"
+ },
+ "WRC 3": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/d/d9/Wrc3-ps2-cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/WRC_3",
+  "checked": "2026-12-25T23:09:13.372Z"
+ },
+ "WRC 4": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/c/c5/WRC_4_Cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/WRC_4",
+  "checked": "2026-12-25T23:09:13.372Z"
  },
  "WRC: Rally Evolved": {
   "img": "https://upload.wikimedia.org/wikipedia/en/8/8e/WRC_Rally_Evolved.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
