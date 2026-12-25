@@ -724,6 +724,11 @@
   "page": "https://en.wikipedia.org/wiki/Big_Red_Racing",
   "checked": "2026-12-21T17:52:58.412Z"
  },
+ "Biker Mice From Mars": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-25T06:11:54.675Z"
+ },
  "Billy Hatcher and the Giant Egg": {
   "img": "https://upload.wikimedia.org/wikipedia/en/f/f1/Bill_hatch_GC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Billy_Hatcher_and_the_Giant_Egg",
@@ -2253,6 +2258,16 @@
   "img": null,
   "page": null,
   "checked": "2026-12-22T18:35:48.422Z"
+ },
+ "Dynasty Warriors 3: Xtreme Legends": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/6/6a/Dynasty_Warriors_3_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Dynasty_Warriors_3",
+  "checked": "2026-12-25T06:11:54.675Z"
+ },
+ "Dynasty Warriors 4: Xtreme Legends": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/e/ef/Dynasty_Warriors_4_%28game_box_art%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Dynasty_Warriors_4",
+  "checked": "2026-12-25T06:11:54.675Z"
  },
  "Dynasty Warriors 5: Empires": {
   "img": "https://upload.wikimedia.org/wikipedia/en/c/c1/Dynasty_Warriors_5.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -5258,6 +5273,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/f/fa/Naruto_ROANfront.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Naruto%3A_Rise_of_a_Ninja",
   "checked": "2026-12-21T16:54:00.768Z"
+ },
+ "Naruto: Ultimate Ninja 3": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/a/a5/Naruto_Ultimate_Ninja_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Naruto%3A_Ultimate_Ninja_3",
+  "checked": "2026-12-25T06:11:54.675Z"
  },
  "Native Hub": {
   "img": null,

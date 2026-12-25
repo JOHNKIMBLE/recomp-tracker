@@ -13,6 +13,19 @@
   "seen": "2026-12-24T14:02:25.913Z",
   "since": "2026-12-24T19:17:06.212Z"
  },
+ "adg-sonicfreak1337-sarecomp": {
+  "version": "v0.52.1",
+  "released": "2026-10-18T20:12:45Z",
+  "stars": 142,
+  "lastCommit": "2026-12-24T17:43:58Z",
+  "firstRelease": "2026-09-18T17:27:07Z",
+  "created": "2026-09-11T14:00:29Z",
+  "language": "C++",
+  "releases": 4,
+  "downloads": 2573,
+  "seen": "2026-12-24T23:04:53.488Z",
+  "since": "2026-12-25T06:11:56.918Z"
+ },
  "disc-lukegskw-muyiunative": {
   "version": "v0.9.1",
   "released": "2026-11-06T15:25:54Z",
