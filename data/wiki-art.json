@@ -259,6 +259,11 @@
   "page": "https://en.wikipedia.org/wiki/All-Pro_Football_2K8",
   "checked": "2026-12-24T23:04:48.273Z"
  },
+ "Alter Echo": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/8/89/Alter_Echo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Alter_Echo",
+  "checked": "2026-12-26T13:15:12.627Z"
+ },
  "Alundra": {
   "img": "https://upload.wikimedia.org/wikipedia/en/9/9b/Alundra.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Alundra",
@@ -623,6 +628,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/6/62/Battlefield_Bad_Company_Game_Cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Battlefield%3A_Bad_Company",
   "checked": "2026-12-21T17:00:45.110Z"
+ },
+ "Battletoads & Double Dragon": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/6/63/BattleToadsDoubleDragon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Battletoads%2FDouble_Dragon",
+  "checked": "2026-12-26T13:15:12.627Z"
  },
  "Battletoads / Double Dragon": {
   "img": "https://upload.wikimedia.org/wikipedia/en/6/63/BattleToadsDoubleDragon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -4183,6 +4193,11 @@
   "img": null,
   "page": null,
   "checked": "2026-12-21T17:53:00.991Z"
+ },
+ "Layered": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-26T13:15:12.627Z"
  },
  "Legacy of Kain: Soul Reaver": {
   "img": "https://upload.wikimedia.org/wikipedia/en/8/86/Legacy_Of_Kain-_Soul_Reaver_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",

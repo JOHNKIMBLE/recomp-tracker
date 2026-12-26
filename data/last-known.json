@@ -1,16 +1,4 @@
 {
- "adg-scarface-decomp-scarface-decomp": {
-  "version": "explorer-latest",
-  "released": "2026-12-24T16:17:37Z",
-  "stars": 59,
-  "lastCommit": "2026-12-25T22:30:35Z",
-  "created": "2026-11-08T09:35:24Z",
-  "language": "C++",
-  "license": "GPL-3.0",
-  "releases": 1,
-  "seen": "2026-12-25T23:09:15.033Z",
-  "since": "2026-12-26T06:03:26.178Z"
- },
  "disc-lukegskw-muyiunative": {
   "version": "v0.9.1",
   "released": "2026-11-06T15:25:54Z",
