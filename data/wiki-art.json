@@ -2419,6 +2419,11 @@
   "page": "https://en.wikipedia.org/wiki/Enter_the_Matrix",
   "checked": "2026-12-21T17:54:18.469Z"
  },
+ "Enthusia: Professional Racing": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-26T22:04:10.829Z"
+ },
  "Eragon": {
   "img": "https://upload.wikimedia.org/wikipedia/en/3/38/Eragon_video_game.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Eragon_(video_game)",
@@ -5614,6 +5619,11 @@
   "page": null,
   "checked": "2026-12-21T16:54:01.068Z"
  },
+ "Origins R": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-26T22:04:10.829Z"
+ },
  "OutRun Online Arcade": {
   "img": "https://upload.wikimedia.org/wikipedia/en/0/08/OutrunOnline.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/OutRun_Online_Arcade",
@@ -6878,6 +6888,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/9/95/Forgotten_Realms_Secret_of_the_Silver_Blades_box.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Secret_of_the_Silver_Blades",
   "checked": "2026-12-21T18:13:09.827Z"
+ },
+ "Sega GT Online": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/d/db/Sega_GT_2002_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Sega_GT_2002",
+  "checked": "2026-12-26T22:04:10.829Z"
  },
  "Sega Rally 2006": {
   "img": "https://upload.wikimedia.org/wikipedia/en/0/08/Sega2006.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",

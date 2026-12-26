@@ -20,6 +20,20 @@
   "seen": "2026-12-24T19:30:42.685Z",
   "since": "2026-12-24T23:04:53.488Z"
  },
+ "rcp-mods-star-fox-64-co-op-unleashed": {
+  "version": "v1.0",
+  "released": "2026-12-23T04:13:09Z",
+  "stars": 2,
+  "lastCommit": "2026-12-23T04:15:03Z",
+  "firstRelease": "2026-12-17T08:08:23Z",
+  "created": "2026-12-17T05:16:03Z",
+  "language": "C",
+  "license": "CC0-1.0",
+  "releases": 5,
+  "downloads": 7,
+  "seen": "2026-12-26T13:15:14.955Z",
+  "since": "2026-12-26T22:04:12.420Z"
+ },
  "rcp-ports-asterix-obelix-remastered": {
   "version": "v0.3.0",
   "released": "2026-12-20T04:56:11Z",
@@ -119,6 +133,20 @@
   "downloads": 267,
   "seen": "2026-12-24T19:30:42.685Z",
   "since": "2026-12-24T23:04:53.488Z"
+ },
+ "rl-yo-kai-watch-2-recompiled": {
+  "version": "v1.0.1",
+  "released": "2026-11-26T22:52:23Z",
+  "stars": 2,
+  "lastCommit": "2026-11-26T22:52:22Z",
+  "firstRelease": "2026-11-26T22:31:52Z",
+  "created": "2026-11-26T22:14:03Z",
+  "language": "C++",
+  "license": "MIT",
+  "releases": 2,
+  "downloads": 574,
+  "seen": "2026-12-26T13:15:14.955Z",
+  "since": "2026-12-26T22:04:12.420Z"
  },
  "vodka-gta6": {
   "version": "v0.9.0",
