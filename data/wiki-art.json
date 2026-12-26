@@ -1244,6 +1244,11 @@
   "page": "https://en.wikipedia.org/wiki/Child_of_Eden",
   "checked": "2026-12-21T17:00:52.996Z"
  },
+ "Chip's Challenge": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/e/ea/Chip%27s_Challenge_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Chip's_Challenge",
+  "checked": "2026-12-26T06:03:23.748Z"
+ },
  "Chocobo Racing": {
   "img": "https://upload.wikimedia.org/wikipedia/en/4/40/Cracingbox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Chocobo_Racing",
@@ -2774,6 +2779,11 @@
   "page": null,
   "checked": "2026-12-21T17:55:03.987Z"
  },
+ "Final Fantasy: Pixel Remaster Collection": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-26T06:03:23.748Z"
+ },
  "FinalBurn Neo": {
   "img": null,
   "page": null,
@@ -2878,6 +2888,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/d/d7/Forza_5_box_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Forza_Motorsport_5",
   "checked": "2026-12-21T17:53:00.991Z"
+ },
+ "Frame Gride": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/4/47/Frame_Gride.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Frame_Gride",
+  "checked": "2026-12-26T06:03:23.748Z"
  },
  "Freelancer": {
   "img": "https://upload.wikimedia.org/wikipedia/en/4/4d/Fl_box.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -4604,6 +4619,11 @@
   "page": null,
   "checked": "2026-12-21T17:54:07.965Z"
  },
+ "Mario Party": {
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Logo_Mario_Party.svg/960px-Logo_Mario_Party.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Mario_Party",
+  "checked": "2026-12-26T06:03:23.748Z"
+ },
  "Mario Strikers Charged": {
   "img": "https://upload.wikimedia.org/wikipedia/en/5/50/Mario_Strikers_Charged.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Mario_Strikers_Charged",
@@ -5123,6 +5143,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/f/f7/MotorStorm_Arctic_Edge.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/MotorStorm%3A_Arctic_Edge",
   "checked": "2026-12-21T17:00:50.386Z"
+ },
+ "Ms. Pac-Man: Maze Madness": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-26T06:03:23.748Z"
  },
  "Muppet Monster Adventure": {
   "img": "https://upload.wikimedia.org/wikipedia/en/3/3c/Monster_Muppet_Adventure.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -6128,6 +6153,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/9/9d/PrinceOfPersiaClassicPsnCover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Prince_of_Persia_Classic",
   "checked": "2026-12-21T17:55:06.721Z"
+ },
+ "Prince of Persia": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-26T06:03:23.748Z"
  },
  "Prince of Persia: The Forgotten Sands": {
   "img": "https://upload.wikimedia.org/wikipedia/en/b/b4/Prince_Of_Persia_Forgotten_Sands_Box_Artwork.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -7653,6 +7683,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/2/26/Rogue_squadron_2_Box.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Star_Wars_Rogue_Squadron_II%3A_Rogue_Leader",
   "checked": "2026-12-21T17:52:55.770Z"
+ },
+ "Star Wars: Rogue Squadron III - Rebel Strike": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/2/29/Star_Wars_Rogue_Squadron_III_-_Rebel_Strike_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Star_Wars_Rogue_Squadron_III%3A_Rebel_Strike",
+  "checked": "2026-12-26T06:03:23.748Z"
  },
  "Star Wars: Rogue Squadron": {
   "img": "https://upload.wikimedia.org/wikipedia/en/b/b6/Star-wars-rogue-squadron.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
