@@ -11,6 +11,20 @@
   "seen": "2026-12-22T14:25:47Z",
   "since": "2026-12-22T12:02:27-06:00"
  },
+ "dw2-pc": {
+  "version": "v1.0.0-beta",
+  "released": "2026-10-15T20:47:23Z",
+  "stars": 47,
+  "lastCommit": "2026-10-15T20:47:15Z",
+  "firstRelease": "2026-10-09T15:59:19Z",
+  "created": "2026-10-09T06:13:17Z",
+  "language": "C++",
+  "license": "CC0-1.0",
+  "releases": 14,
+  "downloads": 1903,
+  "seen": "2026-12-26T22:04:12.420Z",
+  "since": "2026-12-27T06:00:30.929Z"
+ },
  "rcp-decomps-rhythm-heaven-fever": {
   "stars": 33,
   "lastCommit": "2026-10-24T21:50:23Z",
