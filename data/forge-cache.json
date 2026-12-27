@@ -54,25 +54,20 @@
  "codeberg.org/forgejo/forgejo": {
   "homepage": "https://forgejo.org",
   "archived": false,
-  "lastCommit": "2026-12-27T06:15:35+01:00",
-  "stars": 5983,
+  "lastCommit": "2026-12-27T14:24:00+01:00",
+  "stars": 5984,
   "repoState": "ok",
   "avatar": "https://codeberg.org/avatars/dae8ab126a96f6fbd6942cf08ab92382",
   "readmeShot": null,
   "readmeLogo": null,
   "readmeMenu": null,
   "moved": null,
-  "readmeHead": " \n     \n     Welcome to Forgejo \n \n\nHi there! Tired of big platforms playing monopoly?\nProviding Git hosting for your project, friends, company or community?\n**Forgejo** (/for'd&#865;ʒe.jo/ inspired by forĝejo – the Esperanto word for *forge*) has you covered with its intuitive interface,\nlight and easy hosting and a lot of built-in functionality.\n\nForgejo was [created in 2022](https://forgejo.org/2022-12-15-hello-forgejo/)\nbecause we think that the project should be owned by an independent community.\nIf you second that, then Forgejo is for you!\nOur promise: **Independent Free/Libre Software forever!**\n\n## What does Forgejo offer?\n\nIf you like any of the following, Forgejo is literally meant for you:\n\n- Lightweight: Forgejo can easily be hosted on nearly **every machine**.\n  Running on a Raspberry? Small cloud instance? No problem!\n- Project management: Besides Git hosting, Forgejo offers issues,\n  pull requests, wikis, kanban boards and much more to **coordinate with your team**.\n- Publishing: Have something to share? Use **releases** to host your software for download,\n  or use the **package registry** to publish it for docker, npm and many other package managers.\n- Customizable: Want to change your look? Change some settings?\n  There are many **config switches** to make Forgejo work exactly like you want.\n- Powerful: Organizations & team permissions, CI integration, Code Search, LDAP, OAuth and much more.\n  If you have **advanced needs**, Forgejo has you covered.\n- Privacy: From update checker to default settings: Forgejo is built to be **privacy first** for you and your crew.\n- Federation: (WIP) We are actively working to connect software forges with each other through **ActivityPub**,\n  and create a collaborative network of personal instances.\n\n## Learn more\n\nDive into the [documentation](https://forgejo.org/docs/latest/), subscribe to releases and blog post on [our website](https://forgejo.org),  find us on the Fediverse  or hop into [our Matrix room](https://matrix.to/#/#forgejo-chat:matrix.org) if you have any questions or want to get involved.\n\n## License\n\nForgejo is distributed under the terms of the [GPL version 3.0](LICENSE) or any later version.\n\nThe agreement for this license [was documented in June 2023](https://codeberg.org/forgejo/governance/pulls/24) and implemented during the development of Forgejo v9.0. All Forgejo versions before v9.0 are distributed under the MIT license.\n\n## Get involved\n\nIf you are interested in making Forgejo better, either by reporting a bug or by changing the governance, please [take a look at the contribution guide](CONTRIBUTING.md).\n",
-  "readmeFull": "<div align=\"center\">\n    <img src=\"./assets/logo.svg\" alt=\"\" width=\"192\" align=\"center\" />\n    <h1 align=\"center\">Welcome to Forgejo</h1>\n</div>\n\nHi there! Tired of big platforms playing monopoly?\nProviding Git hosting for your project, friends, company or community?\n**Forgejo** (/for'd&#865;ʒe.jo/ inspired by forĝejo – the Esperanto word for *forge*) has you covered with its intuitive interface,\nlight and easy hosting and a lot of built-in functionality.\n\nForgejo was [created in 2022](https://forgejo.org/2022-12-15-hello-forgejo/)\nbecause we think that the project should be owned by an independent community.\nIf you second that, then Forgejo is for you!\nOur promise: **Independent Free/Libre Software forever!**\n\n## What does Forgejo offer?\n\nIf you like any of the following, Forgejo is literally meant for you:\n\n- Lightweight: Forgejo can easily be hosted on nearly **every machine**.\n  Running on a Raspberry? Small cloud instance? No problem!\n- Project management: Besides Git hosting, Forgejo offers issues,\n  pull requests, wikis, kanban boards and much more to **coordinate with your team**.\n- Publishing: Have something to share? Use **releases** to host your software for download,\n  or use the **package registry** to publish it for docker, npm and many other package managers.\n- Customizable: Want to change your look? Change some settings?\n  There are many **config switches** to make Forgejo work exactly like you want.\n- Powerful: Organizations & team permissions, CI integration, Code Search, LDAP, OAuth and much more.\n  If you have **advanced needs**, Forgejo has you covered.\n- Privacy: From update checker to default settings: Forgejo is built to be **privacy first** for you and your crew.\n- Federation: (WIP) We are actively working to connect software forges with each other through **ActivityPub**,\n  and create a collaborative network of personal instances.\n\n## Learn more\n\nDive into the [documentation](https://forgejo.org/docs/latest/), subscribe to releases and blog post on [our website](https://forgejo.org), <a href=\"https://floss.social/@forgejo\" rel=\"me\">find us on the Fediverse</a> or hop into [our Matrix room](https://matrix.to/#/#forgejo-chat:matrix.org) if you have any questions or want to get involved.\n\n## License\n\nForgejo is distributed under the terms of the [GPL version 3.0](LICENSE) or any later version.\n\nThe agreement for this license [was documented in June 2023](https://codeberg.org/forgejo/governance/pulls/24) and implemented during the development of Forgejo v9.0. All Forgejo versions before v9.0 are distributed under the MIT license.\n\n## Get involved\n\nIf you are interested in making Forgejo better, either by reporting a bug or by changing the governance, please [take a look at the contribution guide](CONTRIBUTING.md).\n",
-  "community": [
-   {
-    "url": "https://matrix.to/#/#forgejo-chat:matrix.org",
-    "label": "Matrix"
-   }
-  ],
+  "readmeHead": "",
+  "readmeFull": "",
+  "community": [],
   "facts": [],
   "description": "Beyond coding. We forge.",
-  "intro": "Hi there! Tired of big platforms playing monopoly? Providing Git hosting for your project, friends, company or community?",
+  "intro": null,
   "readmeNeeds": null,
   "gfx": [],
   "kits": [],
@@ -84,7 +79,7 @@
   ],
   "shots": [],
   "trailer": null,
-  "readmeDocs": "https://forgejo.org/docs/latest/",
+  "readmeDocs": null,
   "created": "2022-11-06T07:24:57+01:00",
   "language": "Go",
   "files": [],
@@ -159,7 +154,7 @@
     "Linux": 117
    }
   },
-  "downloads": 10876
+  "downloads": 11744
  },
  "codeberg.org/heathercat123/paws-decomp": {
   "homepage": null,
@@ -369,7 +364,7 @@
   "homepage": "https://readeck.org/",
   "archived": false,
   "lastCommit": "2026-12-13T12:07:30+01:00",
-  "stars": 1235,
+  "stars": 1236,
   "repoState": "ok",
   "avatar": "https://codeberg.org/avatars/2d52edae96d1caaee38b81e76579cf1fed92ad5fd253fed2733d4f4851dce79e",
   "readmeShot": "https://codeberg.org/readeck/readeck/raw/branch/main/screenshots/bookmark-list.webp",
@@ -397,33 +392,7 @@
   "readmeDocs": null,
   "created": "2021-03-20T14:29:53+01:00",
   "language": "Go",
-  "files": [
-   ".dockerignore",
-   ".forgejo",
-   ".gitattributes",
-   ".gitignore",
-   ".golangci.yml",
-   "CHANGELOG.md",
-   "CODE_OF_CONDUCT.md",
-   "LICENSE",
-   "LICENSES",
-   "Makefile",
-   "README.md",
-   "REUSE.toml",
-   "assets",
-   "components",
-   "configs",
-   "docs",
-   "go.mod",
-   "go.sum",
-   "internal",
-   "locales",
-   "main.go",
-   "pkg",
-   "screenshots",
-   "tools",
-   "web"
-  ],
+  "files": [],
   "releases": 53,
   "issues": "https://codeberg.org/readeck/readeck/issues",
   "openIssues": 207,
@@ -509,7 +478,7 @@
     "Windows": 68
    }
   },
-  "downloads": 6676
+  "downloads": 6790
  },
  "git.deuxfleurs.fr/deuxfleurs/garage": {
   "homepage": "https://garagehq.deuxfleurs.fr/",
@@ -762,7 +731,7 @@
   "homepage": "https://longshot.magicbean.dev/",
   "archived": false,
   "lastCommit": "2026-12-27T05:23:12Z",
-  "stars": 202,
+  "stars": 203,
   "repoState": "ok",
   "avatar": "https://git.magicbean.dev/avatars/fc75bfe7062e8c8aa300195161d8f3927eded3e731dad4511be8675c78ff7dbe",
   "readmeShot": "https://git.magicbean.dev/MagicBeanDev/Longshot/raw/branch/main/assets/longshot.png",
@@ -839,7 +808,7 @@
   ],
   "releases": 76,
   "issues": "https://git.magicbean.dev/MagicBeanDev/Longshot/issues",
-  "openIssues": 299,
+  "openIssues": 303,
   "firstRelease": null,
   "forkOf": null,
   "version": "nightly-2012-eb6e84fb",
@@ -938,7 +907,7 @@
     "Windows": 286
    }
   },
-  "downloads": 1289
+  "downloads": 1920
  },
  "git.onerag90.de/recomps/fe3h-recomp": {
   "homepage": null,
@@ -1016,7 +985,7 @@
     "Windows": 85
    }
   },
-  "downloads": 5156
+  "downloads": 5552
  },
  "git.ryujinx.app/projects/libhac": {
   "homepage": null,
@@ -1230,7 +1199,7 @@
     "Windows": 36
    }
   },
-  "downloads": 1342558
+  "downloads": 1354749
  },
  "git.triforceproject.com/triforce/downloads": {
   "homepage": "https://triforceproject.com",
@@ -2154,10 +2123,10 @@
  },
  "gitlab.com/gitlab-org/gitlab": {
   "archived": false,
-  "lastCommit": "2026-12-27T05:10:08Z",
+  "lastCommit": "2026-12-27T13:17:22Z",
   "stars": 6248,
   "repoState": "ok",
-  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/278964/project_avatar.png?v=1798350797",
+  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/278964/project_avatar.png?v=1798377442",
   "readmeShot": null,
   "readmeLogo": null,
   "readmeMenu": null,
@@ -2324,7 +2293,7 @@
   ],
   "releases": 0,
   "issues": "https://gitlab.com/gitlab-org/gitlab/-/issues",
-  "openIssues": 49306,
+  "openIssues": 49274,
   "firstRelease": null,
   "version": "v19.7.0-ee",
   "released": "2026-12-16T05:25:13.000+00:00",
@@ -2422,7 +2391,7 @@
  },
  "gitlab.com/gooner-team/kar-recomp": {
   "archived": false,
-  "lastCommit": "2026-12-22T16:45:19Z",
+  "lastCommit": "2026-12-27T12:29:50Z",
   "stars": 4,
   "repoState": "ok",
   "avatar": null,
@@ -2479,30 +2448,30 @@
    "recomplauncher.json",
    "uv.lock"
   ],
-  "releases": 13,
+  "releases": 14,
   "issues": "https://gitlab.com/gooner-team/kar-recomp/-/issues",
-  "openIssues": 11,
+  "openIssues": 12,
   "firstRelease": "2026-11-24T19:55:23Z",
-  "version": "v0.2.12",
-  "released": "2026-12-21T07:07:26Z",
-  "releaseUrl": "https://gitlab.com/gooner-team/kar-recomp/-/releases/v0.2.12",
+  "version": "v0.2.13",
+  "released": "2026-12-27T07:33:01Z",
+  "releaseUrl": "https://gitlab.com/gooner-team/kar-recomp/-/releases/v0.2.13",
   "versionFrom": "release",
-  "notes": "Major performance, stability, zero-copy memory, frame-pacing, hitch-elimination, and cross-vendor polish release addressing twelve confirmed `0.2.11` player reports across Windows and Linux (NVIDIA, AMD, and Intel) plus clean-slate live playtesting on Radeon 880M RADV. Eliminates multi-hundred-millisecond scene-transition and `fs commit save` stalls (`74–2,247 ms -> 1–10 ms`), resolves `13/13` missing prepared SPIR-V shaders from `plen[4096]` prologue collisions, enables hardened zero-copy `MKW_UDMABUF=auto` on Linux RADV UMA iGPUs (`-724 MiB` VRAM, `-98%` shadow prologue overhead, `14.2x` faster `cb_done`), fixes silent `MKW_WB_PAR`/`MKW_REPLAY_PAR` disabling and 3-tier hybrid CPU placement (Strix Point & Arrow Lake), ships single-pass fullscreen presentation + zero-LOAD SDR overlay + formatless FSR 1 + submit-mode GPU crumbs, and delivers a full UTF-8 `swkbd` input stack and race-free Win32 launcher process backend. Updating from `0.2.11` keeps `gamelib.h` ABI unchanged and preserves existing `shaders.pack` and pipeline caches.\n\n> **Legal Notice:** This release contains **zero** copyrighted game assets, executable code, shaders, keys, or decryption tools. You must supply your own legally obtained, already-decrypted copy of Kirby Air Riders (v1.3.3 / v458752). See [LEGAL.md](https://gitlab.com/gooner-team/kar-recomp/-/blob/main/LEGAL.md).\n\n### Changes\n- **P0 Correctness, Cross-Vendor Regressions & Range-Granular Windows Readbacks (`vk_backend.c`, `vk_mem_race.c`, `host.h`, `kernel_*`, `memory_early.c`, `nvn2.c`, `nvn_api*`, `nvn_ext.c`, `gfx_shader.c`, `vk_caps.c`, `boot.c`, `patches.c`, `vk_tmp_ffx.cpp`, `vk_temporal.{h,c}`, `vk_pipe_keys.c`, `vk_pipe_cap.h`, `linux.c`):**\n  - Defaulted `MKW_FENCE_EARLY=0` everywhere (including `vk_mem_race.c:race_level()`, eliminating UMA `race_on=2` shadow-compare overhead and `mprotect` storms while keeping `=1` opt-in) and added signal-safe `_Thread_local kern_g_held` + `kern_can_yield_from_signal()` guarding `kern_core_away()`/`kern_core_back()` in `mem_early_wait()`.\n  - Eliminated `13/13` missing prepared SPIR-V shaders by upgrading `nvn2.c:program_fp()` to FNV-1a-64 over the full `0xd8` control header, optional `NVN2_SPH` header, and bounds-clamped Head/Mid/Tail SASS body windows, with an uncached `nvn2_program_key_uncached()` fallback in `gfx_shader.c:prepared_get()` and clean zero-ID filtering in `vk_pipe_pairs.c`.\n  - Fixed Linux RDNA2/3 FSR3 resolution-downgrade and false Frame Generation menu entries by running `vk_init()` + device-backed `vk_tmp_ffx_probe_device()` before `title_apply_patches()` in `boot.c` (with deadlock-free `g_ffx_lock`, lock-free `vk_tmp_ffx_refused()`, and separate SR/FG usability checks), gated `vk_caps.has_fsr4_fp8` strictly to AMD `0x1002` (fixing NVIDIA Blackwell FP8 false positives), restored AMD proprietary GPL monolithic boot-prewarm skip in both `vk_pipe_keys.c` guards, moved `vk_pipe_cap.h` CS cache ceilings to deterministic host-RAM sizing (applying the `<= 4 GiB` 256 MiB clamp only to GFX), and fixed `TITLE_PREFIX_US \"INTR_WAIT_US\"` lookup in `linux.c`.\n  - Added range-granular `RbRange` tracking (with lock-free spatial envelope + zero-UB 64-bit bloom fast-reject in `ov_memcpy`, `held == 1` `gfx_held_force()`, and `MKW_SUBMIT_CATCHUP=t2b`) for `CPU_CACHED` `OP_COPY_T2B` (eliminating per-frame City Trial readback stalls under Windows `MKW_SUBMIT_CATCHUP=report` while keeping `CPU_UNCACHED` T2B synchronous) and wired `nvnBufferInvalidateMappedRange` through clamped `nvn_pool_invalidate()`.\n- **CS-First Prewarm, 4 GiB VRAM Profile, AMD LLPC Classification & Lock-Free Pool Finalization (`vk_pipe_*`, `vk_pipeline.c`, `vk_defaults.c`, `vk_tex_*`, `vk_mem_*`, `vk_reflex_frame.{h,c}`, `romfs.c`, `win32_sys.c`, `ov_title.c`):**\n  - Shipped CS-first 4-tier resumable `--prewarm` (`MKW_PWC3`), cold-cache CS queue caps + `promote_cs()`, KAR mid-game CS autosave suppression, pool-granularity `mmerge` gating, 32 MiB Linux shadow `VmaPool`, FSR 3.1 default with sticky INT8 4.1.2 guard, bindless `e->seen` aging fix, `4 GiB` discrete VRAM profile (32 MiB VMA/tex/target pools, `budget/24` released cap), AMD `26.12.1` LLPC classification, lock-free `vk_pool_fini()` via `vk_sync_issued()`, virtual-core yields in `romfs`/`fs_host`, precise Win32 `plat_unix_time_ns()`, and `--seconds` wall-clock exit fallback.\n- **Hitch Elimination — Leaf-Only `vk reaper`, Carve-Out-Aware UMA VMA & Coalescing `fs commit save` (`vk_mem_upload.c`, `vk_tex_image.c`, `vk_tex_evict.c`, `vk_device.c`, `vk_headroom.c`, `fs_host.c`, `linux_fs.c`):**\n  - Offloaded retired VMA/Vulkan destructions onto a restartable, strictly leaf-only `vk reaper` thread (`tex_lock -> cmd_lock -> destroy_lock`, synchronous `DEAD_CALL`, zero `spare[]` UAF, all 5 OOM drain points wired, `STG_BLOCK = 64 MiB` preserved) to break `cmd_lock -> VmaBlockVector::m_Mutex` lock inversion.\n  - Capped integrated GPU `vma_large_block_size` to `64 MiB` (`32 MiB` on `< 4 GiB` carve-out or `<= 16 GiB` RAM, Intel ANV `carve == 0` safe), proactively disabled `DEVICE_LOCAL` headroom on UMA at `<= 64 MiB` (eliminating `748–1,100 ms` priority-inversion `vkAllocateMemory` stalls while keeping discrete WDDM `HR_DEV_SLOW_MS = 250 ms` + `VmaBudget` guards), and skipped headroom/tex-pool startup in standalone `--prewarm`.\n  - Replaced synchronous multi-`fsync` `fs commit save` stalls (`74–2,247 ms`) with a crash-safe coalescing single-slot durability queue (`tx_lock -> dur_lock`, coalesced-delete-safe `unsynced_files`, pre-promote rollback lock barrier, `mount_save_ro`/`unmount`/shutdown flush, and deduplicated same-parent `sync_dir_of()` in `linux_fs.c`), cutting guest-visible save time to `1–10 ms` on real ext4.\n- **Zero-Copy `MKW_UDMABUF=auto`, Shadow Engine & 3-Tier Hybrid CPU Placement (`vk_mem_gen.c`, `vk_mem_shadow.c`, `vk_mem_mirror.c`, `vk_mem_lazy.c`, `vk_mem_merge.c`, `vk_mem_zc.c`, `vk_memory.c`, `vk_mem_log.c`, `linux_mem.c`, `linux_share.c`, `win32_mem.c`, `platform.h`, `linux.c`, `win",
+  "notes": "Major stability, 8 GiB VRAM management, stutter/freeze elimination, upscaler/frame-generation, HDR10, save I/O, and crash-diagnostics release addressing all confirmed `0.2.12` player reports across Windows NVIDIA/AMD dGPUs and Linux RADV (`#224268`, `#198611`, `#226423`, `#223982`, `#232552`, `#231079`, `#232888`, `#174345`, `#175890`, `#224278`). Eliminates 8 GiB VRAM exhaustion, zombie ASTC texture resurrection / purple corruption, host-RAM `type 0` headroom spills, Steam Fossilize `22.8 s` shader stalls, `one-shot` pipeline-wait storms, `64–82%` Windows `pool_fini` replay stalls, `2.24 s` synchronous FSR 4.1.2 initialization freezes, DLSS DRS recreation stutters, overbright locked HDR10 sliders, synchronous NTFS save hitches, and launcher teardown access violations. Updating from `0.2.12` keeps `gamelib.h` and `runtime/cpu/*.h` ABI completely unchanged (`kargame.id` preserved, no `kargame.dll` recompile required) and preserves existing `shaders.pack` and pipeline caches.\n\n> **Legal Notice:** This release contains **zero** copyrighted game assets, executable code, shaders, keys, or decryption tools. You must supply your own legally obtained, already-decrypted copy of Kirby Air Riders (v1.3.3 / v458752). See [LEGAL.md](https://gitlab.com/gooner-team/kar-recomp/-/blob/main/LEGAL.md).\n\n### Changes\n- **Bindless Texture Lifecycle, 8 GiB VRAM Pressure & Headroom (`vk_sync.c`, `vk_exec_bindless.c`, `vk_exec_view.c`, `vk_tex_*`, `vk_mem_upload.c`, `vk_mem_back.c`, `vk_headroom.c`, `vk_device.c`, `vk_defaults.c`, `vk_backend.c`, `#224268` / `#198611` / `#232888` / `#231079`):**\n  - Made the completion queue in `vk_sync.c` stable ascending-fence sorted and added atomic `vk_completion_add_if_pending()` to eliminate head-of-line blocking and teardown/TOCTOU races while preserving equal-fence FIFO order.\n  - Replaced premature/re-pinning bindless teardown with a strict 4-step `vk_texture_release_at()` (ordered ahead of `sweep_released()` with `reg_serial` wrap safety and unconditional `slots_lock` detachment), enforced `allow_released = 0` in `slot_resolve_opt()` for bindless prepare/get plus `!s->ce->released` cache guards, stopped `already_synced` bindless lookups from inflating `e->seen`, and moved bindless/HL-snap dummy descriptor writes onto completion-ordered retirement with monotonic `bl_slot_gen`/`bl_hl_gen`, `Tex.bl_retire_fence`, `f_req` propagation in `destroy_tex()`, `no_hud_lock` outside `bl_lock`, and `vk_sync_fence_done()` gating in `collect_locked()`.\n  - Bounded `sweep_released()` (`RELEASED_MAX = 2048`, `RELEASED_HARD_MAX = 4096`, non-underflowing `drop_overwritten()` with cooldown), hardened mid-submit OOM eviction, added `tex_pressure()` Pass -1 ahead of `by_key` with dynamic `> 256` VMA block tracking and `host_imported`-only `vk_mem_import_bytes()` accounting (neutralizing NVIDIA Windows host-import usage inflation), disabled discrete headroom pre-allocation on both `HOST_VISIBLE` BAR and non-`DEVICE_LOCAL` `type 0` host-RAM memory types, added discrete `DEVICE_LOCAL`-first `create_tex()` OOM recovery, extended `32 MiB` VMA/tex pool blocks up to `<= 8448 MiB` (preserving the 4 GiB `cap = 2` tier), and reserved `ASTC_SCRATCH_RESERVE_MIB = 64` in default discrete `MKW_VRAM_MARGIN`.\n- **`one-shot` Lookahead Pre-Warm, Steam Fossilize Disable, Cache Caps & AMD LLPC (`vk_exec.{h,c}`, `vk_exec_par.c`, `vk_exec_rt.c`, `vk_exec_draw.c`, `main.c`, `cfg.c`, `prepare.py`, `vk_pipe_cap.h`, `vk_pipe_internal.h`, `vk_pipeline.c`, `vk_pipe_keys.c`, `vk_pipe_gpl.c`, `launcher.cpp`, `vk_exec_probe.c`, `#226423` / `#223982` / `#232552` / `#198611`):**\n  - Raised `RECENT_FRAMES` to `300`, kept `tfr_never_seen` active for `<= 512x512` 3D icon renders while allowing `>= 640x360` large-pass overrides, added per-frame atomic `g_os_wait_state` (`50/150 ms`) for skippable `one-shot` passes across all 8 MRTs, and added bounded `ExecCursor` parallel lookahead pre-warming (`vk_pipeline_warm_gpl_libs()`, up to 64 unique misses queued into `U.head`) for non-skippable 3D icon passes with 0 skipped draws.\n  - Disabled the Steam Fossilize Vulkan layer before SDL/Vulkan initialization in `main.c` (`plat_getenv`/`plat_setenv`, idempotent comma-delimited `*fossilize*` on `VK_LOADER_LAYERS_DISABLE` plus `DISABLE_VK_LAYER_VALVE_steam_fossilize_1=1` and `DISABLE_VULKAN_FOSSILIZE_LAYER=1`, opt-out via `ALLOW_FOSSILIZE=1`) and standalone `prepare.py`.\n  - Restored the `12–20 GiB` RAM GFX cache cap to `768 MiB`, removed the `<= 4 GiB` VRAM `256 MiB` clamp, replaced destructive cache-cap deletion with a shared `2 GiB` corruption guard (`vk_pipe_oversize_limit()`), ensured clean exits (`force == 1`) always persist both caches past `warm_min_delta`, decoupled `prewarm_cs_has_skipped` from `pipeline-keys.blacklist`, added `P.cs_cache_cold` throttling and `P.lock` wake on compute batch warm completion, unlocked `P.lock` unconditionally around `gpl_link()` with `Pipe.fast_linking` + `done_cv`, added AMD LLPC `> 3 ms` fast-link deferral with `A_HEAD_CAP` fallback, reserved 2 `U.head` workers on `>= 4` threads, and added 4-thread AMD proprietary GPL hydration joined strictly before `prewarm_finish()`.\n- **Async `RI_POOL_FINI`, `owner_pool_id` & `CAP_VERSION = 2u` (`nvn_obj.h`, `nvn_pool_index.h`, `nvn_api_core.c`, `nvn_api_obj.c`, `gfx.h`, `gfx_null.c`, `cap.h`, `cap_record.c`, `cap_replay.c`, `vk_memory.c`, `vk_mem_back.c`, `vk_backend.c`, `vk_tex_*`, `#232552` / `#232888`):**\n  - Packed `nvn_texlayout` from `40 B` to `32 B` (`uint16_t bpb; uint8_t tileH, tileD;`) and stamped monotonic `uint64_t pool_id` on `pool_t`, `tex_t`, `PoolRec`, `Tex`, and `TexSlot` while preserving exact `sizeof(tex_t) == 128 == sizeof(NVNtexture)`.\n  - Bumped capture format to `CAP_VERSION = 2u` with backwards-compatible `CapTexV1` conversion across all 6 texture-bearing records plus v1 `CAP_POOL_INIT` zeroing and `pool_id != 0` range guards.\n  - Replaced synchronous Windows `pool_fini` replay drains with a TOCTOU-safe 4-stage split guest/replay `RI",
   "assets": [
    "recomplauncher.json",
    "SHA256SUMS.txt",
-   "kar-recomp-0.2.12-windows-x64.zip",
-   "kar-recomp-0.2.12-x86_64.AppImage"
+   "kar-recomp-0.2.13-windows-x64.zip",
+   "kar-recomp-0.2.13-x86_64.AppImage"
   ],
   "build": {
    "files": [
     {
-     "name": "kar-recomp-0.2.12-windows-x64.zip",
+     "name": "kar-recomp-0.2.13-windows-x64.zip",
      "size": 0,
      "os": "Windows"
     },
     {
-     "name": "kar-recomp-0.2.12-x86_64.AppImage",
+     "name": "kar-recomp-0.2.13-x86_64.AppImage",
      "size": 0,
      "os": "Linux"
     }
@@ -2513,7 +2482,7 @@
  "gitlab.com/inkscape/inkscape": {
   "archived": false,
   "lastCommit": "2026-12-26T06:47:53Z",
-  "stars": 4039,
+  "stars": 4040,
   "repoState": "ok",
   "avatar": "https://gitlab.com/uploads/-/system/project/avatar/3472737/inkscape.png?v=1798267673",
   "readmeShot": null,
@@ -4710,10 +4679,10 @@
  },
  "gitlab.gnome.org/gnome/gimp": {
   "archived": false,
-  "lastCommit": "2026-12-27T03:57:59Z",
+  "lastCommit": "2026-12-27T13:08:10Z",
   "stars": 317,
   "repoState": "ok",
-  "avatar": "https://gitlab.gnome.org/uploads/-/system/project/avatar/1848/gimp-logo.png?v=1798343879",
+  "avatar": "https://gitlab.gnome.org/uploads/-/system/project/avatar/1848/gimp-logo.png?v=1798376890",
   "readmeShot": null,
   "readmeLogo": null,
   "readmeMenu": null,
@@ -4806,7 +4775,7 @@
   ],
   "releases": 32,
   "issues": "https://gitlab.gnome.org/GNOME/gimp/-/issues",
-  "openIssues": 1334,
+  "openIssues": 1335,
   "firstRelease": "2021-07-07T16:01:11Z",
   "version": "GIMP_3_2_8",
   "released": "2026-11-03T21:33:01Z",
@@ -4934,10 +4903,10 @@
  },
  "invent.kde.org/multimedia/kdenlive": {
   "archived": false,
-  "lastCommit": "2026-12-27T03:53:13Z",
+  "lastCommit": "2026-12-27T12:38:18Z",
   "stars": 61,
   "repoState": "ok",
-  "avatar": "https://invent.kde.org/uploads/-/system/project/avatar/19/256-apps-kdenlive.png?v=1798343593",
+  "avatar": "https://invent.kde.org/uploads/-/system/project/avatar/19/256-apps-kdenlive.png?v=1798375098",
   "readmeShot": null,
   "readmeLogo": "https://invent.kde.org/multimedia/kdenlive/-/raw/master/data/pics/kdenlive-logo.png",
   "readmeMenu": null,
