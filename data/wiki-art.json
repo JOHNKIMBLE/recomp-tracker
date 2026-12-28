@@ -2769,6 +2769,11 @@
   "page": "https://en.wikipedia.org/wiki/Final_Fantasy_V",
   "checked": "2026-12-21T17:55:01.419Z"
  },
+ "Final Fantasy VI": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/0/05/Final_Fantasy_VI.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Final_Fantasy_VI",
+  "checked": "2026-12-28T07:22:16.149Z"
+ },
  "Final Fantasy VII": {
   "img": "https://upload.wikimedia.org/wikipedia/en/c/c2/Final_Fantasy_VII_Box_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Final_Fantasy_VII",
@@ -2888,6 +2893,11 @@
   "img": null,
   "page": null,
   "checked": "2026-12-21T16:54:01.610Z"
+ },
+ "FlatOut": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/2/24/FlatOut_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/FlatOut_(video_game)",
+  "checked": "2026-12-28T07:22:16.149Z"
  },
  "Folklore": {
   "img": "https://upload.wikimedia.org/wikipedia/en/d/de/Folklore_%28videogame%29_boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -3223,6 +3233,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/1/13/GoldenEye_007_N64_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/GoldenEye_007",
   "checked": "2026-12-21T17:01:10.295Z"
+ },
+ "Golf: Tee it Up!": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-28T07:22:16.149Z"
  },
  "Good Job!": {
   "img": "https://upload.wikimedia.org/wikipedia/en/f/fc/Good_Job_%28video_game%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -4589,6 +4604,11 @@
   "page": null,
   "checked": "2026-12-21T17:17:29.622Z"
  },
+ "Mario Kart DS": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/8/86/Mario_Kart_DS_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Mario_Kart_DS",
+  "checked": "2026-12-28T07:22:16.149Z"
+ },
  "Mario Kart Wii - Service Pack": {
   "img": null,
   "page": null,
@@ -4968,6 +4988,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/b/ba/MetroidPrimebox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Metroid_Prime",
   "checked": "2026-12-21T17:52:55.770Z"
+ },
+ "Metroid Prime Trilogy": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/1/16/Metroid_Prime_Trilogy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Metroid_Prime%3A_Trilogy",
+  "checked": "2026-12-28T07:22:16.149Z"
  },
  "Metroid Prime": {
   "img": "https://upload.wikimedia.org/wikipedia/en/b/ba/MetroidPrimebox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -6809,6 +6834,11 @@
   "page": "https://en.wikipedia.org/wiki/SSX",
   "checked": "2026-12-21T18:13:07.268Z"
  },
+ "SWAT: Global Strike Team": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/1/14/SWAT_-_Global_Strike_Team_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/SWAT%3A_Global_Strike_Team",
+  "checked": "2026-12-28T07:22:16.149Z"
+ },
  "Saint Seiya: The Sanctuary": {
   "img": "https://upload.wikimedia.org/wikipedia/en/f/f7/Saint_Seiya_Sanctuary.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Saint_Seiya%3A_The_Sanctuary",
@@ -6908,6 +6938,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/3/3f/Scud_Race_flyer.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Scud_Race",
   "checked": "2026-12-21T17:53:00.991Z"
+ },
+ "ScummVM": {
+  "img": "https://upload.wikimedia.org/wikipedia/commons/0/06/The_ScummVM_GUI_with_the_%22modern_remastered%22_skin.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/ScummVM",
+  "checked": "2026-12-28T07:22:16.149Z"
  },
  "Seaman": {
   "img": "https://upload.wikimedia.org/wikipedia/en/a/ab/Seaman_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -7628,6 +7663,16 @@
   "img": null,
   "page": null,
   "checked": "2026-12-21T16:54:01.821Z"
+ },
+ "SpyHunter 2": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/0/0a/Spy_Hunter_2_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/SpyHunter_2",
+  "checked": "2026-12-28T07:22:16.149Z"
+ },
+ "SpyHunter": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/4/40/Spy_Hunter_%282001%29_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/SpyHunter",
+  "checked": "2026-12-28T07:22:16.149Z"
  },
  "SpyHunter: Nowhere to Run": {
   "img": "https://upload.wikimedia.org/wikipedia/en/2/2b/Spy_Hunter_Nowhere_to_Run_%28video_game%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",

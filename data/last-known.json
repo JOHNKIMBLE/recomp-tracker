@@ -111,17 +111,6 @@
   "seen": "2026-12-22T19:40:01Z",
   "since": "2026-12-22T23:14:12Z"
  },
- "rl-breathless-java": {
-  "version": "v0.2.2",
-  "released": "2026-11-22T14:05:10Z",
-  "lastCommit": "2026-11-24T16:06:31Z",
-  "created": "2026-09-15T13:36:07Z",
-  "language": "Java",
-  "releases": 5,
-  "downloads": 146,
-  "seen": "2026-12-22T19:40:01Z",
-  "since": "2026-12-22T23:14:12Z"
- },
  "rl-fistful-of-boomstick-pc": {
   "version": "v0.4.0",
   "released": "2026-12-02T01:40:23Z",
@@ -160,20 +149,6 @@
   "downloads": 267,
   "seen": "2026-12-24T19:30:42.685Z",
   "since": "2026-12-24T23:04:53.488Z"
- },
- "rl-yo-kai-watch-2-recompiled": {
-  "version": "v1.0.1",
-  "released": "2026-11-26T22:52:23Z",
-  "stars": 2,
-  "lastCommit": "2026-11-26T22:52:22Z",
-  "firstRelease": "2026-11-26T22:31:52Z",
-  "created": "2026-11-26T22:14:03Z",
-  "language": "C++",
-  "license": "MIT",
-  "releases": 2,
-  "downloads": 574,
-  "seen": "2026-12-26T13:15:14.955Z",
-  "since": "2026-12-26T22:04:12.420Z"
  },
  "vodka-gta6": {
   "version": "v0.9.0",
