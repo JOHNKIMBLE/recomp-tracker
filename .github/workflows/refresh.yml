@@ -18,18 +18,23 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # The weekly searches are skipped after a push, so a change shows up sooner.
       - name: Discover new projects (weekly)
+        if: github.event_name != 'push'
+        timeout-minutes: 25
         run: node scripts/discover.mjs --if-older 6
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Look for projects outside GitHub (weekly)
+        if: github.event_name != 'push'
+        timeout-minutes: 15
         run: node scripts/forges.mjs --if-older 6
         continue-on-error: true
         env:

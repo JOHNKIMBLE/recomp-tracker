@@ -20,20 +20,35 @@ if (!TOKEN) { console.error('discover: GITHUB_TOKEN is required'); process.exit(
 const H = { authorization: `bearer ${TOKEN}`, 'user-agent': 'recomp-tracker-discover', accept: 'application/vnd.github+json' };
 const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : { accepted: [], rejected: {} };
 const olderArg = process.argv.indexOf('--if-older');
-if (olderArg > 0 && prev.generated && (Date.now() - Date.parse(prev.generated)) / 864e5 < Number(process.argv[olderArg + 1])) {
+// A search that was cut short is tried again the next day rather than the next week.
+if (olderArg > 0 && prev.generated && (Date.now() - Date.parse(prev.generated)) / 864e5 < (prev.incomplete ? 1 : Number(process.argv[olderArg + 1]))) {
   console.log(`discover: last run ${prev.generated}, skipping`);
   process.exit(0);
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+
+// GitHub can ask for a very long wait, and the refresh run has a time limit: give up on that kind of
+// search instead of sitting it out. What earlier runs accepted stays.
+const SEARCH_UNTIL = Date.now() + 14 * 60e3, DETAILS_UNTIL = Date.now() + 20 * 60e3;
+const limited = new Set();
+let incomplete = false;
 async function gh(url, tries = 3) {
-  for (let i = 0; i < tries; i++) {
-    const r = await fetch(url, { headers: H });
+  const kind = new URL(url).pathname;
+  for (let i = 0; i < tries && !limited.has(kind) && Date.now() < SEARCH_UNTIL; i++) {
+    const r = await fetch(url, { headers: H, signal: AbortSignal.timeout(30000) });
     if (r.ok) return r.json();
-    if (r.status === 403 || r.status === 429) { await sleep(Number(r.headers.get('retry-after') ?? 0) * 1000 || 65000); continue; }
+    if (r.status === 403 || r.status === 429) {
+      const wait = Number(r.headers.get('retry-after') ?? 0) || 65;
+      console.warn(`${kind}: ${r.status}, GitHub asks for a ${wait}s wait`);
+      if (wait > 120) limited.add(kind);
+      else await sleep(wait * 1000);
+      continue;
+    }
     if (r.status === 422) return null;
     throw new Error(`${r.status} ${url}`);
   }
+  incomplete = true;
   return null;
 }
 
@@ -89,10 +104,11 @@ const FIELDS = `nameWithOwner url description homepageUrl stargazerCount forkCou
   releases(first: 1, orderBy: { field: CREATED_AT, direction: DESC }) { totalCount nodes { releaseAssets(first: 20) { nodes { name downloadCount } } } }`;
 const info = new Map();
 for (let i = 0; i < todo.length; i += 50) {
+  if (Date.now() > DETAILS_UNTIL) { incomplete = true; break; }
   const chunk = todo.slice(i, i + 50);
   const q = `query { ${chunk.map((f, j) => { const [o, n] = f.full.split('/'); return `r${j}: repository(owner: ${JSON.stringify(o)}, name: ${JSON.stringify(n)}) { ${FIELDS} }`; }).join('\n')} }`;
   try {
-    const r = await fetch('https://api.github.com/graphql', { method: 'POST', headers: H, body: JSON.stringify({ query: q }) });
+    const r = await fetch('https://api.github.com/graphql', { method: 'POST', headers: H, body: JSON.stringify({ query: q }), signal: AbortSignal.timeout(60000) });
     const j = await r.json();
     chunk.forEach((f, j2) => { const d = j.data?.[`r${j2}`]; if (d) info.set(f.full.toLowerCase(), d); });
   } catch (e) { console.warn('graphql:', e.message); }
@@ -150,8 +166,9 @@ for (const f of todo) {
 }
 for (const a of kept.values()) accepted.push(a);
 accepted.sort((a, b) => b.stars - a.stars);
-writeFileSync(OUT, JSON.stringify({ generated: new Date().toISOString(), accepted, rejected: Object.fromEntries(Object.entries(rejected).sort()) }, null, 1) + '\n');
+writeFileSync(OUT, JSON.stringify({ generated: new Date().toISOString(), ...(incomplete && { incomplete }), accepted, rejected: Object.fromEntries(Object.entries(rejected).sort()) }, null, 1) + '\n');
 const reasons = {};
 for (const f of todo) { const r = rejected[f.full.toLowerCase()]; if (r) for (const w of r.why.split('; ')) { const key = w.replace(/^\d+ /, 'N ').replace(/fork of .*/, 'empty fork'); reasons[key] = (reasons[key] ?? 0) + 1; } }
 console.log(`discover: ${found.size} repos found, ${todo.length} checked, ${accepted.length} accepted`);
 console.log('rejected because:', JSON.stringify(reasons));
+if (incomplete) console.log('discover: the search was cut short; it runs again tomorrow');
