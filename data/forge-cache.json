@@ -228,7 +228,7 @@
     "Linux": 117
    }
   },
-  "downloads": 15890
+  "downloads": 15971
  },
  "codeberg.org/heathercat123/paws-decomp": {
   "homepage": null,
@@ -578,7 +578,7 @@
     "Windows": 68
    }
   },
-  "downloads": 7175
+  "downloads": 7183
  },
  "git.deuxfleurs.fr/deuxfleurs/garage": {
   "homepage": "https://garagehq.deuxfleurs.fr/",
@@ -1007,7 +1007,7 @@
     "Windows": 318
    }
   },
-  "downloads": 225
+  "downloads": 305
  },
  "git.onerag90.de/recomps/fe3h-recomp": {
   "homepage": null,
@@ -1085,7 +1085,7 @@
     "Windows": 85
    }
   },
-  "downloads": 6791
+  "downloads": 6793
  },
  "git.ryujinx.app/projects/libhac": {
   "homepage": null,
@@ -1299,7 +1299,7 @@
     "Windows": 36
    }
   },
-  "downloads": 1400890
+  "downloads": 1401626
  },
  "git.triforceproject.com/triforce/downloads": {
   "homepage": "https://triforceproject.com",
@@ -2226,7 +2226,7 @@
   "lastCommit": "2026-12-28T20:02:48Z",
   "stars": 6249,
   "repoState": "ok",
-  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/278964/project_avatar.png?v=1798489184",
+  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/278964/project_avatar.png?v=1798491292",
   "readmeShot": null,
   "readmeLogo": null,
   "readmeMenu": null,
@@ -2402,10 +2402,10 @@
  },
  "gitlab.com/glitchtip/glitchtip-backend": {
   "archived": false,
-  "lastCommit": "2026-12-28T18:57:00Z",
+  "lastCommit": "2026-12-28T20:37:51Z",
   "stars": 375,
   "repoState": "ok",
-  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/15450933/emailBackend_G.png?v=1798485863",
+  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/15450933/emailBackend_G.png?v=1798490271",
   "readmeShot": null,
   "readmeLogo": null,
   "readmeMenu": null,
@@ -4782,7 +4782,7 @@
   "lastCommit": "2026-12-28T20:15:49Z",
   "stars": 317,
   "repoState": "ok",
-  "avatar": "https://gitlab.gnome.org/uploads/-/system/project/avatar/1848/gimp-logo.png?v=1798488949",
+  "avatar": "https://gitlab.gnome.org/uploads/-/system/project/avatar/1848/gimp-logo.png?v=1798491250",
   "readmeShot": null,
   "readmeLogo": null,
   "readmeMenu": null,
