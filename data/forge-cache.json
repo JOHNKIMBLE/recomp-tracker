@@ -54,7 +54,7 @@
  "codeberg.org/forgejo/forgejo": {
   "homepage": "https://forgejo.org",
   "archived": false,
-  "lastCommit": "2026-12-28T19:29:33+01:00",
+  "lastCommit": "2026-12-28T22:10:09+01:00",
   "stars": 5988,
   "repoState": "ok",
   "avatar": "https://codeberg.org/avatars/dae8ab126a96f6fbd6942cf08ab92382",
@@ -228,7 +228,7 @@
     "Linux": 117
    }
   },
-  "downloads": 15971
+  "downloads": 16010
  },
  "codeberg.org/heathercat123/paws-decomp": {
   "homepage": null,
@@ -578,7 +578,7 @@
     "Windows": 68
    }
   },
-  "downloads": 7183
+  "downloads": 7185
  },
  "git.deuxfleurs.fr/deuxfleurs/garage": {
   "homepage": "https://garagehq.deuxfleurs.fr/",
@@ -1007,7 +1007,7 @@
     "Windows": 318
    }
   },
-  "downloads": 305
+  "downloads": 339
  },
  "git.onerag90.de/recomps/fe3h-recomp": {
   "homepage": null,
@@ -1299,7 +1299,7 @@
     "Windows": 36
    }
   },
-  "downloads": 1401626
+  "downloads": 1401967
  },
  "git.triforceproject.com/triforce/downloads": {
   "homepage": "https://triforceproject.com",
@@ -2223,10 +2223,10 @@
  },
  "gitlab.com/gitlab-org/gitlab": {
   "archived": false,
-  "lastCommit": "2026-12-28T20:02:48Z",
+  "lastCommit": "2026-12-28T21:05:55Z",
   "stars": 6249,
   "repoState": "ok",
-  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/278964/project_avatar.png?v=1798491292",
+  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/278964/project_avatar.png?v=1798492706",
   "readmeShot": null,
   "readmeLogo": null,
   "readmeMenu": null,
