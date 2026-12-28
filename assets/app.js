@@ -414,6 +414,9 @@ function render() {
 }
 
 /* ---------------- URL state ---------------- */
+// The sort picked in the dropdown is remembered, like the layout. A link or "See all" can show another
+// order without changing it, so the address only leaves the sort out when it matches the saved one.
+const savedSort = () => { const s = localStorage.getItem('sort'); return SORTS[s] ? s : 'stars'; };
 function readUrl() {
   const p = new URLSearchParams(location.hash.slice(1));
   $('#q').value = p.get('q') ?? '';
@@ -424,7 +427,7 @@ function readUrl() {
   $('#f-method').value = p.get('method') ?? '';
   $('#f-stage').value = p.get('stage') ?? '';
   $('#f-age').value = p.get('age') ?? '';
-  $('#sort').value = SORTS[p.get('sort')] ? p.get('sort') : 'stars';
+  $('#sort').value = SORTS[p.get('sort')] ? p.get('sort') : savedSort();
   $('#f-live').checked = p.get('all') !== '1';
   $('#f-old').checked = p.get('old') === '1';
   $('#f-noos').checked = p.get('noos') === '1';
@@ -441,7 +444,7 @@ function writeUrl() {
   set('method', $('#f-method').value);
   set('stage', $('#f-stage').value);
   set('age', $('#f-age').value);
-  if ($('#sort').value !== 'stars') p.set('sort', $('#sort').value);
+  if ($('#sort').value !== savedSort()) p.set('sort', $('#sort').value);
   if (!$('#f-live').checked) p.set('all', '1');
   if ($('#f-old').checked) p.set('old', '1');
   if ($('#f-noos').checked) p.set('noos', '1');
@@ -465,6 +468,7 @@ async function main() {
 
   let t;
   $('#q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 140); });
+  $('#sort').addEventListener('change', () => localStorage.setItem('sort', $('#sort').value)); // before render, which reads it
   for (const id of ['#f-method', '#f-stage', '#f-age', '#f-live', '#f-old', '#f-noos', '#f-group', '#sort']) $(id).addEventListener('change', render);
   $('#osbar').addEventListener('click', (e) => {
     const b = e.target.closest('button');
@@ -494,7 +498,7 @@ async function main() {
     if (q.has('maker')) state.maker = q.get('maker');
     if (q.has('stage')) $('#f-stage').value = q.get('stage');
     if (q.has('age')) $('#f-age').value = q.get('age');
-    $('#sort').value = q.get('sort') ?? 'stars';
+    $('#sort').value = q.get('sort') ?? savedSort();
     render(); scrollTo({ top: 0 });
   });
   // "/" jumps to search from anywhere
