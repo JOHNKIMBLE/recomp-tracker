@@ -247,5 +247,46 @@
     "stage": "Unconfirmed",
     "platforms": [],
     "note": "Decompilation of the GameCube version of Phantasy Star Online."
+  },
+  {
+    "id": "portwatch-vi",
+    "game": "GTA VI port tracker",
+    "console": "Multi",
+    "project": "PortWatch VI",
+    "url": "https://github.com/4lwayz/portwatch-vi",
+    "homepage": "https://portwatch-vi.xyz/",
+    "method": "Tracker",
+    "stage": "Working",
+    "kind": "tool",
+    "platforms": [
+      "Web"
+    ],
+    "note": "Tracks and scores the community efforts to run GTA VI on PC, updated several times a day. Keeps a list of fake downloads to avoid."
+  },
+  {
+    "id": "sm64ex",
+    "game": "Super Mario 64",
+    "console": "N64",
+    "project": "sm64ex",
+    "url": "https://github.com/sm64pc/sm64ex",
+    "method": "Decomp port",
+    "stage": "Working",
+    "platforms": [
+      "Windows",
+      "Linux"
+    ],
+    "note": "The long-standing native PC port of Super Mario 64, built from the decompilation with your own ROM."
+  },
+  {
+    "id": "ps1-recomp",
+    "game": "ps1-recomp",
+    "console": "PS1",
+    "project": "ps1-recomp",
+    "url": "https://github.com/PS1Recomp/ps1-recomp",
+    "method": "Recompiler",
+    "stage": "Early",
+    "kind": "tool",
+    "platforms": [],
+    "note": "Static recompiler for PlayStation games."
   }
 ]

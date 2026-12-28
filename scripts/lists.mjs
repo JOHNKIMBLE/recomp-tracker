@@ -7,6 +7,7 @@
 //   awesome-oss-alternatives         RunaCapital (MIT)    open-source alternatives to commercial software
 //   Adobe-Alternatives               KenneyNL             replacements per Adobe app
 //   awesome-open-source-alternatives diegoleme (MIT)      replacements per product
+//   ViceLauncher board, PortWatch VI                      GTA VI port boards (JSON)
 
 export const LISTS = {
   agd: 'CharlotteCross1998/awesome-game-decompilations',
@@ -110,23 +111,47 @@ export function parseRea(md, consoleOf) {
 // ---------- awesome-gta6-reverse-engineering ----------
 export function parseGta6(md) {
   const rows = [];
-  let section = null;
+  let major = null, section = null; // a "###" group belongs to the "##" above it: forks sit under the translation layers
   for (const line of md.split(/\r?\n/)) {
-    const h = line.match(/^##+\s+(.+)$/);
-    if (h) { section = clean(h[1]); continue; }
+    const h = line.match(/^(##+)\s+(.+)$/);
+    if (h) { section = clean(h[2]); if (h[1].length === 2) major = section; continue; }
     if (!section || !line.startsWith('|')) continue;
     const l = line.match(/\*\*\[([^\]]+)\]\((https:\/\/github\.com\/[^)\s]+)\)\*\*/);
     if (!l) continue;
     const cells = line.split('|').slice(1, -1).map((c) => clean(c.replace(/<[^>]+>/g, '')));
     const desc = cells.slice(1).find((c) => c.length > 20 && !/^\d/.test(c)) ?? '';
-    const isPort = /translation|recompil|port/i.test(section);
+    const mac = /^macos/i.test(major), isPort = mac || /translation|recompil|port/i.test(major ?? section);
     rows.push({
       id: idFor('gta6', l[2], l[1]), game: isPort ? 'Grand Theft Auto VI' : clean(l[1]), project: clean(l[1]), url: l[2],
       console: isPort ? 'Xbox Series' : 'Multi', method: isPort ? 'Compatibility layer' : section.replace(/\s*&.*$/, ''),
-      stage: 'Unconfirmed', platforms: [], note: desc, kind: isPort ? 'port' : 'tool', minStars: 25,
+      stage: 'Unconfirmed', platforms: mac ? ['macOS'] : [], note: desc, kind: isPort ? 'port' : 'tool', minStars: 25, requireSource: isPort,
     });
   }
   return rows;
+}
+
+// ---------- GTA VI port boards ----------
+// Two hand-kept boards that move faster than the list above. GitHub repos only (their other hosts are
+// mostly where taken-down copies went), and like every GTA VI entry: 25+ stars and real source code.
+const onGithub = (repo) => { const r = String(repo ?? '').replace(/^https:\/\/github\.com\//i, ''); return /^[A-Za-z0-9-]+\/[\w.-]+$/.test(r) ? `https://github.com/${r.replace(/\.git$/, '')}` : null; };
+const gtaRow = (prefix, url, name, more) => ({
+  id: idFor(prefix, url, name), game: 'Grand Theft Auto VI', project: clean(name), url, console: 'Xbox Series',
+  method: 'Compatibility layer', stage: 'Unconfirmed', platforms: [], note: '', kind: 'port', minStars: 25, requireSource: true, ...more,
+});
+// ViceLauncher's board/ports.json: the ports its launcher can install.
+export function parseViceBoard(list) {
+  return (Array.isArray(list) ? list : []).filter((e) => e?.verified && e.name && onGithub(e.repo))
+    .map((e) => gtaRow('vice', onGithub(e.repo), e.name, { platforms: ['Windows'] }));
+}
+// PortWatch VI's tracker.json "efforts". General Xbox Series runtimes aren't GTA VI ports, so they're filed apart.
+export function parsePortwatch(data) {
+  return (data?.efforts ?? []).filter((e) => e?.name && onGithub(e.repo)).map((e) => {
+    const gta = /^GTA VI/i.test(e.target ?? '');
+    return gtaRow('portwatch', onGithub(e.repo), e.name, {
+      note: clean(e.summary).slice(0, 300),
+      ...(!gta && { game: clean(e.name), kind: /emulator/i.test(e.approach ?? '') ? 'emulator' : 'tool' }),
+    });
+  });
 }
 
 // ---------- RunaCapital awesome-oss-alternatives ----------

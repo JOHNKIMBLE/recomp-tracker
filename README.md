@@ -66,6 +66,8 @@ Read on every refresh and merged by repo, after the main catalogs:
 | [awesome-game-decompilations](https://github.com/CharlotteCross1998/awesome-game-decompilations) | Ports & recomps | the repo has a release |
 | [awesome-reverse-engineer-anything](https://github.com/maluramichael/awesome-reverse-engineer-anything) (CC BY 4.0) | all tabs | always |
 | [awesome-gta6-reverse-engineering](https://github.com/Ahmet-Dedeler/awesome-gta6-reverse-engineering) | GTA VI ports + tools | 25+ stars |
+| [ViceLauncher port board](https://github.com/LuckyHead11/ViceLauncher/tree/main/board) | GTA VI ports | GitHub only, 25+ stars, real source code |
+| [PortWatch VI](https://portwatch-vi.xyz/) | GTA VI ports and general Xbox Series runtimes | GitHub only, 25+ stars, real source code |
 | [awesome-oss-alternatives](https://github.com/RunaCapital/awesome-oss-alternatives) (MIT) | Software & rebuilds | always |
 | [Adobe-Alternatives](https://github.com/KenneyNL/Adobe-Alternatives) | Software & rebuilds | always |
 | [awesome-open-source-alternatives](https://github.com/diegoleme/awesome-open-source-alternatives) (MIT) | Software & rebuilds | always |

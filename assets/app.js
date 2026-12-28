@@ -599,7 +599,7 @@ async function loadDetail(p) {
   return p;
 }
 
-const SOURCE_NAMES = { discover: 'RecompShelf discovery (toolchain / topic search)', forge: 'RecompShelf discovery (GitLab, Codeberg and self-hosted servers)', seed: 'recompiled-games-list', adg: 'awesome-decomp-games', recompendium: 'Recompendium', recomplauncher: 'RecompLauncher’s catalog', extra: 'RecompShelf', agd: 'awesome-game-decompilations', rea: 'awesome-reverse-engineer-anything', gta6: 'awesome-gta6-reverse-engineering', runa: 'awesome-oss-alternatives', adobe: 'Adobe-Alternatives', oss: 'awesome-open-source-alternatives' };
+const SOURCE_NAMES = { viceboard: 'ViceLauncher port board', portwatch: 'PortWatch VI', discover: 'RecompShelf discovery (toolchain / topic search)', forge: 'RecompShelf discovery (GitLab, Codeberg and self-hosted servers)', seed: 'recompiled-games-list', adg: 'awesome-decomp-games', recompendium: 'Recompendium', recomplauncher: 'RecompLauncher’s catalog', extra: 'RecompShelf', agd: 'awesome-game-decompilations', rea: 'awesome-reverse-engineer-anything', gta6: 'awesome-gta6-reverse-engineering', runa: 'awesome-oss-alternatives', adobe: 'Adobe-Alternatives', oss: 'awesome-open-source-alternatives' };
 
 // Other projects for the same game: Ship of Harkinian, Longshot and Triforce for Ocarina of Time, etc.
 // Which copy of the game a project is built from: "N64", "Switch 2", "3DS"... Switch 2 editions are

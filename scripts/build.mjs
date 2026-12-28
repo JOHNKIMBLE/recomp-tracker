@@ -16,7 +16,7 @@
 // SEED_FILE / ADG_FILE = local copies of the two lists instead of downloading them.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { LISTS, parseAgd, parseRea, parseGta6, parseRuna, parseAdobe, parseDiego } from './lists.mjs';
+import { LISTS, parseAgd, parseRea, parseGta6, parseRuna, parseAdobe, parseDiego, parseViceBoard, parsePortwatch } from './lists.mjs';
 import { stamp } from './stamp.mjs';
 import { gameKey, splitCombo, rankGames, writePages } from './games.mjs';
 import { SLIM, writeIndex } from './output.mjs';
@@ -203,11 +203,22 @@ async function readme(repo) {
     return r.ok ? await r.text() : '';
   } catch { return ''; }
 }
+async function json(url, headers = {}) {
+  try {
+    const r = await fetch(url, { headers: { ...UA, ...headers }, signal: AbortSignal.timeout(20000) });
+    return r.ok ? await r.json() : null;
+  } catch { return null; }
+}
+const viceBoard = parseViceBoard(await json('https://api.github.com/repos/LuckyHead11/ViceLauncher/contents/board/ports.json', { accept: 'application/vnd.github.raw', ...(TOKEN ? { authorization: `bearer ${TOKEN}` } : {}) }));
+const portwatch = parsePortwatch(await json('https://portwatch-vi.xyz/data/tracker.json')); // the repo's copy lags the site
+console.log(`GTA VI boards: ViceLauncher ${viceBoard.length}, PortWatch ${portwatch.length}`);
 const md = Object.fromEntries(await Promise.all(Object.entries(LISTS).map(async ([k, repo]) => [k, await readme(repo)])));
 const listRows = [
   ...parseAgd(md.agd).map((r) => ({ ...r, source: 'agd' })),
   ...parseRea(md.rea, consoleOf).map((r) => ({ ...r, source: 'rea' })),
   ...parseGta6(md.gta6).map((r) => ({ ...r, source: 'gta6' })),
+  ...viceBoard.map((r) => ({ ...r, source: 'viceboard' })),
+  ...portwatch.map((r) => ({ ...r, source: 'portwatch' })),
   ...parseRuna(md.runa).map((r) => ({ ...r, source: 'runa' })),
   ...parseAdobe(md.adobe).map((r) => ({ ...r, source: 'adobe' })),
   ...parseDiego(md.diego).map((r) => ({ ...r, source: 'oss' })),
@@ -279,7 +290,7 @@ for (const r of listRows) {
 for (const r of extras) {
   const hit = byRepo.get(repoKey(r.url));
   const id = hit && hit !== r.id ? hit : r.id;
-  byId.set(id, { ...byId.get(id), requireRelease: false, minStars: 0, ...r, id, source: 'extra' });
+  byId.set(id, { ...byId.get(id), requireRelease: false, minStars: 0, requireSource: false, ...r, id, source: 'extra' });
 }
 // Lists of ports also carry whole emulators. When a project is only named after itself and opens by
 // calling itself an emulator, it belongs under Emulators.
@@ -674,7 +685,11 @@ console.log(`\n${lateReadmes} READMEs found under another name; partial answers 
 // The project's own website: its og:image and favicon.
 // Lists of everything (disassemblies, throwaway GTA VI repos): keep only what shipped / has a following.
 {
-  const keep = rows.map((r, i) => !(r.requireRelease && !info[i]?.version) && !(r.minStars && (info[i]?.stars ?? 0) < r.minStars));
+  // Something already listed that has since been taken down or deleted stays, so the page can say what happened.
+  const listed = new Set(existsSync('data/projects.json') ? readJson('data/projects.json').projects.map((p) => p.id) : []);
+  const keep = rows.map((r, i) => (listed.has(r.id) && ['missing', 'blocked'].includes(info[i]?.repoState))
+    || (!(r.requireRelease && !info[i]?.version) && !(r.minStars && (info[i]?.stars ?? 0) < r.minStars)
+      && !(r.requireSource && info[i]?.repoState === 'ok' && !info[i]?.language))); // only binaries in the repo
   const dropped = keep.filter((k) => !k).length;
   for (const arr of [rows, info, targets]) { const kept = arr.filter((_, i) => keep[i]); arr.length = 0; arr.push(...kept); }
   console.log(`dropped ${dropped} list entries with no release / too few stars`);
@@ -914,6 +929,8 @@ out.forEach((p, i) => {
     if (p.stage === 'Unconfirmed') {
       const g = guessStage({ ...p, assets: info[i]?.assets, homepage: p.homepage && !/github\.com|decomp\.dev/.test(p.homepage) ? p.homepage : null, description: p._desc || p.note, readme: p._readme, ageDays: ageDays(p.created) });
       if (g) [p.stage, p.stageGuess] = g;
+      // a release that looks finished says little here: these all run a leaked build and none plays it through cleanly yet
+      if (p.stage === 'Working' && p.stageGuess && p.game === 'Grand Theft Auto VI') [p.stage, p.stageGuess] = ['Beta', 'every GTA VI port is still experimental'];
     }
   }
   const files = info[i]?.files, released = p.version || p.kind !== 'port';
@@ -1078,6 +1095,17 @@ for (const p of out) { if (!p.note && p.note2) p.note = p.note2; delete p.note2;
 const SHARDS = 32;
 const shardOf = (id) => { let h = 5381; for (const ch of id) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0; return h % SHARDS; };
 const empty = (v) => v == null || v === false || v === '' || (Array.isArray(v) && !v.length) || (v?.constructor === Object && !Object.keys(v).length);
+// No links to the hosts that mostly carry copies of taken-down projects, wherever a README or release note has one.
+{
+  const AWAY = String.raw`https?:\/\/[^\s)<>"'\]]*?(?:gtahub\.st|larpcity\.xyz)[^\s)<>"'\]]*`;
+  const named = new RegExp(String.raw`\[([^\]]*)\]\(${AWAY}\)`, 'gi'), bare = new RegExp(AWAY, 'gi');
+  const away = (u) => new RegExp(AWAY, 'i').test(u ?? '');
+  for (const p of out) {
+    if (p._notes) p._notes = p._notes.replace(named, '$1').replace(bare, '(link removed)');
+    for (const k of ['homepage', 'docs', 'video']) if (away(p[k])) p[k] = null;
+    for (const k of ['mods', 'community']) if (p[k]?.some((l) => away(l.url))) p[k] = p[k].filter((l) => !away(l.url));
+  }
+}
 const ranked = rankGames(out);
 const detail = Array.from({ length: SHARDS }, () => ({}));
 for (const p of out) {
