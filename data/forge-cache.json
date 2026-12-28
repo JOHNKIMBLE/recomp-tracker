@@ -54,7 +54,7 @@
  "codeberg.org/forgejo/forgejo": {
   "homepage": "https://forgejo.org",
   "archived": false,
-  "lastCommit": "2026-12-28T22:10:09+01:00",
+  "lastCommit": "2026-12-28T23:10:41+01:00",
   "stars": 5988,
   "repoState": "ok",
   "avatar": "https://codeberg.org/avatars/dae8ab126a96f6fbd6942cf08ab92382",
@@ -159,7 +159,7 @@
   ],
   "releases": 133,
   "issues": "https://codeberg.org/forgejo/forgejo/issues",
-  "openIssues": 1731,
+  "openIssues": 1732,
   "firstRelease": null,
   "forkOf": null,
   "version": "v17.0.5",
@@ -228,7 +228,7 @@
     "Linux": 117
    }
   },
-  "downloads": 16010
+  "downloads": 16173
  },
  "codeberg.org/heathercat123/paws-decomp": {
   "homepage": null,
@@ -578,7 +578,7 @@
     "Windows": 68
    }
   },
-  "downloads": 7185
+  "downloads": 7199
  },
  "git.deuxfleurs.fr/deuxfleurs/garage": {
   "homepage": "https://garagehq.deuxfleurs.fr/",
@@ -636,7 +636,7 @@
   ],
   "releases": 46,
   "issues": "https://git.deuxfleurs.fr/Deuxfleurs/garage/issues",
-  "openIssues": 181,
+  "openIssues": 182,
   "firstRelease": "2021-05-28T13:38:19Z",
   "forkOf": null,
   "version": "v3.0.0-beta1",
@@ -830,7 +830,7 @@
  "git.magicbean.dev/magicbeandev/longshot": {
   "homepage": "https://longshot.magicbean.dev/",
   "archived": false,
-  "lastCommit": "2026-12-28T19:08:34Z",
+  "lastCommit": "2026-12-28T22:26:48Z",
   "stars": 204,
   "repoState": "ok",
   "avatar": "https://git.magicbean.dev/avatars/fc75bfe7062e8c8aa300195161d8f3927eded3e731dad4511be8675c78ff7dbe",
@@ -908,7 +908,7 @@
   ],
   "releases": 49,
   "issues": "https://git.magicbean.dev/MagicBeanDev/Longshot/issues",
-  "openIssues": 309,
+  "openIssues": 310,
   "firstRelease": "2026-11-13T06:55:30Z",
   "forkOf": null,
   "version": "nightly-2057-d5095368",
@@ -1007,7 +1007,7 @@
     "Windows": 318
    }
   },
-  "downloads": 339
+  "downloads": 511
  },
  "git.onerag90.de/recomps/fe3h-recomp": {
   "homepage": null,
@@ -1085,7 +1085,7 @@
     "Windows": 85
    }
   },
-  "downloads": 6793
+  "downloads": 6812
  },
  "git.ryujinx.app/projects/libhac": {
   "homepage": null,
@@ -1299,7 +1299,7 @@
     "Windows": 36
    }
   },
-  "downloads": 1401967
+  "downloads": 1403765
  },
  "git.triforceproject.com/triforce/downloads": {
   "homepage": "https://triforceproject.com",
@@ -1853,10 +1853,10 @@
  },
  "gitlab.com/engage-pc-recomp/engage-pc-recomp": {
   "archived": false,
-  "lastCommit": "2026-12-28T10:15:57Z",
+  "lastCommit": "2026-12-28T21:39:28Z",
   "stars": 34,
   "repoState": "ok",
-  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/88458502/download__1_.png?v=1798452957",
+  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/88458502/download__1_.png?v=1798493968",
   "readmeShot": null,
   "readmeLogo": null,
   "readmeMenu": "https://gitlab.com/engage-pc-recomp/engage-pc-recomp/-/raw/main/docs/screenshots/launcher.png",
@@ -2223,10 +2223,10 @@
  },
  "gitlab.com/gitlab-org/gitlab": {
   "archived": false,
-  "lastCommit": "2026-12-28T21:05:55Z",
+  "lastCommit": "2026-12-28T22:06:28Z",
   "stars": 6249,
   "repoState": "ok",
-  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/278964/project_avatar.png?v=1798492706",
+  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/278964/project_avatar.png?v=1798497059",
   "readmeShot": null,
   "readmeLogo": null,
   "readmeMenu": null,
@@ -2393,7 +2393,7 @@
   ],
   "releases": 0,
   "issues": "https://gitlab.com/gitlab-org/gitlab/-/issues",
-  "openIssues": 49296,
+  "openIssues": 49294,
   "firstRelease": null,
   "version": "v19.7.0-ee",
   "released": "2026-12-16T05:25:13.000+00:00",
@@ -4207,7 +4207,7 @@
  },
  "gitlab.com/shagg88/athelas": {
   "archived": false,
-  "lastCommit": "2026-12-28T18:54:23Z",
+  "lastCommit": "2026-12-28T22:35:40Z",
   "stars": 1,
   "repoState": "ok",
   "avatar": null,
@@ -4779,10 +4779,10 @@
  },
  "gitlab.gnome.org/gnome/gimp": {
   "archived": false,
-  "lastCommit": "2026-12-28T20:15:49Z",
+  "lastCommit": "2026-12-28T21:38:23Z",
   "stars": 317,
   "repoState": "ok",
-  "avatar": "https://gitlab.gnome.org/uploads/-/system/project/avatar/1848/gimp-logo.png?v=1798491250",
+  "avatar": "https://gitlab.gnome.org/uploads/-/system/project/avatar/1848/gimp-logo.png?v=1798494317",
   "readmeShot": null,
   "readmeLogo": null,
   "readmeMenu": null,
@@ -4875,7 +4875,7 @@
   ],
   "releases": 32,
   "issues": "https://gitlab.gnome.org/GNOME/gimp/-/issues",
-  "openIssues": 1338,
+  "openIssues": 1339,
   "firstRelease": "2021-07-07T16:01:11Z",
   "version": "GIMP_3_2_8",
   "released": "2026-11-03T21:33:01Z",
@@ -5003,10 +5003,10 @@
  },
  "invent.kde.org/multimedia/kdenlive": {
   "archived": false,
-  "lastCommit": "2026-12-28T18:46:36Z",
-  "stars": 62,
+  "lastCommit": "2026-12-28T21:36:57Z",
+  "stars": 63,
   "repoState": "ok",
-  "avatar": "https://invent.kde.org/uploads/-/system/project/avatar/19/256-apps-kdenlive.png?v=1798483596",
+  "avatar": "https://invent.kde.org/uploads/-/system/project/avatar/19/256-apps-kdenlive.png?v=1798493817",
   "readmeShot": null,
   "readmeLogo": "https://invent.kde.org/multimedia/kdenlive/-/raw/master/data/pics/kdenlive-logo.png",
   "readmeMenu": null,
