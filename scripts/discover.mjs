@@ -33,7 +33,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const SEARCH_UNTIL = Date.now() + 14 * 60e3, DETAILS_UNTIL = Date.now() + 20 * 60e3;
 const limited = new Set();
 let incomplete = false;
-async function gh(url, tries = 3) {
+async function gh(url, tries = 6) {
   const kind = new URL(url).pathname;
   for (let i = 0; i < tries && !limited.has(kind) && Date.now() < SEARCH_UNTIL; i++) {
     const r = await fetch(url, { headers: H, signal: AbortSignal.timeout(30000) });
@@ -42,7 +42,7 @@ async function gh(url, tries = 3) {
       const wait = Number(r.headers.get('retry-after') ?? 0) || 65;
       console.warn(`${kind}: ${r.status}, GitHub asks for a ${wait}s wait`);
       if (wait > 120) limited.add(kind);
-      else await sleep(wait * 1000);
+      else await sleep(Math.max(wait, 15) * 1000); // it often says 1s, then refuses again
       continue;
     }
     if (r.status === 422) return null;
@@ -72,7 +72,7 @@ for (const [via, q] of CODE_QUERIES) {
     const j = await gh(`https://api.github.com/search/code?q=${encodeURIComponent(q)}&per_page=100&page=${page}`).catch((e) => { console.warn('code search:', e.message); return null; });
     if (!j?.items?.length) break;
     for (const it of j.items) { add(it.repository.full_name, via); n++; }
-    await sleep(6500); // code search allows 10 requests a minute
+    await sleep(10000); // code search allows 10 requests a minute, fewer in practice for the Action's token
     if (j.items.length < 100) break;
   }
   console.log(`code  ${q}: ${n}`);
