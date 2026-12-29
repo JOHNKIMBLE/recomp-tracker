@@ -77,7 +77,7 @@ for (const [via, q] of CODE_QUERIES) {
   }
   console.log(`code  ${q}: ${n}`);
 }
-const TOPICS = ['static-recompilation', 'recompilation', 'n64recomp', 'xenonrecomp', 'rexglue', 'ps2recomp', 'decompilation', 'recomp'];
+const TOPICS = ['static-recompilation', 'recompilation', 'n64recomp', 'xenonrecomp', 'rexglue', 'ps2recomp', 'decompilation', 'recomp', 'source-port', 'reimplementation', 'native-port'];
 for (const t of TOPICS) {
   let n = 0;
   for (let page = 1; page <= 10; page++) {

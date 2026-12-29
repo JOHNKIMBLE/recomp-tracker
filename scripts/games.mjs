@@ -170,7 +170,7 @@ function shell({ title, desc, path, image, up, body }) {
 <main class="wrap">
 ${body}
 </main>
-<footer class="wrap foot"><p>You need your own legally obtained copy of each game; nothing here hosts game data. Data refreshes every 6 hours. <a href="${up}">RecompShelf</a> by <a href="https://connoregan.com">connoregan.com</a>.</p></footer>
+<footer class="wrap foot"><p>You need your own legally obtained copy of each game; nothing here hosts game data. Data refreshes every few hours. <a href="${up}">RecompShelf</a> by <a href="https://connoregan.com">connoregan.com</a>.</p></footer>
 </body>
 </html>
 `;

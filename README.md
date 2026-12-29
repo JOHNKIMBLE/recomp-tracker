@@ -9,7 +9,7 @@ A static GitHub Pages site listing game recompilation, decompilation and native-
   - **Versions**: latest release (or newest tag) and its date, from the GitHub GraphQL API in batches of 40, and from the Gitea/Forgejo or GitLab API for projects hosted elsewhere (e.g. Triforce on `git.triforceproject.com`). The repo's own "website" field fills in the homepage link.
   - **Art**: each card's cover is the repo's custom social-preview image, else the website's `og:image`, else the first screenshot/GIF in the README (badges skipped; logos are shown on a backdrop). Icons are the website favicon or the repo owner's avatar. Still bare? Box art from the game's Wikipedia article (cached in `data/wiki-art.json`). With nothing at all, the card gets a generated cover in its console's color. Set `cover`, `coverFit` (`cover`/`logo`) or `icon` in extras/overrides to pick your own.
   - **Mods**: Thunderstore communities and GameBanana game pages whose name matches the project are linked automatically; add your own with `"mods": [{"label": "...", "url": "..."}]`.
-- `.github/workflows/refresh.yml` runs the build every 6 hours and commits the JSON when something changed.
+- `.github/workflows/refresh.yml` runs the build and publishes the site to the `gh-pages` branch (see Publish).
 - `index.html` + `assets/` render it client-side: search, filters, sortable columns, shareable filter URLs.
 
 ## Adding a project
@@ -37,16 +37,31 @@ Add an entry to `data/extras.json`:
 
 ## Run locally
 
+The data is not on `main`. Fetch the published copy first, then preview, or rebuild it:
+
 ```sh
-GITHUB_TOKEN=$(gh auth token) node scripts/build.mjs
+bash scripts/publish.sh restore
+GITHUB_TOKEN=$(gh auth token) node scripts/build.mjs   # only to rebuild
 npx serve .        # or any static server; opening index.html from disk can't fetch the JSON
 ```
 
 ## Publish
 
-1. Push to a GitHub repo on `main`.
-2. Settings → Pages → Deploy from a branch → `main` / root.
-3. Settings → Actions → General → Workflow permissions → Read and write.
+The page's code and the hand-edited lists live on `main`. Everything the build writes (the data, the game pages,
+the caches) lives on `gh-pages`, which holds a single commit that each refresh replaces, so the repository doesn't
+grow. Never push `gh-pages` by hand with history; `bash scripts/publish.sh publish` does it.
+
+- **When it refreshes:** GitHub's schedule asks every hour, and the run stops right away unless the published data is
+  over 150 minutes old or `main` has changed since. GitHub starts scheduled jobs late and drops some, so expect one
+  about every 3 to 5 hours. A push to `main` that changes the page, scripts or lists also refreshes.
+- **Settings:** Pages → Deploy from a branch → `gh-pages` / root. Actions → General → Workflow permissions → Read and write.
+
+## When a source doesn't load
+
+Each list's last good rows are kept in `data/source-cache.json`. If one fails, or comes back under 60% of its usual
+size, those rows are used and the run shows a warning; after 14 days a smaller list is believed. A project website
+that doesn't load keeps its earlier picture and icon (`data/site-cache.json`), and one on another code host keeps its
+last details (`data/forge-cache.json`).
 
 ## More sources and licensing
 
@@ -71,6 +86,8 @@ Read on every refresh and merged by repo, after the main catalogs:
 | [awesome-oss-alternatives](https://github.com/RunaCapital/awesome-oss-alternatives) (MIT) | Software & rebuilds | always |
 | [Adobe-Alternatives](https://github.com/KenneyNL/Adobe-Alternatives) | Software & rebuilds | always |
 | [awesome-open-source-alternatives](https://github.com/diegoleme/awesome-open-source-alternatives) (MIT) | Software & rebuilds | always |
+| [awesome-game-remakes](https://github.com/radek-sprta/awesome-game-remakes) | Ports & recomps | a release, 25+ stars, real code, changed in the last 2 years |
+| [osgameclones](https://github.com/opengaming/osgameclones) (entries of type "remake") | Ports & recomps | the same bar |
 
 Matching decompilations also get a progress bar from [decomp.dev](https://decomp.dev) (cached in `data/decomp-progress.json`).
 
@@ -79,7 +96,7 @@ Matching decompilations also get a progress bar from [decomp.dev](https://decomp
 Once a week the refresh also searches GitHub for projects no list has yet:
 
 - repos whose build files pull in a recomp toolchain (N64ModernRuntime / N64Recomp, XenonRecomp, ReXGlue, PS2Recomp)
-- repos tagged `static-recompilation`, `recompilation`, `decompilation`, `n64recomp`, `xenonrecomp`, `rexglue`, `ps2recomp` or `recomp`
+- repos tagged `static-recompilation`, `recompilation`, `decompilation`, `n64recomp`, `xenonrecomp`, `rexglue`, `ps2recomp`, `recomp`, `source-port`, `reimplementation` or `native-port`
 
 A repo is added only if it passes every check: not archived or a template, pushed in the last 12 months, 10+ stars,
 15+ commits, a real code base, an owner account older than 60 days, not an empty fork, not a list, and nothing that looks

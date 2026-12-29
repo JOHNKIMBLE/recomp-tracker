@@ -1,2 +1,17 @@
 node_modules/
 .DS_Store
+# built by the refresh and published on the gh-pages branch (bash scripts/publish.sh restore)
+/data/projects.json
+/data/index.json
+/data/detail/
+/data/wiki-art.json
+/data/decomp-progress.json
+/data/discovered.json
+/data/forges.json
+/data/forge-links.json
+/data/forge-cache.json
+/data/last-known.json
+/data/source-cache.json
+/data/site-cache.json
+/game/
+/sitemap.xml

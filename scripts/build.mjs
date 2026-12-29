@@ -16,7 +16,7 @@
 // SEED_FILE / ADG_FILE = local copies of the two lists instead of downloading them.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { LISTS, parseAgd, parseRea, parseGta6, parseRuna, parseAdobe, parseDiego, parseViceBoard, parsePortwatch } from './lists.mjs';
+import { LISTS, parseAgd, parseRea, parseGta6, parseRuna, parseAdobe, parseDiego, parseViceBoard, parsePortwatch, parseClones, parseRemakes } from './lists.mjs';
 import { stamp } from './stamp.mjs';
 import { gameKey, splitCombo, rankGames, writePages } from './games.mjs';
 import { SLIM, writeIndex } from './output.mjs';
@@ -45,16 +45,36 @@ async function getJson(url, headers = {}) {
   return res.json();
 }
 
+// ---------- the last good copy of every source ----------
+// A source that doesn't load, or comes back mostly empty, would take all its projects off the site until the
+// next good run. Each one's rows are kept in data/source-cache.json and stand in when that happens.
+const SOURCE_CACHE = 'data/source-cache.json';
+const sourceCache = existsSync(SOURCE_CACHE) ? readJson(SOURCE_CACHE) : {};
+async function lastGood(name, load) {
+  const last = sourceCache[name];
+  let rows = null, why = '';
+  try { rows = await load(); } catch (e) { why = e.message; }
+  const n = rows?.length ?? 0;
+  // a much shorter list is treated as broken for two weeks, then believed
+  const short = !n || (last && n < last.rows.length * 0.6 && Date.now() - Date.parse(last.at) < 14 * 86400000);
+  if (!short) { sourceCache[name] = { at: new Date().toISOString(), rows: structuredClone(rows) }; return rows; }
+  if (!last) { console.log(`::warning::${name}: ${why || 'nothing came back'}, and there is no earlier copy`); return rows ?? []; }
+  console.log(`::warning::${name}: ${why || `only ${n} entries came back`}; using the copy from ${last.at.slice(0, 10)} (${last.rows.length} entries)`);
+  return structuredClone(last.rows);
+}
+
 // ---------- catalog ----------
-const seed = process.env.SEED_FILE ? readJson(process.env.SEED_FILE) : await getJson(SEED_URL);
-if (!Array.isArray(seed) || seed.length < 50) throw new Error('seed list looks wrong; refusing to overwrite');
+const seed = await lastGood('seed list', async () => {
+  const s = process.env.SEED_FILE ? readJson(process.env.SEED_FILE) : await getJson(SEED_URL);
+  if (!Array.isArray(s) || s.length < 50) throw new Error('looks wrong');
+  return s;
+});
+if (seed.length < 50) throw new Error('seed list looks wrong; refusing to overwrite');
 const extras = [...readJson('data/extras.json'), ...readJson('data/emulators.json'), ...readJson('data/tools.json')];
 const overrides = readJson('data/overrides.json');
 
 // awesome-decomp-games: bigger, auto-refreshed, CC0. We take every static recomp, and decomps /
 // source ports only once they've shipped a release (playable, not just a reverse-engineering effort).
-const adgBody = process.env.ADG_FILE ? readJson(process.env.ADG_FILE) : await getJson(ADG_RAW + 'data/games.json');
-if (!Array.isArray(adgBody?.games) || adgBody.games.length < 500) throw new Error('awesome-decomp-games list looks wrong; refusing to overwrite');
 const PLATFORM = { 'og xbox': 'Xbox', 'switch2': 'Switch', 'Switch 2': 'Switch', 'ami': 'Amiga', '': 'Other', 'Multi': 'Other', 'Game Boy Color': 'Game Boy' };
 const METHOD = { 'static-recomp': 'Static recompilation', decompilation: 'Decompilation', 'source-port': 'Source port', tool: 'Tool / launcher' };
 const STAGE_BY_PLAY = { 5: 'Working', 4: 'Beta', 3: 'Early', 2: 'Early', 1: 'Unconfirmed' };
@@ -78,9 +98,14 @@ function fromAdg(g) {
     kind: g.type === 'tool' ? 'tool' : 'port',
   };
 }
-const adg = adgBody.games
-  .filter((g) => g.url && !/godotengine\//i.test(g.url) && (g.type === 'static-recomp' || g.type === 'tool' || ((g.type === 'decompilation' || g.type === 'source-port') && g.release && !g.inactive)))
-  .map(fromAdg);
+const adg = await lastGood('awesome-decomp-games', async () => {
+  const body = process.env.ADG_FILE ? readJson(process.env.ADG_FILE) : await getJson(ADG_RAW + 'data/games.json');
+  if (!Array.isArray(body?.games) || body.games.length < 500) throw new Error('looks wrong');
+  return body.games
+    .filter((g) => g.url && !/godotengine\//i.test(g.url) && (g.type === 'static-recomp' || g.type === 'tool' || ((g.type === 'decompilation' || g.type === 'source-port') && g.release && !g.inactive)))
+    .map(fromAdg);
+});
+if (adg.length < 200) throw new Error('awesome-decomp-games list looks wrong; refusing to overwrite');
 
 // ---------- Recompendium (YAML files; sparse git clone of src/data) ----------
 // Console codes shared by Recompendium and RecompLauncher.
@@ -169,7 +194,11 @@ function loadRecompendium() {
     return [];
   }
 }
-const rcp = loadRecompendium();
+const rcp = await lastGood('Recompendium', loadRecompendium);
+{
+  const names = await lastGood('Recompendium game names', () => RCP_GAME_NAMES);
+  if (!RCP_GAME_NAMES.length) RCP_GAME_NAMES.push(...names);
+}
 
 // ---------- RecompLauncher's catalog: which repos it ships, nothing more ----------
 const RL_HOST = { github: 'github.com', gitlab: 'gitlab.com', codeberg: 'codeberg.org' };
@@ -194,7 +223,7 @@ async function loadRecompLauncher() {
     return [];
   }
 }
-const rl = await loadRecompLauncher();
+const rl = await lastGood('RecompLauncher', loadRecompLauncher);
 
 // ---------- the Markdown lists (see lists.mjs) ----------
 async function readme(repo) {
@@ -209,20 +238,32 @@ async function json(url, headers = {}) {
     return r.ok ? await r.json() : null;
   } catch { return null; }
 }
-const viceBoard = parseViceBoard(await json('https://api.github.com/repos/LuckyHead11/ViceLauncher/contents/board/ports.json', { accept: 'application/vnd.github.raw', ...(TOKEN ? { authorization: `bearer ${TOKEN}` } : {}) }));
-const portwatch = parsePortwatch(await json('https://portwatch-vi.xyz/data/tracker.json')); // the repo's copy lags the site
+const viceBoard = await lastGood('ViceLauncher board', async () => parseViceBoard(await json('https://api.github.com/repos/LuckyHead11/ViceLauncher/contents/board/ports.json', { accept: 'application/vnd.github.raw', ...(TOKEN ? { authorization: `bearer ${TOKEN}` } : {}) })));
+// the repo's copy lags the site
+const portwatch = await lastGood('PortWatch VI', async () => parsePortwatch(await json('https://portwatch-vi.xyz/data/tracker.json')));
+// osgameclones keeps one YAML file per letter.
+const clones = await lastGood('osgameclones', async () => {
+  const dir = join(mkdtempSync(join(tmpdir(), 'osgc-')), 'r');
+  execFileSync('git', ['clone', '-q', '--depth', '1', '--filter=blob:none', '--sparse', 'https://github.com/opengaming/osgameclones.git', dir], { stdio: 'ignore' });
+  execFileSync('git', ['-C', dir, 'sparse-checkout', 'set', 'games'], { stdio: 'ignore' });
+  return parseClones(readdirSync(join(dir, 'games')).filter((f) => f.endsWith('.yaml')).map((f) => readFileSync(join(dir, 'games', f), 'utf8')));
+});
 console.log(`GTA VI boards: ViceLauncher ${viceBoard.length}, PortWatch ${portwatch.length}`);
 const md = Object.fromEntries(await Promise.all(Object.entries(LISTS).map(async ([k, repo]) => [k, await readme(repo)])));
+const parsers = { agd: parseAgd, rea: (t) => parseRea(t, consoleOf), gta6: parseGta6, runa: parseRuna, adobe: parseAdobe, diego: parseDiego, remakes: (t) => parseRemakes(t, consoleOf) };
+const parsed = {};
+for (const [k, parse] of Object.entries(parsers)) parsed[k] = await lastGood(LISTS[k], () => (md[k] ? parse(md[k]) : []));
 const listRows = [
-  ...parseAgd(md.agd).map((r) => ({ ...r, source: 'agd' })),
-  ...parseRea(md.rea, consoleOf).map((r) => ({ ...r, source: 'rea' })),
-  ...parseGta6(md.gta6).map((r) => ({ ...r, source: 'gta6' })),
+  ...parsed.agd.map((r) => ({ ...r, source: 'agd' })),
+  ...parsed.rea.map((r) => ({ ...r, source: 'rea' })),
+  ...parsed.gta6.map((r) => ({ ...r, source: 'gta6' })),
   ...viceBoard.map((r) => ({ ...r, source: 'viceboard' })),
   ...portwatch.map((r) => ({ ...r, source: 'portwatch' })),
-  ...parseRuna(md.runa).map((r) => ({ ...r, source: 'runa' })),
-  ...parseAdobe(md.adobe).map((r) => ({ ...r, source: 'adobe' })),
-  ...parseDiego(md.diego).map((r) => ({ ...r, source: 'oss' })),
+  ...parsed.runa.map((r) => ({ ...r, source: 'runa' })),
+  ...parsed.adobe.map((r) => ({ ...r, source: 'adobe' })),
+  ...parsed.diego.map((r) => ({ ...r, source: 'oss' })),
 ];
+writeFileSync(SOURCE_CACHE, JSON.stringify(sourceCache) + '\n');
 // Repos found by scripts/discover.mjs (toolchain users + topic tags) that passed its quality checks.
 const TOOLCHAIN_CONSOLE = { N64Recomp: 'N64', XenonRecomp: 'Xbox 360', ReXGlue: 'Xbox 360', PS2Recomp: 'PS2' };
 // Tools and helpers that showed up in the same searches: splitters, installers, stores, libraries.
@@ -243,7 +284,7 @@ for (const d of discovered) {
     stage: 'Unconfirmed', platforms: [], note: d.description, kind: discKind(d), source: 'discover',
   });
 }
-console.log(`lists: ${Object.keys(LISTS).map((k) => `${k} ${listRows.filter((r) => r.id.startsWith({ agd: 'agd', rea: 'rea', gta6: 'gta6', runa: 'runa', adobe: 'adobe', diego: 'oss' }[k] + '-')).length}`).join(', ')}, discovered ${discovered.length}`);
+console.log(`lists: ${Object.keys(LISTS).filter((k) => k !== 'remakes').map((k) => `${k} ${listRows.filter((r) => r.id.startsWith({ agd: 'agd', rea: 'rea', gta6: 'gta6', runa: 'runa', adobe: 'adobe', diego: 'oss' }[k] + '-')).length}`).join(', ')}, remakes ${parsed.remakes.length}, osgameclones ${clones.length}, discovered ${discovered.length}`);
 
 // Same thing for GitLab, Codeberg and self-hosted servers: see forges.mjs.
 const forges = existsSync('data/forges.json') ? readJson('data/forges.json') : { accepted: [], moved: {} };
@@ -254,6 +295,9 @@ for (const d of forges.accepted ?? []) {
     kind: discKind(d), source: 'forge',
   });
 }
+
+// The two remake lists go last, so every other source wins for a project they share.
+listRows.push(...parsed.remakes.map((r) => ({ ...r, source: 'remakes' })), ...clones.map((r) => ({ ...r, source: 'clones' })));
 
 // One row per repo: the curated seed wins, awesome-decomp-games fills gaps (art, video, AI flag).
 const repoKey = (u) => { try { const x = new URL(u); return (x.hostname + '/' + (isGitlab(x.hostname) ? x.pathname.split('/-/')[0].split('/').filter(Boolean) : x.pathname.split('/').filter(Boolean).slice(0, 2)).join('/')).toLowerCase().replace(/\.git$/, ''); } catch { return null; } };
@@ -288,7 +332,9 @@ for (const r of listRows) {
   if (r.source === 'forge') byId.set(hit, { ...byId.get(hit), requireRelease: false, minStars: 0 });
 }
 for (const r of extras) {
-  const hit = byRepo.get(repoKey(r.url));
+  let hit = byRepo.get(repoKey(r.url));
+  // our own entry replaces a remake-list one outright: it keeps its id, and none of that list's entry rules
+  if (hit && byId.get(hit)?.maxIdle) { byId.delete(hit); byRepo.set(repoKey(r.url), r.id); hit = null; }
   const id = hit && hit !== r.id ? hit : r.id;
   byId.set(id, { ...byId.get(id), requireRelease: false, minStars: 0, requireSource: false, ...r, id, source: 'extra' });
 }
@@ -299,6 +345,13 @@ for (const [id, r] of byId) {
   if ((r.kind ?? 'port') !== 'port' || !['adg', 'discover'].includes(r.source) || !r.note || NOT_EMU.test(r.note)) continue;
   const g = squash(r.game.replace(/\s*\(.*$/, '')), pr = squash(r.project);
   if (/\bemulator\b/i.test(r.note.slice(0, 110)) && g && (pr.includes(g) || g.includes(pr))) byId.set(id, { ...r, kind: 'emulator' });
+}
+// The two remake lists rarely say which machine a game came from: borrow it from a project already listed
+// for the same game.
+{
+  const known = new Map();
+  for (const r of byId.values()) if (!r.maxIdle && (r.kind ?? 'port') === 'port' && r.console && !['Other', 'Multi'].includes(r.console)) known.set(squash(r.game), r.console);
+  for (const [id, r] of byId) if (r.maxIdle && r.console === 'PC' && known.has(squash(r.game))) byId.set(id, { ...r, console: known.get(squash(r.game)) });
 }
 for (const [id, o] of Object.entries(overrides)) if (byId.has(id)) byId.set(id, { ...byId.get(id), ...o });
 // Projects that left GitHub for somewhere else follow their new address; if that one is listed already, the old row goes.
@@ -495,7 +548,7 @@ function fromGithub(d, error) {
   const readme = readmeImages(d.readmeA?.text ?? d.readmeB?.text ?? '', `https://raw.githubusercontent.com/${owner}/${name}/${d.defaultBranchRef?.name ?? 'HEAD'}/`);
   const out = {
     homepage: d.homepageUrl && !/github\.com\//i.test(d.homepageUrl) ? d.homepageUrl : null,
-    archived: d.isArchived, lastCommit: d.pushedAt, stars: d.stargazerCount, repoState: 'ok',
+    archived: d.isArchived, lastCommit: d.pushedAt, stars: d.stargazerCount, repoState: 'ok', fullName: d.nameWithOwner.toLowerCase(),
     ogImage: d.usesCustomOpenGraphImage ? d.openGraphImageUrl : null,
     readmeShot: readme.shot, readmeLogo: readme.logo, readmeMenu: readme.menu,
     moved: movedNotice(d.readmeA?.text ?? d.readmeB?.text, d.description, name),
@@ -605,6 +658,32 @@ async function fromGitlab(list) { // same host; answers for up to 20 at a time
 }
 
 // ---------- resolve ----------
+// The two remake lists add some 1,800 repos and most don't qualify (no release, few stars, long idle), so
+// those are screened with a cheap query before anything heavy is asked about them.
+{
+  const listed = new Set(existsSync('data/projects.json') ? readJson('data/projects.json').projects.map((p) => p.id) : []);
+  const ask = rows.flatMap((r, i) => { const t = r.maxIdle && !listed.has(r.id) ? parseRepo(r.url) : null; return t?.kind === 'github' ? [{ i, ...t }] : []; });
+  const drop = new Set();
+  for (let at = 0; at < ask.length; at += 50) {
+    const part = ask.slice(at, at + 50);
+    const query = 'query {' + part.map((t, n) => `r${n}: repository(owner: ${JSON.stringify(t.owner)}, name: ${JSON.stringify(t.name)}) { stargazerCount pushedAt primaryLanguage { name } releases { totalCount } refs(refPrefix: "refs/tags/", first: 0) { totalCount } }`).join('\n') + '}';
+    const res = await fetch('https://api.github.com/graphql', {
+      method: 'POST', signal: AbortSignal.timeout(60000), body: JSON.stringify({ query }),
+      headers: { ...UA, authorization: `bearer ${TOKEN}`, 'content-type': 'application/json' },
+    }).catch(() => null);
+    const body = res?.ok ? await res.json().catch(() => null) : null;
+    if (!body?.data) continue; // no answer: the full query decides
+    const gone = new Set((body.errors ?? []).filter((e) => e.type === 'NOT_FOUND').map((e) => e.path?.[0]));
+    part.forEach((t, n) => {
+      const d = body.data[`r${n}`], r = rows[t.i];
+      if (gone.has(`r${n}`) || (d && (d.stargazerCount < r.minStars || !d.primaryLanguage || !(Date.now() - Date.parse(d.pushedAt) < r.maxIdle * 86400000)
+        || !(d.releases?.totalCount || d.refs?.totalCount)))) drop.add(t.i);
+    });
+  }
+  const left = rows.filter((_, i) => !drop.has(i));
+  rows.length = 0; rows.push(...left);
+  console.log(`remake lists: ${ask.length} repos screened, ${drop.size} don't qualify`);
+}
 const targets = rows.map((r) => parseRepo(r.releaseRepo || r.url));
 const info = new Array(rows.length).fill(null);
 
@@ -687,16 +766,27 @@ console.log(`\n${lateReadmes} READMEs found under another name; partial answers 
 {
   // Something already listed that has since been taken down or deleted stays, so the page can say what happened.
   const listed = new Set(existsSync('data/projects.json') ? readJson('data/projects.json').projects.map((p) => p.id) : []);
+  const seen = new Set(rows.flatMap((r, i) => (info[i]?.fullName && !r.maxIdle ? [info[i].fullName] : [])));
+  const idle = (r, i) => r.maxIdle && !(Date.now() - Date.parse(info[i]?.lastCommit) < r.maxIdle * 86400000);
+  const copy = (r, i) => r.maxIdle && info[i]?.fullName && (seen.has(info[i].fullName) || !seen.add(info[i].fullName));
   const keep = rows.map((r, i) => (listed.has(r.id) && ['missing', 'blocked'].includes(info[i]?.repoState))
     || (!(r.requireRelease && !info[i]?.version) && !(r.minStars && (info[i]?.stars ?? 0) < r.minStars)
-      && !(r.requireSource && info[i]?.repoState === 'ok' && !info[i]?.language))); // only binaries in the repo
+      && !(r.requireSource && info[i]?.repoState === 'ok' && !info[i]?.language) // only binaries in the repo
+      && !idle(r, i) && !copy(r, i)));
   const dropped = keep.filter((k) => !k).length;
   for (const arr of [rows, info, targets]) { const kept = arr.filter((_, i) => keep[i]); arr.length = 0; arr.push(...kept); }
   console.log(`dropped ${dropped} list entries with no release / too few stars`);
 }
 const homepages = rows.map((r, i) => safeHttps(r.homepage ?? info[i]?.homepage));
 const site = new Array(rows.length).fill(null);
-await pool([...homepages.keys()].filter((i) => homepages[i]), 8, async (i) => { site[i] = await scrapeHomepage(homepages[i]); });
+// A website that doesn't load this time keeps the picture and icon it gave before.
+const SITE_CACHE = 'data/site-cache.json', siteWas = existsSync(SITE_CACHE) ? readJson(SITE_CACHE) : {}, siteNow = {};
+await pool([...homepages.keys()].filter((i) => homepages[i]), 8, async (i) => {
+  const got = await scrapeHomepage(homepages[i]), loaded = Object.keys(got).length > 0;
+  site[i] = loaded ? got : siteWas[homepages[i]] ?? got;
+  if (Object.keys(site[i]).length) siteNow[homepages[i]] = site[i];
+});
+writeFileSync(SITE_CACHE, JSON.stringify(Object.fromEntries(Object.entries(siteNow).sort(([a], [b]) => (a < b ? -1 : 1)))) + '\n');
 console.log(`scraped ${site.filter(Boolean).length} homepages`);
 
 function pickCover(r, x, w) {
@@ -713,26 +803,29 @@ function pickCover(r, x, w) {
 // ---------- community mod hubs (Thunderstore communities, GameBanana game pages) ----------
 const normName = (t) => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/\b(recompiled|recompilation|recomp|pc port|port|decomp|decompilation|the)\b/g, '').replace(/[^a-z0-9]+/g, '');
-async function modHubs() {
+// Each site is remembered on its own (see lastGood), so one being down can't hide behind the other.
+// Only hubs named for a port or recomp count: a plain "Majora's Mask" community is for the original game.
+const counts = (h) => h.recompish && h.key.length >= 4;
+async function thunderstoreHubs() {
   const hubs = [];
-  try {
-    let url = 'https://thunderstore.io/api/experimental/community/?page_size=500';
-    for (let page = 0; url && page < 20; page++) {
-      const body = await getJson(url);
-      for (const c of body.results ?? []) hubs.push({ key: normName(c.name), label: 'Thunderstore', url: `https://thunderstore.io/c/${c.identifier}/`, recompish: /recomp|port|decomp/i.test(c.name) });
-      url = body.pagination?.next_link;
-    }
-  } catch (e) { console.warn('thunderstore:', e.message); }
-  for (const term of ['Recompiled', 'Recomp', 'PC Port', 'Decomp']) {
-    try {
-      const body = await getJson(`https://gamebanana.com/apiv11/Util/Search/Results?_sSearchString=${encodeURIComponent(term)}&_sModelName=Game&_nPerpage=50`);
-      for (const g of body._aRecords ?? []) hubs.push({ key: normName(g._sName), label: 'GameBanana', url: g._sProfileUrl, recompish: true });
-    } catch (e) { console.warn('gamebanana:', e.message); }
+  let url = 'https://thunderstore.io/api/experimental/community/?page_size=500';
+  for (let page = 0; url && page < 20; page++) {
+    const body = await getJson(url);
+    for (const c of body.results ?? []) hubs.push({ key: normName(c.name), label: 'Thunderstore', url: `https://thunderstore.io/c/${c.identifier}/`, recompish: /recomp|port|decomp/i.test(c.name) });
+    url = body.pagination?.next_link;
   }
-  // only hubs named for a port/recomp count; a plain "Majora's Mask" community is for the original game
-  return hubs.filter((h) => h.recompish && h.key.length >= 4);
+  return hubs.filter(counts);
 }
-const hubs = await modHubs();
+async function gamebananaHubs() {
+  const hubs = [];
+  for (const term of ['Recompiled', 'Recomp', 'PC Port', 'Decomp']) {
+    const body = await getJson(`https://gamebanana.com/apiv11/Util/Search/Results?_sSearchString=${encodeURIComponent(term)}&_sModelName=Game&_nPerpage=50`);
+    for (const g of body._aRecords ?? []) hubs.push({ key: normName(g._sName), label: 'GameBanana', url: g._sProfileUrl, recompish: true });
+  }
+  return hubs.filter(counts);
+}
+const hubs = [...await lastGood('Thunderstore', thunderstoreHubs), ...await lastGood('GameBanana', gamebananaHubs)];
+writeFileSync(SOURCE_CACHE, JSON.stringify(sourceCache) + '\n');
 function modsFor(r) {
   // the project's own name always counts; the game's title only for recomps (a decomp/engine of the
   // same game is a different program, and a hub for "X Recompiled" mods won't fit it)
@@ -889,6 +982,7 @@ const ddCache = existsSync(DD_CACHE) ? readJson(DD_CACHE) : {};
     const k = repoKey(p.url), path = k.split('/').slice(1).join('/');
     try {
       const r = await fetch(`https://decomp.dev/${path}?mode=shield`, { headers: { ...UA, accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
+      if (!r.ok && r.status !== 404) return; // the site is having trouble: keep what we had
       const j = r.ok ? await r.json() : null;
       const pct = j?.message ? parseFloat(j.message) : NaN;
       ddCache[k] = { pct: Number.isFinite(pct) ? pct : null, checked: new Date().toISOString() };

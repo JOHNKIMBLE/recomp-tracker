@@ -603,7 +603,7 @@ async function loadDetail(p) {
   return p;
 }
 
-const SOURCE_NAMES = { viceboard: 'ViceLauncher port board', portwatch: 'PortWatch VI', discover: 'RecompShelf discovery (toolchain / topic search)', forge: 'RecompShelf discovery (GitLab, Codeberg and self-hosted servers)', seed: 'recompiled-games-list', adg: 'awesome-decomp-games', recompendium: 'Recompendium', recomplauncher: 'RecompLauncher’s catalog', extra: 'RecompShelf', agd: 'awesome-game-decompilations', rea: 'awesome-reverse-engineer-anything', gta6: 'awesome-gta6-reverse-engineering', runa: 'awesome-oss-alternatives', adobe: 'Adobe-Alternatives', oss: 'awesome-open-source-alternatives' };
+const SOURCE_NAMES = { viceboard: 'ViceLauncher port board', clones: 'osgameclones', remakes: 'awesome-game-remakes', portwatch: 'PortWatch VI', discover: 'RecompShelf discovery (toolchain / topic search)', forge: 'RecompShelf discovery (GitLab, Codeberg and self-hosted servers)', seed: 'recompiled-games-list', adg: 'awesome-decomp-games', recompendium: 'Recompendium', recomplauncher: 'RecompLauncher’s catalog', extra: 'RecompShelf', agd: 'awesome-game-decompilations', rea: 'awesome-reverse-engineer-anything', gta6: 'awesome-gta6-reverse-engineering', runa: 'awesome-oss-alternatives', adobe: 'Adobe-Alternatives', oss: 'awesome-open-source-alternatives' };
 
 // Other projects for the same game: Ship of Harkinian, Longshot and Triforce for Ocarina of Time, etc.
 // Which copy of the game a project is built from: "N64", "Switch 2", "3DS"... Switch 2 editions are
@@ -727,7 +727,7 @@ function showScrape(fallback) {
   if (!sc) return;
   const put = (when, how) => {
     sc.innerHTML = `<i></i>Last scrape <b>${ago(when)}</b> · ${new Date(when).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}`;
-    sc.title = `${how} Refreshes every 6 hours.`;
+    sc.title = `${how} Refreshes every few hours.`;
   };
   put(fallback, `Data last changed ${fallback}.`);
   fetch('https://api.github.com/repos/JOHNKIMBLE/recomp-tracker/actions/workflows/refresh.yml/runs?status=success&per_page=1')

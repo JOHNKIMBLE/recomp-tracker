@@ -1,15 +1,18 @@
 name: Refresh project data
 
+# GitHub runs scheduled jobs late and drops some, so this asks every hour and only does the work when the site
+# is more than 150 minutes old (or main has changed since it was published).
 on:
   schedule:
-    - cron: '17 */6 * * *'   # every 6 hours
+    - cron: '23 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['data/*.json', '!data/projects.json', '!data/wiki-art.json', '!data/decomp-progress.json', '!data/discovered.json', '!data/forges.json', '!data/forge-*.json', '!data/last-known.json', '!data/index.json', '!data/detail/**', 'scripts/*.mjs', '!scripts/test-*.mjs', 'assets/**', 'index.html']
+    paths: ['data/*.json', 'scripts/**', '!scripts/test-*.mjs', 'assets/**', 'index.html']
 
 permissions:
   contents: write
+  actions: write   # for keeping the schedule switched on
 
 concurrency:
   group: refresh
@@ -21,37 +24,49 @@ jobs:
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
+      # GitHub switches schedules off after 60 days without repository activity.
+      - name: Keep the schedule on
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/refresh.yml/enable"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Skip if the site is fresh
+        id: fresh
+        if: github.event_name == 'schedule'
+        run: |
+          git fetch -q --depth 1 origin gh-pages
+          age=$(( ($(date +%s) - $(git log -1 --format=%ct FETCH_HEAD)) / 60 ))
+          echo "published $age minutes ago"
+          built=$(git log -1 --format=%s FETCH_HEAD)
+          if [ "$age" -lt 150 ] && [ "${built##* }" = "$(git rev-parse HEAD)" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
+        if: steps.fresh.outputs.skip != 'true'
         with:
           node-version: 22
+      - name: Bring back the published data
+        if: steps.fresh.outputs.skip != 'true'
+        run: bash scripts/publish.sh restore
       # The weekly searches are skipped after a push, so a change shows up sooner.
       - name: Discover new projects (weekly)
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.fresh.outputs.skip != 'true'
         timeout-minutes: 25
         run: node scripts/discover.mjs --if-older 6
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Look for projects outside GitHub (weekly)
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.fresh.outputs.skip != 'true'
         timeout-minutes: 15
         run: node scripts/forges.mjs --if-older 6
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build data/projects.json
+      - name: Build the data
+        if: steps.fresh.outputs.skip != 'true'
         run: node scripts/build.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Commit if changed
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Only "generated" changing isn't worth a commit.
-          if git diff --quiet -I '"generated"' -- data/projects.json data/index.json && git diff --quiet -- data/wiki-art.json data/decomp-progress.json data/discovered.json data/forges.json data/forge-links.json data/last-known.json data/detail index.html && [ -z "$(git status --porcelain data/detail)" ]; then
-            echo "No project changes"; exit 0
-          fi
-          git add -A data/projects.json data/index.json data/wiki-art.json data/decomp-progress.json data/discovered.json data/forges.json data/forge-links.json data/forge-cache.json data/last-known.json data/detail index.html game sitemap.xml
-          git commit -m "Refresh project data"
-          git pull --rebase -X theirs origin main
-          git push
+      - name: Publish the site
+        if: steps.fresh.outputs.skip != 'true'
+        run: bash scripts/publish.sh publish

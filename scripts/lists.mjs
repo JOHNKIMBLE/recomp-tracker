@@ -8,6 +8,8 @@
 //   Adobe-Alternatives               KenneyNL             replacements per Adobe app
 //   awesome-open-source-alternatives diegoleme (MIT)      replacements per product
 //   ViceLauncher board, PortWatch VI                      GTA VI port boards (JSON)
+//   awesome-game-remakes             radek-sprta          remakes and recomps (active, with a release, 25+ stars)
+//   osgameclones                     opengaming           rebuilt game engines (same bar; entries of type "remake")
 
 export const LISTS = {
   agd: 'CharlotteCross1998/awesome-game-decompilations',
@@ -16,6 +18,7 @@ export const LISTS = {
   runa: 'RunaCapital/awesome-oss-alternatives',
   adobe: 'KenneyNL/Adobe-Alternatives',
   diego: 'diegoleme/awesome-open-source-alternatives',
+  remakes: 'radek-sprta/awesome-game-remakes',
 };
 
 const slug = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
@@ -217,6 +220,73 @@ export function parseDiego(md) {
       id: idFor('oss', l[2], name), game: name, project: name, url: l[2], console: softCat(cat, products.join(' ')),
       method: 'Open-source alternative', stage: /early alpha|alpha|wip/i.test(it[1]) ? 'Early' : 'Unconfirmed', platforms: [],
       note: clean(it[1].replace(linkRe, '').replace(/^\s*[-–:]\s*/, '')), kind: 'software', replaces: products,
+    });
+  }
+  return rows;
+}
+
+// ---------- rebuilt games: osgameclones and awesome-game-remakes ----------
+// Both also hold long-dead and hobby-sized projects, so only active ones with a release and a following are kept.
+const BAR = { stage: 'Unconfirmed', kind: 'port', requireRelease: true, minStars: 25, requireSource: true, maxIdle: 730 };
+const unquote = (v) => String(v).trim().replace(/^(['"])(.*)\1$/, '$2');
+// Listed as remakes, but they are server software, clients or modding tools rather than a rebuilt game.
+const NOT_A_PORT = /github\.com\/(papermc\/paper|purpurmc\/purpur|cuberite\/cuberite|magmafoundation\/magma[\w-]*|cubicmc\/cubic-server|ericwa\/ericw-tools|qbism\/q2tools[\w-]*|phobos2077\/sfall|runelite\/runelite)$/i;
+const DISASM = /disasm|disassembl/i;
+const PLAY = { playable: 'Working', 'semi-playable': 'Beta', unplayable: 'Early' };
+const OS_NAMES = { windows: 'Windows', linux: 'Linux', macos: 'macOS', android: 'Android', ios: 'iOS', browser: 'Web' };
+
+export function parseClones(files) {
+  const rows = [];
+  for (const text of files) {
+    for (const block of text.split(/^- /m).slice(1)) {
+      const f = {};
+      let key = null;
+      for (const line of `  ${block}`.split(/\r?\n/)) {
+        let m;
+        if ((m = line.match(/^ {2}(\w+):\s*(.*)$/))) {
+          key = m[1];
+          const v = m[2].trim();
+          f[key] = !v ? [] : v.startsWith('[') ? v.slice(1, -1).split(',').map(unquote).filter(Boolean) : unquote(v);
+        } else if (key && (m = line.match(/^ {2}- (.+)$/)) && Array.isArray(f[key])) f[key].push(unquote(m[1]));
+      }
+      const all = (v) => [v].flat().filter(Boolean);
+      const repo = all(f.repo).find((r) => /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/i.test(r))?.replace(/\/$|\.git$/g, '');
+      if (!repo || !f.name || !all(f.type).includes('remake') || NOT_A_PORT.test(repo)) continue;
+      const originals = all(f.originals).map(String);
+      rows.push({
+        ...BAR,
+        id: idFor('clones', repo, String(f.name)), game: clean(originals[0] ?? f.name), project: clean(f.name), url: repo,
+        homepage: all(f.url).find((u) => /^https?:/.test(u) && !/github\.com\/[\w.-]+\/[\w.-]+\/?$/i.test(u)),
+        ...(DISASM.test(f.name) ? { console: 'Other', method: 'Decompilation' } : { console: 'PC', method: 'Engine reimplementation' }), stage: PLAY[f.status] ?? 'Unconfirmed',
+        platforms: [...new Set(all(f.platforms).map((p) => OS_NAMES[String(p).toLowerCase()]).filter(Boolean))],
+        note: originals.length ? `Open-source remake of ${originals.slice(0, 4).join(', ')}${originals.length > 4 ? ' and more' : ''}.` : '',
+      });
+    }
+  }
+  return rows;
+}
+
+// "- [Name](repo) - Ico (PS2) recomp to desktop." or "- [Name](repo) - Reimplementation of Grand Theft Auto."
+export function parseRemakes(md, consoleOf) {
+  const rows = [];
+  for (const line of md.split(/\r?\n/)) {
+    const l = line.match(/^\s*[-*] \[([^\]]+)\]\((https:\/\/github\.com\/[\w.-]+\/[\w.-]+)\/?\)\s*[-–:]\s*(.+)$/);
+    if (!l) continue;
+    const [, name, url, desc] = l;
+    if (NOT_A_PORT.test(url)) continue;
+    const from = desc.match(/^(.+?) \(([^)]+)\)(?: and [^()]+\([^)]*\))? (?:recomps?|decomps?|ports?)\b/i);
+    const of = desc.match(/^(?:(?:an? )?open[- ]source )?(?:re-?implementation|remake|(?:source )?port) of (?:the )?(?:classic )?(.+?)(?= (?:to|for|in|game engine|by|with|using)\b|\.(?: |$)|[,;(]|$)/i);
+    // "port of the 3D Realms game "Shadow Warrior"" names it in quotes; "... AESOP that runs ..." names no game
+    const named = of && (/\b(game|that)\b/i.test(of[1]) ? desc.match(/["“]([^"”]+)["”]/)?.[1] : of[1]);
+    const console_ = from ? consoleOf(from[2].toLowerCase().replace(/xbox ?360/, 'x360').replace(/[\s-]/g, '')) : 'Other';
+    const to = desc.match(/\bto ([^.]+)/i)?.[1] ?? '';
+    rows.push({
+      ...BAR,
+      id: idFor('remakes', url, name), game: clean(from?.[1] ?? named ?? name), project: clean(name), url,
+      console: console_ === 'Other' ? 'PC' : console_,
+      method: /recomp/i.test(desc) ? 'Static recompilation' : /decomp/i.test(desc) ? 'Decompilation' : /source port|^port of/i.test(desc) ? 'Source port' : 'Engine reimplementation',
+      platforms: [...new Set([/windows|desktop/i.test(to) && 'Windows', /linux|desktop/i.test(to) && 'Linux', /macos|desktop/i.test(to) && 'macOS', /android|mobile/i.test(to) && 'Android', /\bios\b|mobile/i.test(to) && 'iOS'].filter(Boolean))],
+      note: clean(desc).slice(0, 300),
     });
   }
   return rows;
