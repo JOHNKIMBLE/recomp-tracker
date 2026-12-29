@@ -54,8 +54,8 @@
  "codeberg.org/forgejo/forgejo": {
   "homepage": "https://forgejo.org",
   "archived": false,
-  "lastCommit": "2026-12-28T23:10:41+01:00",
-  "stars": 5988,
+  "lastCommit": "2026-12-29T03:10:18+01:00",
+  "stars": 5990,
   "repoState": "ok",
   "avatar": "https://codeberg.org/avatars/dae8ab126a96f6fbd6942cf08ab92382",
   "readmeShot": null,
@@ -159,7 +159,7 @@
   ],
   "releases": 133,
   "issues": "https://codeberg.org/forgejo/forgejo/issues",
-  "openIssues": 1732,
+  "openIssues": 1734,
   "firstRelease": null,
   "forkOf": null,
   "version": "v17.0.5",
@@ -228,7 +228,7 @@
     "Linux": 117
    }
   },
-  "downloads": 16173
+  "downloads": 16996
  },
  "codeberg.org/heathercat123/paws-decomp": {
   "homepage": null,
@@ -438,7 +438,7 @@
   "homepage": "https://readeck.org/",
   "archived": false,
   "lastCommit": "2026-12-13T12:07:30+01:00",
-  "stars": 1236,
+  "stars": 1237,
   "repoState": "ok",
   "avatar": "https://codeberg.org/avatars/2d52edae96d1caaee38b81e76579cf1fed92ad5fd253fed2733d4f4851dce79e",
   "readmeShot": "https://codeberg.org/readeck/readeck/raw/branch/main/screenshots/bookmark-list.webp",
@@ -578,7 +578,7 @@
     "Windows": 68
    }
   },
-  "downloads": 7199
+  "downloads": 7388
  },
  "git.deuxfleurs.fr/deuxfleurs/garage": {
   "homepage": "https://garagehq.deuxfleurs.fr/",
@@ -830,7 +830,7 @@
  "git.magicbean.dev/magicbeandev/longshot": {
   "homepage": "https://longshot.magicbean.dev/",
   "archived": false,
-  "lastCommit": "2026-12-28T22:26:48Z",
+  "lastCommit": "2026-12-28T23:05:14Z",
   "stars": 204,
   "repoState": "ok",
   "avatar": "https://git.magicbean.dev/avatars/fc75bfe7062e8c8aa300195161d8f3927eded3e731dad4511be8675c78ff7dbe",
@@ -906,99 +906,99 @@
    "tools.lock",
    "website"
   ],
-  "releases": 49,
+  "releases": 48,
   "issues": "https://git.magicbean.dev/MagicBeanDev/Longshot/issues",
-  "openIssues": 310,
+  "openIssues": 313,
   "firstRelease": "2026-11-13T06:55:30Z",
   "forkOf": null,
-  "version": "nightly-2057-d5095368",
-  "released": "2026-12-28T19:46:34Z",
-  "releaseUrl": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-2057-d5095368",
+  "version": "nightly-2059-2b898498",
+  "released": "2026-12-28T23:50:57Z",
+  "releaseUrl": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-2059-2b898498",
   "prerelease": true,
   "versionFrom": "release",
-  "notes": "# 🎮 To play, get the Longshot Launcher\n\n### [🪟 &nbsp;Download the launcher for Windows](https://longshot.magicbean.dev/download/launcher/nightly/windows)\n\n### [🐧 &nbsp;Download the launcher for Linux (AppImage)](https://longshot.magicbean.dev/download/launcher/nightly/linux)\n\n[the launcher's newest nightly release](https://longshot.magicbean.dev/download/launcher/nightly)\n\n**Don't download the files below:** they're the builder the launcher installs for you.\n\n---\n\n<!-- longshot-launcher:release-notes -->\n\n## nightly-2057-d5095368 (2026-12-28), new since nightly-2052-40ae951b\n\n### Features\n\n- **headset:** Move direction in Third person: the left stick by the camera, the head or the left controller (#4801)\n- **api:** Tie waiting travel requests to their play context (#4803)\n- **i18n:** Translate the Progress catalogue into all menu languages (#4779)\n\n### Fixes\n\n- **api:** Keep the waiting trip when the travel queue is full (#4800)\n- **map:** A mod's marker off the minimap's visible map is hidden, not drawn at its edge (#4229) (#4272)\n\n---\n\n<details>\n<summary>\n\n## Earlier changes (since v4.3.0)\n\n</summary>\n\n### Features\n\n- **modapi:** A mod's save flags shared with the mods joined to it, told when they change, and shown in the inspector (#3931)\n- **graphics:** Add Variable Rate Shading presets and live rate overlay (#4462)\n- **graphics:** Keep Link and lock-on targets sharp under Variable Rate Shading (#4463)\n- **modtool:** Mod asset lists game files and previews typed patches (#4505)\n- **input:** A Keyboard layout row lays the default keys out for AZERTY, QWERTZ, Dvorak and Colemak (#3379)\n- **controls:** Own jump, roll and attack buttons in Controls > Bindings (#4561)\n- **mods:** A mod's own page in the Mods tab can use its own headings (#4549)\n- **content:** Mods' flow patches branch, wait and make new flows (#4528)\n- **vk:** Add AMD FSR 4 Frame Generation (MLFI 4.0.2) (#2831)\n- **content:** Place({ bakeable }) for a map's baked light (#3802)\n- **content:** 4,096 declarations, images prepared on several threads, old versions cleaned up (#3801)\n- **detail:** Steady model detail: a model's level by its distance and the game's own lens (#4564)\n- **controls:** An In play prompt on a shoulder button or a key shows on its own (#4587)\n- **content:** Asset patches made from several files, and from each other (#4613)\n- **gfx:** Let mods replace and preload materials on native meshes (#4504)\n- **vk:** A Lens of Truth eye row: Fill the screen stretches the eye with a wide screen, as at 16:9 (#4391)\n- **content:** Mods' own glTF models drawn in a game model's material (#4530)\n- Logs and crash reports say what the game or GPU was doing (#4595)\n- **headset:** The headset's eye size as the run's Output resolution (#4628)\n- **content:** An actor's animations may be a file the mod's own patches make (#4635)\n- **mod-api:** Longshot/cinematics, cutscenes a mod ships and plays (#3943)\n- **vk:** Protect skinned characters at 1x1 Variable Rate Shading (#4630)\n- **headset:** Third person: the head on the game's camera, each eye cut from one picture (#4652)\n- **cheats:** Add Kakariko Village (alternative) to Teleport to (#4600)\n- **camera:** Third person keeps model detail and the sun's shadow map steady while the head drives (#4697)\n- **mod-api:** Flags.set writes an enum flag (#4683)\n- **mod-api:** An actor can start a mod's travel, as a door does (#4681)\n- **mod-api:** Actors.direct, tell other mods who moves a character (#4679)\n- **mod-api:** Nav.path, the way to a place along the navmesh (#4686)\n- **mod-api:** Add vector params and a case op to flow patches (#4682)\n- **skip-title:** Start a new game with no title screen, for one run (#4641)\n- **mod-api:** Give a mod's character its own talk and game parameters (#4538)\n- **mod-api:** A mod's own entry in the title screen's list (#4663)\n- **content:** A game map's collision follows its patched placements (#4531)\n- **content:** AnimationFile, clips picked from the game's animation files with their events (#4707)\n- **tools:** Smoke --headset --fake NAME=VALUE asks the fake runtime for its own switch (#4712)\n- **mod-api:** Mods hold a map's loading screen until their content is in (#4527)\n- **content:** Commands, what each animation command of a character plays (#4717)\n- **mod-api:** Let mods draw HUD widgets behind the game HUD (#4742)\n- **ui:** Render emoji in mod HUD and notice text (#4680)\n- **i18n:** Translate the cheats' place and item names (#3899)\n- **mod-api:** A button in a mod's settings, and an event when it is pressed (#4756)\n- **mod-api:** Report accepted Songbook previews (#4765)\n- **mod-api:** Report Equipment confirmations and support clearing on reselect (#4777)\n- **hdr:** Separate overlay brightness slider in Display > HDR (#4775)\n- **mod-api:** Gfx.setPost turns the game's own screen effects down or off (#4768)\n- **mod-api:** Serve a mod's own file at a RomFS path by a setting (#4785)\n- **player:** Roll, setRollRate and state().rolling for mods (#4781)\n- **mod-api:** Camera.setAutoTurn and camera.setLockOnMode (#4786)\n- **mod-api:** Let a mod turn grapple bounces into latches (#4792)\n\n### Fixes\n\n- **save:** Record mod rewards when the game publishes a save (#4067)\n- **vk:** F2I_cbuf F64 reads both constant buffer words (#3815)\n- **christmas:** Wayward wreath finds a new home (#4508)\n- **menu:** Controls > Bindings no longer stops the Insert menu (#4515)\n- **modtool:** The lint's budget hints name the real limits (50 ms, not 5 and 8) (#4516)\n- **vk:** Hold the GPU clock's peak state on the Steam Deck only (#4518)\n- **ci:** The plan step names itself, so the forge answers it (#4544)\n- **prompts:** Skip legacy pre-#4358 N64 note entries in textures.bin (#4554)\n- **prompts:** Recognize SteamOS Game Mode controller names in Auto face (#4555)\n- **builder:** A mod's code module can replace any function the game imports (#4449)\n- **builder:** Of two mods whose code modules need one place, keep one and say why (#4537)\n- **modtool:** Mod types read",
+  "notes": "# 🎮 To play, get the Longshot Launcher\n\n### [🪟 &nbsp;Download the launcher for Windows](https://longshot.magicbean.dev/download/launcher/nightly/windows)\n\n### [🐧 &nbsp;Download the launcher for Linux (AppImage)](https://longshot.magicbean.dev/download/launcher/nightly/linux)\n\n[the launcher's newest nightly release](https://longshot.magicbean.dev/download/launcher/nightly)\n\n**Don't download the files below:** they're the builder the launcher installs for you.\n\n---\n\n<!-- longshot-launcher:release-notes -->\n\n## nightly-2059-2b898498 (2026-12-28), new since nightly-2057-d5095368\n\n### Fixes\n\n- **map:** Opening Load no longer crashes with a map mod and a HUD mod (#4805)\n- **mod-api:** Mod test runs every test file of a mod, not only 128 (#4762)\n\n---\n\n<details>\n<summary>\n\n## Earlier changes (since v4.3.0)\n\n</summary>\n\n### Features\n\n- **modapi:** A mod's save flags shared with the mods joined to it, told when they change, and shown in the inspector (#3931)\n- **graphics:** Add Variable Rate Shading presets and live rate overlay (#4462)\n- **graphics:** Keep Link and lock-on targets sharp under Variable Rate Shading (#4463)\n- **modtool:** Mod asset lists game files and previews typed patches (#4505)\n- **input:** A Keyboard layout row lays the default keys out for AZERTY, QWERTZ, Dvorak and Colemak (#3379)\n- **controls:** Own jump, roll and attack buttons in Controls > Bindings (#4561)\n- **mods:** A mod's own page in the Mods tab can use its own headings (#4549)\n- **content:** Mods' flow patches branch, wait and make new flows (#4528)\n- **vk:** Add AMD FSR 4 Frame Generation (MLFI 4.0.2) (#2831)\n- **content:** Place({ bakeable }) for a map's baked light (#3802)\n- **content:** 4,096 declarations, images prepared on several threads, old versions cleaned up (#3801)\n- **detail:** Steady model detail: a model's level by its distance and the game's own lens (#4564)\n- **controls:** An In play prompt on a shoulder button or a key shows on its own (#4587)\n- **content:** Asset patches made from several files, and from each other (#4613)\n- **gfx:** Let mods replace and preload materials on native meshes (#4504)\n- **vk:** A Lens of Truth eye row: Fill the screen stretches the eye with a wide screen, as at 16:9 (#4391)\n- **content:** Mods' own glTF models drawn in a game model's material (#4530)\n- Logs and crash reports say what the game or GPU was doing (#4595)\n- **headset:** The headset's eye size as the run's Output resolution (#4628)\n- **content:** An actor's animations may be a file the mod's own patches make (#4635)\n- **mod-api:** Longshot/cinematics, cutscenes a mod ships and plays (#3943)\n- **vk:** Protect skinned characters at 1x1 Variable Rate Shading (#4630)\n- **headset:** Third person: the head on the game's camera, each eye cut from one picture (#4652)\n- **cheats:** Add Kakariko Village (alternative) to Teleport to (#4600)\n- **camera:** Third person keeps model detail and the sun's shadow map steady while the head drives (#4697)\n- **mod-api:** Flags.set writes an enum flag (#4683)\n- **mod-api:** An actor can start a mod's travel, as a door does (#4681)\n- **mod-api:** Actors.direct, tell other mods who moves a character (#4679)\n- **mod-api:** Nav.path, the way to a place along the navmesh (#4686)\n- **mod-api:** Add vector params and a case op to flow patches (#4682)\n- **skip-title:** Start a new game with no title screen, for one run (#4641)\n- **mod-api:** Give a mod's character its own talk and game parameters (#4538)\n- **mod-api:** A mod's own entry in the title screen's list (#4663)\n- **content:** A game map's collision follows its patched placements (#4531)\n- **content:** AnimationFile, clips picked from the game's animation files with their events (#4707)\n- **tools:** Smoke --headset --fake NAME=VALUE asks the fake runtime for its own switch (#4712)\n- **mod-api:** Mods hold a map's loading screen until their content is in (#4527)\n- **content:** Commands, what each animation command of a character plays (#4717)\n- **mod-api:** Let mods draw HUD widgets behind the game HUD (#4742)\n- **ui:** Render emoji in mod HUD and notice text (#4680)\n- **i18n:** Translate the cheats' place and item names (#3899)\n- **mod-api:** A button in a mod's settings, and an event when it is pressed (#4756)\n- **mod-api:** Report accepted Songbook previews (#4765)\n- **mod-api:** Report Equipment confirmations and support clearing on reselect (#4777)\n- **hdr:** Separate overlay brightness slider in Display > HDR (#4775)\n- **mod-api:** Gfx.setPost turns the game's own screen effects down or off (#4768)\n- **mod-api:** Serve a mod's own file at a RomFS path by a setting (#4785)\n- **player:** Roll, setRollRate and state().rolling for mods (#4781)\n- **mod-api:** Camera.setAutoTurn and camera.setLockOnMode (#4786)\n- **mod-api:** Let a mod turn grapple bounces into latches (#4792)\n- **headset:** Move direction in Third person: the left stick by the camera, the head or the left controller (#4801)\n- **api:** Tie waiting travel requests to their play context (#4803)\n- **i18n:** Translate the Progress catalogue into all menu languages (#4779)\n\n### Fixes\n\n- **save:** Record mod rewards when the game publishes a save (#4067)\n- **vk:** F2I_cbuf F64 reads both constant buffer words (#3815)\n- **christmas:** Wayward wreath finds a new home (#4508)\n- **menu:** Controls > Bindings no longer stops the Insert menu (#4515)\n- **modtool:** The lint's budget hints name the real limits (50 ms, not 5 and 8) (#4516)\n- **vk:** Hold the GPU clock's peak state on the Steam Deck only (#4518)\n- **ci:** The plan step names itself, so the forge answers it (#4544)\n- **prompts:** Skip legacy pre-#4358 N64 note entries in textures.bin (#4554)\n- **prompts:** Recognize SteamOS Game Mode controller names in Auto face (#4555)\n- **builder:** A mod's code module can replace any function the game imports (#4449)\n- **builder:** Of two mods whose code modules need one place, keep one and say why (#4537)\n- **modtool:** Mod types reads a built-in mod as mod check does (",
   "assets": [
    "SHA256SUMS",
    "SHA256SUMS.sig",
-   "longshot-builder-nightly-2012-eb6e84fb-to-nightly-2057-d5095368-linux-x64.zst-patch",
-   "longshot-builder-nightly-2012-eb6e84fb-to-nightly-2057-d5095368-windows-x64.zst-patch",
-   "longshot-builder-nightly-2047-df9eb0f4-to-nightly-2057-d5095368-linux-x64.zst-patch",
-   "longshot-builder-nightly-2047-df9eb0f4-to-nightly-2057-d5095368-windows-x64.zst-patch",
-   "longshot-builder-nightly-2052-40ae951b-to-nightly-2057-d5095368-linux-x64.zst-patch",
-   "longshot-builder-nightly-2052-40ae951b-to-nightly-2057-d5095368-windows-x64.zst-patch",
-   "longshot-builder-nightly-2057-d5095368-linux-x64",
-   "longshot-builder-nightly-2057-d5095368-linux-x64-recomplauncher.zip",
-   "longshot-builder-nightly-2057-d5095368-linux-x64-symbols.tar.xz",
-   "longshot-builder-nightly-2057-d5095368-linux-x64.json",
-   "longshot-builder-nightly-2057-d5095368-windows-x64-recomplauncher.zip",
-   "longshot-builder-nightly-2057-d5095368-windows-x64-symbols.tar.xz",
-   "longshot-builder-nightly-2057-d5095368-windows-x64.exe",
-   "longshot-builder-nightly-2057-d5095368-windows-x64.json",
-   "longshot-builder-v4.3.1-to-nightly-2057-d5095368-linux-x64.zst-patch",
-   "longshot-builder-v4.3.1-to-nightly-2057-d5095368-windows-x64.zst-patch",
+   "longshot-builder-nightly-2047-df9eb0f4-to-nightly-2059-2b898498-linux-x64.zst-patch",
+   "longshot-builder-nightly-2047-df9eb0f4-to-nightly-2059-2b898498-windows-x64.zst-patch",
+   "longshot-builder-nightly-2052-40ae951b-to-nightly-2059-2b898498-linux-x64.zst-patch",
+   "longshot-builder-nightly-2052-40ae951b-to-nightly-2059-2b898498-windows-x64.zst-patch",
+   "longshot-builder-nightly-2057-d5095368-to-nightly-2059-2b898498-linux-x64.zst-patch",
+   "longshot-builder-nightly-2057-d5095368-to-nightly-2059-2b898498-windows-x64.zst-patch",
+   "longshot-builder-nightly-2059-2b898498-linux-x64",
+   "longshot-builder-nightly-2059-2b898498-linux-x64-recomplauncher.zip",
+   "longshot-builder-nightly-2059-2b898498-linux-x64-symbols.tar.xz",
+   "longshot-builder-nightly-2059-2b898498-linux-x64.json",
+   "longshot-builder-nightly-2059-2b898498-windows-x64-recomplauncher.zip",
+   "longshot-builder-nightly-2059-2b898498-windows-x64-symbols.tar.xz",
+   "longshot-builder-nightly-2059-2b898498-windows-x64.exe",
+   "longshot-builder-nightly-2059-2b898498-windows-x64.json",
+   "longshot-builder-v4.3.1-to-nightly-2059-2b898498-linux-x64.zst-patch",
+   "longshot-builder-v4.3.1-to-nightly-2059-2b898498-windows-x64.zst-patch",
    "longshot-version.json",
    "tools.lock"
   ],
   "build": {
    "files": [
     {
-     "name": "longshot-builder-nightly-2012-eb6e84fb-to-nightly-2057-d5095368-linux-x64.zst-patch",
-     "size": 74368947,
+     "name": "longshot-builder-nightly-2047-df9eb0f4-to-nightly-2059-2b898498-linux-x64.zst-patch",
+     "size": 43531102,
      "os": "Linux"
     },
     {
-     "name": "longshot-builder-nightly-2012-eb6e84fb-to-nightly-2057-d5095368-windows-x64.zst-patch",
-     "size": 67100500,
+     "name": "longshot-builder-nightly-2047-df9eb0f4-to-nightly-2059-2b898498-windows-x64.zst-patch",
+     "size": 34962043,
      "os": "Windows"
     },
     {
-     "name": "longshot-builder-nightly-2047-df9eb0f4-to-nightly-2057-d5095368-linux-x64.zst-patch",
-     "size": 43539937,
+     "name": "longshot-builder-nightly-2052-40ae951b-to-nightly-2059-2b898498-linux-x64.zst-patch",
+     "size": 42876889,
      "os": "Linux"
     },
     {
-     "name": "longshot-builder-nightly-2047-df9eb0f4-to-nightly-2057-d5095368-windows-x64.zst-patch",
-     "size": 34469952,
+     "name": "longshot-builder-nightly-2052-40ae951b-to-nightly-2059-2b898498-windows-x64.zst-patch",
+     "size": 32664470,
      "os": "Windows"
     },
     {
-     "name": "longshot-builder-nightly-2052-40ae951b-to-nightly-2057-d5095368-linux-x64.zst-patch",
-     "size": 42629918,
+     "name": "longshot-builder-nightly-2057-d5095368-to-nightly-2059-2b898498-linux-x64.zst-patch",
+     "size": 39843449,
      "os": "Linux"
     },
     {
-     "name": "longshot-builder-nightly-2052-40ae951b-to-nightly-2057-d5095368-windows-x64.zst-patch",
-     "size": 33546047,
+     "name": "longshot-builder-nightly-2057-d5095368-to-nightly-2059-2b898498-windows-x64.zst-patch",
+     "size": 30058095,
      "os": "Windows"
     },
     {
-     "name": "longshot-builder-nightly-2057-d5095368-linux-x64",
-     "size": 354282291,
+     "name": "longshot-builder-nightly-2059-2b898498-linux-x64",
+     "size": 354324614,
      "os": "Linux"
     },
     {
-     "name": "longshot-builder-nightly-2057-d5095368-linux-x64-recomplauncher.zip",
-     "size": 354296886,
+     "name": "longshot-builder-nightly-2059-2b898498-linux-x64-recomplauncher.zip",
+     "size": 354339209,
      "os": "Linux"
     },
     {
-     "name": "longshot-builder-nightly-2057-d5095368-windows-x64-recomplauncher.zip",
-     "size": 333303330,
+     "name": "longshot-builder-nightly-2059-2b898498-windows-x64-recomplauncher.zip",
+     "size": 333340911,
      "os": "Windows"
     },
     {
-     "name": "longshot-builder-nightly-2057-d5095368-windows-x64.exe",
-     "size": 333288727,
+     "name": "longshot-builder-nightly-2059-2b898498-windows-x64.exe",
+     "size": 333326308,
      "os": "Windows"
     },
     {
-     "name": "longshot-builder-v4.3.1-to-nightly-2057-d5095368-linux-x64.zst-patch",
-     "size": 75017400,
+     "name": "longshot-builder-v4.3.1-to-nightly-2059-2b898498-linux-x64.zst-patch",
+     "size": 75052170,
      "os": "Linux"
     },
     {
-     "name": "longshot-builder-v4.3.1-to-nightly-2057-d5095368-windows-x64.zst-patch",
-     "size": 68391366,
+     "name": "longshot-builder-v4.3.1-to-nightly-2059-2b898498-windows-x64.zst-patch",
+     "size": 68657161,
      "os": "Windows"
     }
    ],
@@ -1007,7 +1007,7 @@
     "Windows": 318
    }
   },
-  "downloads": 511
+  "downloads": 864
  },
  "git.onerag90.de/recomps/fe3h-recomp": {
   "homepage": null,
@@ -1085,7 +1085,7 @@
     "Windows": 85
    }
   },
-  "downloads": 6812
+  "downloads": 6923
  },
  "git.ryujinx.app/projects/libhac": {
   "homepage": null,
@@ -1299,7 +1299,7 @@
     "Windows": 36
    }
   },
-  "downloads": 1403765
+  "downloads": 1413929
  },
  "git.triforceproject.com/triforce/downloads": {
   "homepage": "https://triforceproject.com",
@@ -1853,10 +1853,10 @@
  },
  "gitlab.com/engage-pc-recomp/engage-pc-recomp": {
   "archived": false,
-  "lastCommit": "2026-12-28T21:39:28Z",
+  "lastCommit": "2026-12-29T01:48:39Z",
   "stars": 34,
   "repoState": "ok",
-  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/88458502/download__1_.png?v=1798493968",
+  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/88458502/download__1_.png?v=1798508919",
   "readmeShot": null,
   "readmeLogo": null,
   "readmeMenu": "https://gitlab.com/engage-pc-recomp/engage-pc-recomp/-/raw/main/docs/screenshots/launcher.png",
@@ -2223,10 +2223,10 @@
  },
  "gitlab.com/gitlab-org/gitlab": {
   "archived": false,
-  "lastCommit": "2026-12-28T22:06:28Z",
-  "stars": 6249,
+  "lastCommit": "2026-12-29T07:13:33Z",
+  "stars": 6250,
   "repoState": "ok",
-  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/278964/project_avatar.png?v=1798497059",
+  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/278964/project_avatar.png?v=1798528413",
   "readmeShot": null,
   "readmeLogo": null,
   "readmeMenu": null,
@@ -2393,7 +2393,7 @@
   ],
   "releases": 0,
   "issues": "https://gitlab.com/gitlab-org/gitlab/-/issues",
-  "openIssues": 49294,
+  "openIssues": 49281,
   "firstRelease": null,
   "version": "v19.7.0-ee",
   "released": "2026-12-16T05:25:13.000+00:00",
@@ -2402,10 +2402,10 @@
  },
  "gitlab.com/glitchtip/glitchtip-backend": {
   "archived": false,
-  "lastCommit": "2026-12-28T20:37:51Z",
+  "lastCommit": "2026-12-29T03:15:35Z",
   "stars": 375,
   "repoState": "ok",
-  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/15450933/emailBackend_G.png?v=1798490271",
+  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/15450933/emailBackend_G.png?v=1798514135",
   "readmeShot": null,
   "readmeLogo": null,
   "readmeMenu": null,
@@ -2491,7 +2491,7 @@
  },
  "gitlab.com/gooner-team/kar-recomp": {
   "archived": false,
-  "lastCommit": "2026-12-27T12:29:50Z",
+  "lastCommit": "2026-12-29T04:20:36Z",
   "stars": 4,
   "repoState": "ok",
   "avatar": null,
@@ -2550,7 +2550,7 @@
   ],
   "releases": 14,
   "issues": "https://gitlab.com/gooner-team/kar-recomp/-/issues",
-  "openIssues": 12,
+  "openIssues": 13,
   "firstRelease": "2026-11-24T19:55:23Z",
   "version": "v0.2.13",
   "released": "2026-12-27T07:33:01Z",
@@ -2581,10 +2581,10 @@
  },
  "gitlab.com/inkscape/inkscape": {
   "archived": false,
-  "lastCommit": "2026-12-28T17:57:58Z",
+  "lastCommit": "2026-12-29T04:20:29Z",
   "stars": 4040,
   "repoState": "ok",
-  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/3472737/inkscape.png?v=1798480678",
+  "avatar": "https://gitlab.com/uploads/-/system/project/avatar/3472737/inkscape.png?v=1798518029",
   "readmeShot": null,
   "readmeLogo": null,
   "readmeMenu": null,
@@ -2648,7 +2648,7 @@
   ],
   "releases": 14,
   "issues": "https://gitlab.com/inkscape/inkscape/-/issues",
-  "openIssues": 2140,
+  "openIssues": 2139,
   "firstRelease": "2020-04-13T12:26:06Z",
   "version": "INKSCAPE_1_4",
   "released": "2024-10-12T22:00:00Z",
@@ -4207,7 +4207,7 @@
  },
  "gitlab.com/shagg88/athelas": {
   "archived": false,
-  "lastCommit": "2026-12-28T22:35:40Z",
+  "lastCommit": "2026-12-29T03:37:40Z",
   "stars": 1,
   "repoState": "ok",
   "avatar": null,
@@ -4288,7 +4288,7 @@
  },
  "gitlab.com/shagg88/cogbox": {
   "archived": false,
-  "lastCommit": "2026-12-28T19:12:46Z",
+  "lastCommit": "2026-12-29T05:55:33Z",
   "stars": 31,
   "repoState": "ok",
   "avatar": null,
@@ -4386,7 +4386,7 @@
  },
  "gitlab.com/shagg88/skyroad": {
   "archived": false,
-  "lastCommit": "2026-12-28T17:12:15Z",
+  "lastCommit": "2026-12-29T01:15:00Z",
   "stars": 1,
   "repoState": "ok",
   "avatar": null,
@@ -4779,10 +4779,10 @@
  },
  "gitlab.gnome.org/gnome/gimp": {
   "archived": false,
-  "lastCommit": "2026-12-28T21:38:23Z",
-  "stars": 317,
+  "lastCommit": "2026-12-28T22:45:03Z",
+  "stars": 318,
   "repoState": "ok",
-  "avatar": "https://gitlab.gnome.org/uploads/-/system/project/avatar/1848/gimp-logo.png?v=1798494317",
+  "avatar": "https://gitlab.gnome.org/uploads/-/system/project/avatar/1848/gimp-logo.png?v=1798497903",
   "readmeShot": null,
   "readmeLogo": null,
   "readmeMenu": null,

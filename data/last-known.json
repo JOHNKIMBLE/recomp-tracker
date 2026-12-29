@@ -1,4 +1,46 @@
 {
+ "adg-captainj-sparrow-astral-chain-pc-recomp": {
+  "version": "1.25.1",
+  "released": "2026-12-02T07:50:16Z",
+  "stars": 861,
+  "lastCommit": "2026-12-04T16:47:31Z",
+  "firstRelease": "2026-11-02T23:56:43Z",
+  "created": "2026-11-02T23:50:22Z",
+  "language": "C",
+  "license": "MIT",
+  "releases": 45,
+  "downloads": 10397,
+  "seen": "2026-12-28T22:38:23.286Z",
+  "since": "2026-12-29T07:15:35.599Z"
+ },
+ "adg-linkssy2-condemned-2-bloodshot-bloodier-edition": {
+  "version": "v0.5.0",
+  "released": "2026-12-28T18:45:01Z",
+  "stars": 74,
+  "lastCommit": "2026-12-28T18:43:57Z",
+  "firstRelease": "2026-11-28T20:58:38Z",
+  "created": "2026-11-28T18:38:01Z",
+  "language": "C++",
+  "license": "MIT",
+  "releases": 16,
+  "downloads": 99,
+  "seen": "2026-12-28T22:38:23.286Z",
+  "since": "2026-12-29T07:15:35.599Z"
+ },
+ "darkwatch-darker-edition": {
+  "version": "v0.9.2",
+  "released": "2026-12-26T17:01:29Z",
+  "stars": 281,
+  "lastCommit": "2026-12-26T16:59:12Z",
+  "firstRelease": "2026-10-18T13:11:46Z",
+  "created": "2026-10-18T13:09:32Z",
+  "language": "C++",
+  "license": "Other",
+  "releases": 32,
+  "downloads": 1243,
+  "seen": "2026-12-28T22:38:23.286Z",
+  "since": "2026-12-29T07:15:35.599Z"
+ },
  "disc-lukegskw-muyiunative": {
   "version": "v0.9.1",
   "released": "2026-11-06T15:25:54Z",
@@ -111,6 +153,19 @@
   "seen": "2026-12-22T19:40:01Z",
   "since": "2026-12-22T23:14:12Z"
  },
+ "rcp-recomps-hellboy-the-science-of-evil": {
+  "version": "v0.1.2",
+  "released": "2026-12-26T17:40:54Z",
+  "stars": 8,
+  "lastCommit": "2026-12-26T17:40:53Z",
+  "firstRelease": "2026-12-23T06:15:32Z",
+  "created": "2026-12-23T05:10:41Z",
+  "language": "C++",
+  "releases": 3,
+  "downloads": 103,
+  "seen": "2026-12-28T22:38:23.286Z",
+  "since": "2026-12-29T07:15:35.599Z"
+ },
  "rea-droid-deck-droiddeck": {
   "version": "0.9.0",
   "released": "2026-12-24T20:51:06Z",
@@ -125,6 +180,45 @@
   "seen": "2026-12-28T07:22:20.652Z",
   "since": "2026-12-28T21:05:30.529Z"
  },
+ "rl-bodycount-more-bodies-edition": {
+  "version": "v0.1.3",
+  "released": "2026-12-24T20:29:37Z",
+  "stars": 13,
+  "lastCommit": "2026-12-24T20:29:37Z",
+  "firstRelease": "2026-12-22T13:53:19Z",
+  "created": "2026-12-22T02:07:22Z",
+  "language": "C++",
+  "releases": 4,
+  "downloads": 267,
+  "seen": "2026-12-28T22:38:23.286Z",
+  "since": "2026-12-29T07:15:35.599Z"
+ },
+ "rl-crackdown-the-agency-edition": {
+  "version": "v0.1.7",
+  "released": "2026-12-25T16:17:31Z",
+  "stars": 16,
+  "lastCommit": "2026-12-25T16:17:30Z",
+  "firstRelease": "2026-12-14T15:04:26Z",
+  "created": "2026-12-14T14:33:35Z",
+  "language": "C++",
+  "releases": 7,
+  "downloads": 245,
+  "seen": "2026-12-28T22:38:23.286Z",
+  "since": "2026-12-29T07:15:35.599Z"
+ },
+ "rl-minorityreporteverybodyrunsprecogedition": {
+  "version": "v0.1.3",
+  "released": "2026-12-26T16:30:27Z",
+  "stars": 8,
+  "lastCommit": "2026-12-26T16:30:27Z",
+  "firstRelease": "2026-12-07T04:03:10Z",
+  "created": "2026-12-07T04:02:55Z",
+  "language": "C++",
+  "releases": 4,
+  "downloads": 95,
+  "seen": "2026-12-28T22:38:23.286Z",
+  "since": "2026-12-29T07:15:35.599Z"
+ },
  "rl-super-stardust-ultra-vr-pc": {
   "version": "v0.2",
   "released": "2026-11-23T11:51:42Z",
@@ -137,6 +231,33 @@
   "downloads": 457,
   "seen": "2026-12-22T19:40:01Z",
   "since": "2026-12-22T23:14:12Z"
+ },
+ "rl-urbanchaosriotresponseburneredition": {
+  "version": "v0.5.5",
+  "released": "2026-12-26T17:10:19Z",
+  "stars": 162,
+  "lastCommit": "2026-12-26T17:10:18Z",
+  "firstRelease": "2026-10-10T04:52:15Z",
+  "created": "2026-10-10T04:51:52Z",
+  "language": "C++",
+  "license": "Other",
+  "releases": 34,
+  "downloads": 530,
+  "seen": "2026-12-28T22:38:23.286Z",
+  "since": "2026-12-29T07:15:35.599Z"
+ },
+ "rl-wet-wetter-edition": {
+  "version": "v0.1.2",
+  "released": "2026-12-27T21:54:08Z",
+  "stars": 7,
+  "lastCommit": "2026-12-27T21:54:07Z",
+  "firstRelease": "2026-12-26T20:51:05Z",
+  "created": "2026-12-26T20:08:26Z",
+  "language": "C++",
+  "releases": 3,
+  "downloads": 137,
+  "seen": "2026-12-28T22:38:23.286Z",
+  "since": "2026-12-29T07:15:35.599Z"
  },
  "rl-wild-world-recomped": {
   "version": "v0.1",
@@ -151,6 +272,20 @@
   "downloads": 267,
   "seen": "2026-12-24T19:30:42.685Z",
   "since": "2026-12-24T23:04:53.488Z"
+ },
+ "roadrash64-recompiled": {
+  "version": "v1.5.2",
+  "released": "2026-12-21T00:26:10Z",
+  "stars": 115,
+  "lastCommit": "2026-12-21T00:25:39Z",
+  "firstRelease": "2026-09-07T06:52:06Z",
+  "created": "2026-09-07T06:51:46Z",
+  "language": "C++",
+  "license": "GPL-3.0",
+  "releases": 18,
+  "downloads": 941,
+  "seen": "2026-12-28T22:38:23.286Z",
+  "since": "2026-12-29T07:15:35.599Z"
  },
  "vodka-gta6": {
   "version": "v0.9.0",

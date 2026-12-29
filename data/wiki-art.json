@@ -904,6 +904,11 @@
   "page": "https://en.wikipedia.org/wiki/Body_Harvest",
   "checked": "2026-12-21T17:52:53.077Z"
  },
+ "Bodycount": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/c/c3/Bodycount_Cover_Art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Bodycount_(video_game)",
+  "checked": "2026-12-29T07:15:33.632Z"
+ },
  "Bomberman 64": {
   "img": null,
   "page": null,
@@ -1403,6 +1408,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/0/06/Concrete_Genie_artwork.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Concrete_Genie",
   "checked": "2026-12-21T17:54:18.469Z"
+ },
+ "Condemned 2: Bloodshot": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/4/42/Condemned_2_Bloodshot.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Condemned_2%3A_Bloodshot",
+  "checked": "2026-12-29T07:15:33.632Z"
  },
  "Conflict: Global Terror": {
   "img": "https://upload.wikimedia.org/wikipedia/en/7/70/Conflict_-_Global_Terror.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -2403,6 +2413,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/8/89/Earthworm_Jim_2_Neutral_Cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Earthworm_Jim_2",
   "checked": "2026-12-21T17:01:07.719Z"
+ },
+ "Earthworm Jim: Special Edition": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/6/6f/Earthworm_Jim_Neutral_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Earthworm_Jim_(video_game)",
+  "checked": "2026-12-29T07:15:33.632Z"
  },
  "Eat Lead: The Return of Matt Hazard": {
   "img": "https://upload.wikimedia.org/wikipedia/en/c/c2/Eat_Lead.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -3604,6 +3619,11 @@
   "page": null,
   "checked": "2026-12-21T17:25:27.021Z"
  },
+ "Hellboy: The Science of Evil": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/e/ea/Hellboy_Science_of_Evil.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Hellboy%3A_The_Science_of_Evil",
+  "checked": "2026-12-29T07:15:33.632Z"
+ },
  "Hellnight": {
   "img": "https://upload.wikimedia.org/wikipedia/en/6/6e/Hellnight.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Hellnight",
@@ -4139,6 +4159,11 @@
   "page": "https://en.wikipedia.org/wiki/Klonoa_2%3A_Dream_Champ_Tournament",
   "checked": "2026-12-21T17:55:01.419Z"
  },
+ "Klonoa 2: Lunatea's Veil": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/f/f5/Klonoa2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Klonoa_2%3A_Lunatea's_Veil",
+  "checked": "2026-12-29T07:15:33.632Z"
+ },
  "Klonoa Heroes: Densetsu no Star Medal": {
   "img": "https://upload.wikimedia.org/wikipedia/en/b/ba/Klonoa_Heroes_packaging.PNG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Klonoa_Heroes%3A_Densetsu_no_Star_Medal",
@@ -4478,6 +4503,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/2/21/MX_Unleashed.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/MX_Unleashed",
   "checked": "2026-12-24T23:04:48.273Z"
+ },
+ "MX vs. ATV: Unleashed": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-29T07:15:33.632Z"
  },
  "Machines": {
   "img": "https://upload.wikimedia.org/wikipedia/en/f/fa/Machines_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -5104,6 +5134,11 @@
   "page": null,
   "checked": "2026-12-21T17:00:50.386Z"
  },
+ "Minority Report: Everybody Runs": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/d/d2/Minority_Report_-_Everybody_Runs_Coverart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Minority_Report%3A_Everybody_Runs",
+  "checked": "2026-12-29T07:15:33.632Z"
+ },
  "Mischief Makers": {
   "img": "https://upload.wikimedia.org/wikipedia/en/3/31/Mischief_Makers.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Mischief_Makers",
@@ -5668,6 +5703,11 @@
   "img": null,
   "page": null,
   "checked": "2026-12-21T17:53:08.827Z"
+ },
+ "One Piece: Pirate Warriors 3": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/f/f8/One_Piece_Pirate_Warriors_3_PS4_Cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/One_Piece%3A_Pirate_Warriors_3",
+  "checked": "2026-12-29T07:15:33.632Z"
  },
  "One Piece: Unlimited Cruise 1 & 2": {
   "img": null,
@@ -6623,6 +6663,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/7/75/Revenant-Locke.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Revenant_(video_game)",
   "checked": "2026-12-24T23:04:51.039Z"
+ },
+ "Revolution X": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/e/e3/RevolutionX_arcadeflyer.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Revolution_X",
+  "checked": "2026-12-29T07:15:33.632Z"
  },
  "Rhythm Heaven Fever": {
   "img": "https://upload.wikimedia.org/wikipedia/en/b/bb/Rhythm-heaven-fever.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
