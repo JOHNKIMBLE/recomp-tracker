@@ -1,32 +1,4 @@
 {
- "adg-captainj-sparrow-astral-chain-pc-recomp": {
-  "version": "1.25.1",
-  "released": "2026-12-02T07:50:16Z",
-  "stars": 861,
-  "lastCommit": "2026-12-04T16:47:31Z",
-  "firstRelease": "2026-11-02T23:56:43Z",
-  "created": "2026-11-02T23:50:22Z",
-  "language": "C",
-  "license": "MIT",
-  "releases": 45,
-  "downloads": 10397,
-  "seen": "2026-12-28T22:38:23.286Z",
-  "since": "2026-12-29T07:15:35.599Z"
- },
- "adg-linkssy2-condemned-2-bloodshot-bloodier-edition": {
-  "version": "v0.5.0",
-  "released": "2026-12-28T18:45:01Z",
-  "stars": 74,
-  "lastCommit": "2026-12-28T18:43:57Z",
-  "firstRelease": "2026-11-28T20:58:38Z",
-  "created": "2026-11-28T18:38:01Z",
-  "language": "C++",
-  "license": "MIT",
-  "releases": 16,
-  "downloads": 99,
-  "seen": "2026-12-28T22:38:23.286Z",
-  "since": "2026-12-29T07:15:35.599Z"
- },
  "darkwatch-darker-edition": {
   "version": "v0.9.2",
   "released": "2026-12-26T17:01:29Z",
@@ -126,19 +98,6 @@
   "downloads": 1082,
   "seen": "2026-12-22T19:40:01Z",
   "since": "2026-12-22T23:14:12Z"
- },
- "rcp-ports-nba-2k20": {
-  "version": "v0.2.2",
-  "released": "2026-12-25T19:31:14Z",
-  "lastCommit": "2026-12-25T19:31:13Z",
-  "firstRelease": "2026-12-21T02:47:06Z",
-  "created": "2026-12-21T02:42:20Z",
-  "language": "C++",
-  "license": "MIT",
-  "releases": 13,
-  "downloads": 24,
-  "seen": "2026-12-27T06:00:30.929Z",
-  "since": "2026-12-27T13:29:02.034Z"
  },
  "rcp-ports-resogun": {
   "version": "v0.17",

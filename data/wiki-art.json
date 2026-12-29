@@ -2919,6 +2919,11 @@
   "page": null,
   "checked": "2026-12-21T16:54:01.610Z"
  },
+ "FlatOut 2": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/4/40/Flatout2pc.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/FlatOut_2",
+  "checked": "2026-12-29T15:58:31.657Z"
+ },
  "FlatOut": {
   "img": "https://upload.wikimedia.org/wikipedia/en/2/24/FlatOut_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/FlatOut_(video_game)",
@@ -2948,6 +2953,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/0/06/Forza3cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Forza_Motorsport_3",
   "checked": "2026-12-21T17:00:47.777Z"
+ },
+ "Forza Motorsport 4": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/f/f1/Forza_Motorsport_4_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Forza_Motorsport_4",
+  "checked": "2026-12-29T15:58:31.657Z"
  },
  "Forza Motorsport 5": {
   "img": "https://upload.wikimedia.org/wikipedia/en/d/d7/Forza_5_box_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -3514,6 +3524,11 @@
   "page": "https://en.wikipedia.org/wiki/Halo_3%3A_ODST",
   "checked": "2026-12-21T17:54:15.866Z"
  },
+ "Halo 4": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/9/92/Halo_4_box_artwork.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Halo_4",
+  "checked": "2026-12-29T15:58:31.657Z"
+ },
  "Halo Reach": {
   "img": "https://upload.wikimedia.org/wikipedia/en/5/5c/Halo-_Reach_box_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Halo%3A_Reach",
@@ -3653,6 +3668,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/9/95/H5boxshot.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Heroes_of_Might_and_Magic_V",
   "checked": "2026-12-21T17:01:12.873Z"
+ },
+ "Heroes of Might and Magic": {
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Heroes_of_Might_and_Magic_logo_wordmark.png/960px-Heroes_of_Might_and_Magic_logo_wordmark.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Heroes_of_Might_and_Magic",
+  "checked": "2026-12-29T15:58:31.657Z"
  },
  "Hitman: Blood Money": {
   "img": "https://upload.wikimedia.org/wikipedia/en/b/ba/Hitman_4_artwork.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -3804,6 +3824,11 @@
   "page": "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Emperor's_Tomb",
   "checked": "2026-12-22T18:35:48.422Z"
  },
+ "Indiana Jones and the Great Circle": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/8/8d/Indiana_Jones_and_the_Great_Circle-box_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Great_Circle",
+  "checked": "2026-12-29T15:58:31.657Z"
+ },
  "Infamous": {
   "img": "https://upload.wikimedia.org/wikipedia/en/2/2b/Infamous-cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Infamous_(video_game)",
@@ -3918,6 +3943,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/7/7a/JetSetRadioFuturebox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Jet_Set_Radio_Future",
   "checked": "2026-12-21T16:54:01.611Z"
+ },
+ "Jet Set Radio": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/7/7b/Jetsetradiopalboxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Jet_Set_Radio",
+  "checked": "2026-12-29T15:58:31.657Z"
  },
  "Jetpack Joyride Deluxe": {
   "img": null,
@@ -4879,6 +4909,11 @@
   "page": "https://en.wikipedia.org/wiki/Mega_Man_7",
   "checked": "2026-12-21T17:54:18.469Z"
  },
+ "Mega Man 8": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/3/3e/Mega_Man_8_Japan_Sega_Saturn_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Mega_Man_8",
+  "checked": "2026-12-29T15:58:31.657Z"
+ },
  "Mega Man 8: Anniversary Collector's Edition": {
   "img": null,
   "page": null,
@@ -5554,6 +5589,11 @@
   "page": "https://en.wikipedia.org/wiki/Need_for_Speed%3A_Porsche_Unleashed",
   "checked": "2026-12-21T17:00:42.459Z"
  },
+ "Need for Speed: ProStreet": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/1/16/NFS_ProStreet_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Need_for_Speed%3A_ProStreet",
+  "checked": "2026-12-29T15:58:31.657Z"
+ },
  "Need for Speed: Undercover": {
   "img": "https://upload.wikimedia.org/wikipedia/en/d/d2/Need_for_Speed_Undercover_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Need_for_Speed%3A_Undercover",
@@ -5939,6 +5979,11 @@
   "page": "https://en.wikipedia.org/wiki/Phantasy_Star_Online",
   "checked": "2026-12-23T21:17:10.900Z"
  },
+ "Phantasy Star Online: Blue Burst": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/d/d3/Phantasy_Star_Online_cover_art_jp.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Phantasy_Star_Online",
+  "checked": "2026-12-29T15:58:31.657Z"
+ },
  "Phantom Crash": {
   "img": "https://upload.wikimedia.org/wikipedia/en/e/ee/Phantom_Crash.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Phantom_Crash",
@@ -5958,6 +6003,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/5/53/Pikmin_3_box_artwork.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Pikmin_3",
   "checked": "2026-12-21T18:13:09.827Z"
+ },
+ "Pikmin 3": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/5/53/Pikmin_3_box_artwork.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Pikmin_3",
+  "checked": "2026-12-29T15:58:31.657Z"
  },
  "Pikmin": {
   "img": "https://upload.wikimedia.org/wikipedia/en/1/13/Pikmin_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -6324,6 +6374,11 @@
   "page": null,
   "checked": "2026-12-21T17:54:15.866Z"
  },
+ "Pro Evolution Soccer 2013": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/4/46/Pro_Evolution_Soccer_2013_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Pro_Evolution_Soccer_2013",
+  "checked": "2026-12-29T15:58:31.657Z"
+ },
  "Pro Evolution Soccer 2017": {
   "img": "https://upload.wikimedia.org/wikipedia/en/f/f7/Pro_Evolution_2017_Cover_Art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Pro_Evolution_Soccer_2017",
@@ -6589,6 +6644,11 @@
   "page": "https://en.wikipedia.org/wiki/Resident_Evil_%E2%80%93_Code%3A_Veronica",
   "checked": "2026-12-21T17:01:15.468Z"
  },
+ "Resident Evil 2": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/4/40/NTSC_Resident_Evil_2_Cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Resident_Evil_2",
+  "checked": "2026-12-29T15:58:31.657Z"
+ },
  "Resident Evil 4": {
   "img": "https://upload.wikimedia.org/wikipedia/en/d/d9/Resi4-gc-cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Resident_Evil_4",
@@ -6603,6 +6663,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/a/ad/Re_outbreak_a.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Resident_Evil_Outbreak",
   "checked": "2026-12-21T16:54:01.068Z"
+ },
+ "Resident Evil Revelations 2": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/7/74/ResidentEvilRevelations2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Resident_Evil%3A_Revelations_2",
+  "checked": "2026-12-29T15:58:31.657Z"
  },
  "Resident Evil Survivor": {
   "img": "https://upload.wikimedia.org/wikipedia/en/e/e3/RE_Survivor_front.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -6723,6 +6788,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/3/37/Road_Rash_64_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Road_Rash_64",
   "checked": "2026-12-21T16:54:00.768Z"
+ },
+ "Road Rash: Jailbreak": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/5/5b/Road_Rash_-_Jailbreak_coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Road_Rash%3A_Jailbreak",
+  "checked": "2026-12-29T15:58:31.657Z"
  },
  "Roblox": {
   "img": null,
@@ -7844,6 +7914,11 @@
   "page": "https://en.wikipedia.org/wiki/Star_Wars_Episode_I%3A_Racer",
   "checked": "2026-12-21T17:00:52.996Z"
  },
+ "Star Wars Rogue Squadron III: Rebel Strike": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/2/29/Star_Wars_Rogue_Squadron_III_-_Rebel_Strike_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Star_Wars_Rogue_Squadron_III%3A_Rebel_Strike",
+  "checked": "2026-12-29T15:58:31.657Z"
+ },
  "Star Wars: Battlefront II": {
   "img": null,
   "page": null,
@@ -8413,6 +8488,11 @@
   "img": null,
   "page": null,
   "checked": "2026-12-21T17:54:15.866Z"
+ },
+ "TARGET: Terror": {
+  "img": null,
+  "page": null,
+  "checked": "2026-12-29T15:58:31.657Z"
  },
  "TNA iMPACT!": {
   "img": "https://upload.wikimedia.org/wikipedia/en/b/b1/TNA_iMPACT%21.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -9003,6 +9083,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/c/c0/Bart%27s_Nightmare.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/The_Simpsons%3A_Bart's_Nightmare",
   "checked": "2026-12-21T18:13:07.268Z"
+ },
+ "The Simpsons: Hit & Run": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/5/5f/The_Simpsons_Hit_and_Run_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/The_Simpsons%3A_Hit_%26_Run",
+  "checked": "2026-12-29T15:58:31.657Z"
  },
  "The Sims 2": {
   "img": "https://upload.wikimedia.org/wikipedia/en/b/bd/The_sims_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -9833,6 +9918,11 @@
   "img": "https://upload.wikimedia.org/wikipedia/en/c/c1/WinBack.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/WinBack",
   "checked": "2026-12-21T17:53:08.827Z"
+ },
+ "Winning Eleven 2002": {
+  "img": "https://upload.wikimedia.org/wikipedia/en/c/c9/Pro_Evolution_Soccer_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Pro_Evolution_Soccer_2",
+  "checked": "2026-12-29T15:58:31.657Z"
  },
  "WipEout Omega Collection": {
   "img": "https://upload.wikimedia.org/wikipedia/en/a/ae/WipeoutOmega_coverUS.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
